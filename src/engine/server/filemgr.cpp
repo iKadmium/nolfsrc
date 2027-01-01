@@ -497,7 +497,11 @@ void fs_Init(CFileMgr* pFileMgr, CServerMgr* pMgr)
 	pFileMgr->m_pServerMgr = pMgr;
 
 	sb_FreeChunks(&pFileMgr->m_Bank.m_Bank, 1);
+#ifdef NOLFSRC_64
+	sb_Init2(&pFileMgr->m_Bank.m_Bank, 0x20, 0x40, 0x200);
+#else
 	sb_Init2(&pFileMgr->m_Bank.m_Bank, 0x14, 0x40, 0x200);
+#endif
 }
 
 // The loop's pNext is declared (and read) before pTree: lithtech.exe keeps
@@ -872,7 +876,11 @@ FileEntry* fs_BuildFileList(void** pTrees, int nTrees, char* pDirName)
 			else
 				sprintf(szPath, "%s\\%s", pDirName, state.m_Name);
 
+#ifdef NOLFSRC_64
+			pEntry = (FileEntry*)dalloc(strlen(szPath) + strlen(state.m_Name) + sizeof(FileEntry) + 2);
+#else
 			pEntry = (FileEntry*)dalloc(strlen(szPath) + strlen(state.m_Name) + 21);
+#endif
 
 			pEntry->m_pBaseFilename = (char*)pEntry + sizeof(FileEntry);
 			pEntry->m_pFullFilename = (char*)pEntry + sizeof(FileEntry) +

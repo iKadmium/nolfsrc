@@ -451,7 +451,11 @@ CObjLineSystem::CObjLineSystem() : CObjBase(OT_LINESYSTEM)
 class StructBank
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8  m_pad_00[0x1c];
+#endif
 };
 
 void sb_Init(StructBank* pBank, uint32 structSize, uint32 cacheSize);   // 0x1003d170
@@ -478,7 +482,11 @@ public:
 class CObjBankSlot
 {
 public:
+#ifdef NOLFSRC_64
+	void* m_pad_00[6];                       // vtable, StructBank, spare word
+#else
 	uint8 m_pad_00[0x24];
+#endif
 };
 
 class CUnknown390
@@ -487,7 +495,11 @@ public:
 	int          Lock();                     // 0x1002461c
 	int          GetLockCount();             // 0x10017b0e (folded)
 
+#ifdef NOLFSRC_64
+	void*        m_pad_00;
+#else
 	uint8        m_pad_00[0x04];
+#endif
 	// A nesting counter that starts at -1 rather than zero, so the
 	// outermost Lock is distinguishable from the ones inside it and can do
 	// the one-off sweep. Name ours.
@@ -624,16 +636,30 @@ int un390_Init(CUnknown390* p, int nDedicated)
 
 	if (nDedicated)
 	{
+#ifdef NOLFSRC_64
+		sb_Init2(&p->m_Bank14, 0x50, 0x400, 0x400);
+		sb_Init2(&p->m_Bank30, 0x50, 0x40, 0x40);
+#else
 		sb_Init2(&p->m_Bank14, 0x3c, 0x400, 0x400);
 		sb_Init2(&p->m_Bank30, 0x44, 0x40, 0x40);
+#endif
 	}
 	else
 	{
+#ifdef NOLFSRC_64
+		sb_Init(&p->m_Bank14, 0x50, 0x40);
+		sb_Init(&p->m_Bank30, 0x50, 0x40);
+#else
 		sb_Init(&p->m_Bank14, 0x3c, 0x40);
 		sb_Init(&p->m_Bank30, 0x44, 0x40);
+#endif
 	}
 
+#ifdef NOLFSRC_64
+	sb_Init2(&p->m_Bank4c, sizeof(Attachment), 0x10, 0x20);
+#else
 	sb_Init2(&p->m_Bank4c, 0x28, 0x10, 0x20);
+#endif
 
 	for (i = 0; i < 11; i++)
 		dl_InitList(&p->m_Lists[i]);
@@ -764,7 +790,11 @@ void CObjLineSystem::_v20(CAttachMgrView* pAttachMgr, ObjectCreateStruct* pStruc
 {
 	CObjBase::_v20(pAttachMgr, pStruct);
 
+#ifdef NOLFSRC_64
+	m_pUnknown1a8 = &((CUnknown390*)pAttachMgr)->m_Bank30;
+#else
 	m_pUnknown1a8 = (uint8*)pAttachMgr + 0x30;
+#endif
 }
 
 

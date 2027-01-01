@@ -724,7 +724,11 @@ inline void netbank_FreeMessages(LMessageList* pList, CNetBank* pBank)
 class NetConnectionResetView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa0];
+#else
 	uint8  m_pad_00[0x6c];
+#endif
 	uint32 m_Unknown6C;                      // 0x6c
 	uint32 m_Flags;                          // 0x70
 	uint32 m_nSent;                          // 0x74
@@ -4677,3 +4681,7 @@ done:
 	// print above; alternative spelling con_Printf(str).
 	dsi_PrintString(str);
 }
+
+#ifdef NOLFSRC_64
+static_assert(sizeof(CNetSentPacketView) == 0xc0, "CNetBank in servermgr.h sizes its records");
+#endif

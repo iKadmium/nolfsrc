@@ -221,12 +221,20 @@ public:
 	                                         //        its +8 points back here)
 	class CClassInfo* m_pClass;              // +0x24  the class manager's record
 	void*  m_Unknown28;                      // +0x28  freed by removal when set
+#ifdef NOLFSRC_64
+	void*  m_Unknown2c;                      // +0x2c  a CMessageRef: nonzero keeps the object out
+#else
 	uint32 m_Unknown2c;                      // +0x2c  nonzero keeps the object out
+#endif
 	                                         //        of the inactive sweep
 	void*  m_pModelFile;                     // +0x30  file identifiers, not names:
 	void*  m_pSkinFile;                      // +0x34  GetModelFilenames resolves both
 	                                         //        through the file manager
+#ifdef NOLFSRC_64
+	uint8 m_pad_38[0x8];
+#else
 	uint8  m_pad_38[0x3c - 0x38];
+#endif
 	LTLink m_StateLink;                      // +0x3c  in the 0x8dc list: actives are
 	                                         //        walked forward, inactives from
 	                                         //        the tail (GetNextObject pair)
@@ -400,7 +408,11 @@ public:
 class PolyGridObject : public LTObject
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b4[0x38];
+#else
 	uint8  m_pad_1b4[0x1e4 - 0x1b4];
+#endif
 	LTLink m_Records;                        // 0x1e4
 };
 

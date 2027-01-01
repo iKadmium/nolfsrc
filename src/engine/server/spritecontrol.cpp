@@ -28,7 +28,11 @@ public:
 class SpriteInstance
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x278];
+#else
 	uint8       m_pad_000[0x1a8];
+#endif
 	Sprite*     m_pSprite;                   // +0x1a8
 	SpriteAnim* m_pCurAnim;                  // +0x1ac
 	uint32*     m_pCurFrame;                 // +0x1b0
@@ -176,11 +180,23 @@ LTRESULT SpriteControl::SetUnknown1b8(uint32 val)
 class CSoundFields
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8    m_pad_00[0x14];
+#endif
 	void*    m_hFile;                        // 0x14  Init's `hFile`
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x8];
+#else
 	uint8    m_pad_18[0x1c - 0x18];
+#endif
 	float    m_fStartTime;                   // 0x1c  Init's `fTime`
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x2c];
+#else
 	uint8    m_pad_20[0x3c - 0x20];
+#endif
 	uint8    m_nPriority;                    // 0x3c
 	uint8    m_pad_3d[0x40 - 0x3d];
 	float    m_fOuterRadius;                 // 0x40

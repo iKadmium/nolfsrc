@@ -146,15 +146,27 @@ public:
 	                                         //       its prev slot doubles as the bank freelist link
 	uint16*  m_pUnknown0c;                   // 0x0c  +8 holds the client-table index
 	LTBOOL   m_bKill;                        // 0x10  set by KillSound
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0xc];
+#else
 	uint8    m_pad_14[0x18 - 0x14];
+#endif
 	void*    m_hSample;                      // 0x18  the mixer's handle
 	uint8    m_pad_1c[0x20 - 0x1c];
 	float    m_fTimer;                       // 0x20  seconds left
 	float    m_fDuration;                    // 0x24
+#ifdef NOLFSRC_64
+	uint32   m_Unknown28;                    // 0x28  a count of holds (smgr.cpp's AddHold)
+#else
 	void*    m_Unknown28;                    // 0x28  keeps a killed sound updating
+#endif
 	uint16   m_Unknown2c;                    // 0x2c  nonzero defers removal; ORed into
 	                                         //       each client's table by sm_ApplyChangeFlags
+#ifdef NOLFSRC_64
+	uint8 m_pad_2e[0x6];
+#else
 	uint8    m_pad_2e[0x30 - 0x2e];
+#endif
 	SoundInstance* m_pNextChanged;           // 0x30  the changed-sounds list at 0x914
 	uint32   m_PlaySoundFlags;               // 0x34
 
@@ -165,7 +177,11 @@ public:
 		class SoundObjectRef* m_pObjectRef;  // 0x38  PLAYSOUND_ATTACHED
 		class LTObject*       m_pObject;     // 0x38  PLAYSOUND_CLIENTLOCAL
 	};
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0x28];
+#else
 	uint8    m_pad_3c[0x60 - 0x3c];          // record size from m_Bank28's sb_Init2
+#endif
 };
 
 // One queued play-sound record for the clients (from 0x1002980d).
@@ -361,7 +377,11 @@ class CMessageBank : public CBankBase
 public:
 	CMessageBank()
 	{
+#ifdef NOLFSRC_64
+		sb_Init(&m_Bank, 0x98, 0x20);            // an SObjData; layout64.cpp checks
+#else
 		sb_Init(&m_Bank, 0x54, 0x20);
+#endif
 	}
 	// Inline: CServerMgr's destructor expands it.
 	virtual ~CMessageBank() { sb_FreeChunks(&m_Bank, 1); }
@@ -445,7 +465,11 @@ public:
 	~CUnknown390();
 	// (the class runs at least to 0x68; the pad below keeps the embedded
 	// copy in CServerMgr at its original 4-byte footprint via the pad_394)
+#ifdef NOLFSRC_64
+	void* m_pad[1];
+#else
 	uint8 m_pad[0x04];
+#endif
 };
 
 // One slot of the object-id map at CUnknown8FC+0x04: a flag byte and the
@@ -500,7 +524,11 @@ public:
 class CAttachMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x80];
+#else
 	uint8 m_pad_00[0x64];
+#endif
 	class Attachment* m_pFreeList;           // +0x64
 };
 
@@ -648,7 +676,11 @@ public:
 	uint32      m_TotalTicks;                // 0x3c
 	uint32      m_MaxTicks;                  // 0x40
 	uint32      m_bPrinted;                  // 0x44  scratch for the sorted dump
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0x8];
+#else
 	uint8       m_pad_48[0x4c - 0x48];
+#endif
 };
 
 // Per-class info reached from SObjData+0x24: the name is the first field and
@@ -735,10 +767,18 @@ public:
 	                                         //        module; FormatString's
 	                                         //        resource source
 	void*  m_pUnknown08;                     // +0x08 (0x814)
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x8];
+#else
 	uint8  m_pad_0c[0x10 - 0x0c];            //       (0x818)
+#endif
 	void   (*m_pDeleteShell)(class IServerShell*);   // +0x10 (0x81c)
 	class IServerShell* m_pServerShell;      // +0x14 (0x820)
+#ifdef NOLFSRC_64
+	void*  m_Unknown18;                      // +0x18 (0x824)  BaseClass
+#else
 	uint32 m_Unknown18;                      // +0x18 (0x824)
+#endif
 	class CClassStats* m_pClassStats;        // +0x1c (0x828)  one 0x4c record
 	                                         //        per class, each with its
 	                                         //        own instance bank at +8
@@ -960,11 +1000,19 @@ public:
 	float           m_Unknown128;            // 0x128  rate scale
 	uint8           m_pad_12c[0x134 - 0x12c];
 	ClientPacketSet m_PacketSets[2][2];      // 0x134
+#ifdef NOLFSRC_64
+	uint8 m_pad_164[0x18];
+#else
 	uint8           m_pad_164[0x170 - 0x164];
+#endif
 	Client*         m_pViewClient;           // 0x170  whose eyes this client uses;
 	                                         //        set skips the first update send
 	LTVector        m_Position;              // 0x174  the update gather centers here
+#ifdef NOLFSRC_64
+	uint8 m_pad_180[0x1c];
+#else
 	uint8           m_pad_180[0x18c - 0x180];
+#endif
 	void*           m_pUnknown18C;           // 0x18c  unhandled packets go here
 	CObjInfo*       m_pObjInfos;             // 0x190  indexed by object id
 	ClientIDList    m_IDLists[2];            // 0x194  ping-pong sent-object id lists
@@ -1047,7 +1095,11 @@ public:
 	int        AttachWorldModel(class LTObject* pObj, char* pName);
 
 public:
+#ifdef NOLFSRC_64
+	void* m_pad_00[2];
+#else
 	uint8 m_pad_00[0x08];
+#endif
 };
 
 // The network manager embedded in the server at 0x6e0 (the name is attested
@@ -1064,7 +1116,11 @@ class CNetBank : public CBankBase
 public:
 	CNetBank()
 	{
+#ifdef NOLFSRC_64
+		sb_Init(&m_Bank, 0xc0, 0x20);            // netmgr.cpp checks
+#else
 		sb_Init(&m_Bank, 0x70, 0x20);
+#endif
 	}
 	// Inline: CNetMgr's destructor expands it.
 	virtual ~CNetBank() { sb_FreeChunks(&m_Bank, 1); }
@@ -1524,7 +1580,11 @@ class CFileBank : public CBankBase
 public:
 	CFileBank()
 	{
+#ifdef NOLFSRC_64
+		sb_Init(&m_Bank, 0x20, 0x20);            // a CFileRef; serverengine.cpp checks
+#else
 		sb_Init(&m_Bank, 0x14, 0x20);
+#endif
 	}
 	// Inline: CFileMgr's destructor expands it and CServerMgr's expands
 	// that, which is why the teardown reaches CServerMgr+0xa44 directly.
@@ -1716,7 +1776,11 @@ public:
 	LTList             m_List54;             // 0x054
 	int                m_ErrorCode;          // 0x064
 	char               m_ErrorString[300];   // 0x068  SetupError formats into it
+#ifdef NOLFSRC_64
+	uint8 m_pad_194[0x8];
+#else
 	uint8              m_pad_194[0x198 - 0x194];
+#endif
 	uint32             m_Unknown198;          // 0x198  cleared when a world starts running
 	uint32             m_ServerFlags;        // 0x19c  SS_PAUSED, and nothing else
 	uint32             m_Unknown1a0;          // 0x1a0  flag bits; bit 0 set while
@@ -1725,22 +1789,50 @@ public:
 	CServerWorld       m_World;              // 0x1a4  exactly fills 8 bytes
 	LightAnim*         m_pLightAnims;        // 0x1ac
 	uint32             m_nLightAnims;        // 0x1b0
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b4[0x94];
+#else
 	uint8              m_pad_1b4[0x210 - 0x1b4];  // (see also m_Flags1A0 below)
+#endif
 	CUnknown210        m_Unknown210;         // 0x210
+#ifdef NOLFSRC_64
+	uint8 m_pad_214[0xec];
+#else
 	uint8              m_pad_214[0x2a0 - 0x214];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_ShadeState[0x74];
+#else
 	uint8              m_ShadeState[0x30c - 0x2a0];  // 0x2a0  what the point-shade
+#endif
 	                                                 //        lookup runs on; only
 	                                                 //        its address is reached
 	LTVector           m_WorldBoxMin;        // 0x30c  the loaded world's bounding box
 	LTVector           m_WorldBoxMax;        // 0x318  (runs right up to 0x324)
 	uint32             m_Unknown324;         // 0x324  bit 0 set once a world is up
 	ILTStream*         m_pWorldStream;       // 0x328  kept open across the world
+#ifdef NOLFSRC_64
+	uint8 m_pad_32c[0x8];
+#else
 	uint8              m_pad_32c[0x330 - 0x32c];
+#endif
 	class CFileTree**  m_pFileTrees;         // 0x330  fs_AddResources' trees
 	uint32             m_nFileTrees;         // 0x334
+#ifdef NOLFSRC_64
+	uint8 m_pad_338[0x60];
+#else
 	uint8              m_pad_338[0x370 - 0x338];
+#endif
+#ifdef NOLFSRC_64
+	uint32             m_pWorldFile;          // 0x370  a flag: CServerWorldFull::m_bLoaded
+#else
 	void*              m_pWorldFile;          // 0x370  null until a world is started
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_374[0x38];
+#else
 	uint8              m_pad_374[0x390 - 0x374];
+#endif
 	CUnknown390        m_Unknown390;         // 0x390
 	// 0x394 .. 0x660 — the object lists. Two links here are walked by the
 	// reconstruction and the rest of the region is unaccounted for.
@@ -1759,16 +1851,28 @@ public:
 	// other nine are initialised somewhere else, or the region holds individual
 	// members that 0x10034fcb happens to be able to stride over. Until one of
 	// those is settled the two known links stay as they are.
+#ifdef NOLFSRC_64
+	uint8 m_pad_394[0x310];
+#else
 	uint8              m_pad_394[0x5c4 - 0x394];
+#endif
 	LTLink             m_Objects;             // 0x5c4  data links to LTObject;
 	                                          //        array entry 1, if it is one
+#ifdef NOLFSRC_64
+	uint8 m_pad_5d0[0x8];
+#else
 	uint8              m_pad_5d0[0x5d4 - 0x5d0];
+#endif
 	LTLink             m_WorldModelObjects;   // 0x5d4  data links to the world-model
 	                                          //        LTObjects; GetHPolyObject walks it
 	                                          //        matching m_pWorldBsp to the 0x330
 	                                          //        record's +0x04 pointer.
 	                                          //        Array entry 2, if it is one
+#ifdef NOLFSRC_64
+	uint8 m_pad_5e0[0x100];
+#else
 	uint8              m_pad_5e0[0x660 - 0x5e0];
+#endif
 
 	// Kept as accessors so the call sites read the same either way, and so
 	// that settling the array question later touches only these two lines.
@@ -1779,7 +1883,11 @@ public:
 	// LTLists from 0x5b0 -- without declaring the array that would cost the
 	// constructor its byte identity. Cast rather than member so the layout
 	// above is untouched.
+#ifdef NOLFSRC_64
+	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x7b8); }   // layout64.cpp checks
+#else
 	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x5b0); }
+#endif
 
 	int                m_bWorldLoaded;        // 0x660  set by LoadWorld
 	void*              m_hWorldFile;          // 0x664  identifier of the loaded world file
@@ -2009,7 +2117,11 @@ struct WMMoveState
 	// and with the member already a pointer that cast becomes a no-op, which
 	// moves wm_PushWithGeometry and takes 0x100253f0 with it.  Cast
 	// placement is source-reachable -- measured, 1651 -> 1650.
+#ifdef NOLFSRC_64
+	void*                 m_pPushList;       // +0x10
+#else
 	uint32                m_pPushList;       // +0x10
+#endif
 	uint32                m_nPushCount;      // +0x14
 	uint8                 m_pad_18[0x54 - 0x18];
 	// +0x54 is unused by this struct. The gate the per-object push filter
@@ -2111,7 +2223,11 @@ extern int g_bCachingEnabled;                    // 0x10051c60
 class CCacheRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 	uint32 m_bWanted;                        // +0x18
 };
 

@@ -242,7 +242,11 @@ class CThreadMsgBank : public CGlobalBankBase
 public:
 	// 0x10015512 (28 bytes) — 0x20-byte elements, cache of thirty-two, and
 	// the grow left at sb_Init's default: three arguments, `add $0xc,%esp`.
+#ifdef NOLFSRC_64
+	__forceinline CThreadMsgBank() { sb_Init(&m_Bank, 0x40, 0x20); }   // lthread.cpp checks
+#else
 	__forceinline CThreadMsgBank() { sb_Init(&m_Bank, 0x20, 0x20); }
+#endif
 	// 0x1001553a (35 bytes).
 	__forceinline ~CThreadMsgBank() { sb_FreeChunks(&m_Bank, 1); }
 
@@ -268,7 +272,11 @@ class CLinkNodeBank : public CGlobalBankBase
 {
 public:
 	// 0x10031daf (28 bytes).
+#ifdef NOLFSRC_64
+	__forceinline CLinkNodeBank() { sb_Init(&m_Bank, sizeof(LTLink), 0x20); }
+#else
 	__forceinline CLinkNodeBank() { sb_Init(&m_Bank, 0x0c, 0x20); }
+#endif
 	// 0x10031dd7 (35 bytes).
 	__forceinline ~CLinkNodeBank() { sb_FreeChunks(&m_Bank, 1); }
 
@@ -471,7 +479,11 @@ class CModelAnimInfoView
 {
 public:
 	CModelAnimOwnerView* m_pAnim;            // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x20];
+#else
 	uint8                m_pad_04[0x20 - 0x04];
+#endif
 };
 
 class CModelAnimOwnerView

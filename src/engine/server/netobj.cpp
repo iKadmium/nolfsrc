@@ -165,7 +165,11 @@ LTBOOL CModelSub14Q458::WalkQ458(void* pArg1, void* pArg2)
 class CObjSaveIndexViewQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x13e];
+#else
 	uint8  m_pad_000[0x0ba];
+#endif
 	uint16 m_nSaveIndex;                     // 0x0ba  saveio.cpp:179
 };
 
@@ -175,7 +179,11 @@ public:
 class CUnknown390SaveViewQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2f0];
+#else
 	uint8  m_pad_000[0x220];
+#endif
 	LTList m_Lists[11];                      // 0x220
 };
 
@@ -252,7 +260,11 @@ public:
 	// +0x48 the tree is asked to resolve.  Offsets read at 0x0045b09d
 	// (`lea 0x4(%esi),%eax`) and 0x0045b073 (`add $0x48,%eax`).
 	char   m_Name[0x48 - 0x04];              // 0x04  the section's name
+#ifdef NOLFSRC_64
+	uint8 m_NodePath[0x8];
+#else
 	uint8  m_NodePath[0x4c - 0x48];          // 0x48
+#endif
 };
 
 // worldtree2.cpp's CWTLinkN48C -- ltlink.h's LTLink plus the owning node
@@ -319,8 +331,13 @@ struct WTFindInfoQ458
 	WTBoxCallbackQ458  m_pfnCallback;        // +0x14   0x0045af73
 	uint32             m_n018;               // +0x18   0x0045af7d
 	void*              m_pUserData;          // +0x1c   0x0045af76
+#ifdef NOLFSRC_64
+	void*              m_n020;               // +0x20
+	void*              m_n024;               // +0x24
+#else
 	uint32             m_n020;               // +0x20   0x0045af84
 	uint32             m_n024;               // +0x24   0x0045af9f
+#endif
 	uint8              m_pad_028[0x44 - 0x28];
 	CWTCodeHolderQ458* m_pCodeHolder;        // +0x44   0x0045af8b
 };
@@ -560,8 +577,16 @@ public:
 	// the same run as CObjBase::m_pad_04.  Raw bytes rather than an array
 	// of a class with a constructor, which is objtypes.h's own idiom for
 	// CObjWorldModel::m_Links1b4 and keeps a `??_H` out of the object.
+#ifdef NOLFSRC_64
+	uint8 m_Links[0xa0];
+#else
 	uint8          m_Links[0x054 - 0x004];   // 0x004
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_054[0x1d0];
+#else
 	uint8          m_pad_054[0x1a8 - 0x054];
+#endif
 	IWorldBspQ458* m_pWorldBsp;              // 0x1a8
 };
 

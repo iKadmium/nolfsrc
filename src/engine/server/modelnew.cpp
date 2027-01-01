@@ -339,7 +339,11 @@ public:
 	float    m_fRelZ;                                   // 0x00c
 	uint16   m_iSelf;                                   // 0x010
 	uint8    m_b012;                                    // 0x012
+#ifdef NOLFSRC_64
+	uint8 m_pad_013[0x9];
+#else
 	uint8    m_pad_013[0x018 - 0x013];
+#endif
 	CMoArray<CModelSub20CQ444*, NoCache> m_Children;    // 0x018 .. 0x028
 	uint32   m_iParent;                                 // 0x028
 	LTMatrix m_Mat2c;                                   // 0x02c
@@ -480,9 +484,21 @@ public:
 	// 0x00489b00, thiscall, one argument (0x0044790b).
 	LTBOOL EvaluateQ444(uint32 hNode);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x110];
+#else
 	uint8  m_pad_000[0x0e8];
+#endif
+#ifdef NOLFSRC_64
+	void*  m_Unknown0e8;                                // 0x0e8
+#else
 	uint32 m_Unknown0e8;                                // 0x0e8
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_0ec[0x1e0];
+#else
 	uint8  m_pad_0ec[0x248 - 0x0ec];
+#endif
 };
 
 
@@ -522,25 +538,57 @@ public:
 	LTBOOL sub_10017b8aQ444(uint32 iSlot, CModelSub1D4Q444* pRec,
 	                        ModelQ444* pModel, char* pName);  // 0x00447800
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_004[0x30];
+#else
 	uint8  m_pad_004[0x024 - 0x004];
+#endif
 	CMoArray<CModelSub20CQ444*, NoCache>  m_Nodes;          // 0x024
 	CMoArray<ModelPieceQ444*, NoCache>    m_Pieces;         // 0x034
 	CMoArray<ModelWeightSetQ444*, NoCache> m_WeightSets;    // 0x044
+#ifdef NOLFSRC_64
+	uint8 m_pad_054[0x28];
+#else
 	uint8  m_pad_054[0x070 - 0x054];
+#endif
 	CMoArray<LTMatrix, NoCache>           m_NodeTransforms; // 0x070
+#ifdef NOLFSRC_64
+	uint8 m_pad_080[0x8];
+#else
 	uint8  m_pad_080[0x084 - 0x080];
+#endif
 	CMoDataRefQ444 m_Names;                                 // 0x084 (0x00446db4)
+#ifdef NOLFSRC_64
+	uint8 m_pad_08c[0xd8];
+#else
 	uint8  m_pad_08c[0x154 - 0x08c];
+#endif
 	CMoArray<ModelSocketQ444*, NoCache>   m_Sockets;        // 0x154
+#ifdef NOLFSRC_64
+	uint8 m_pad_164[0x18];
+#else
 	uint8  m_pad_164[0x174 - 0x164];
+#endif
 	void*  m_pDataBlock;                                    // 0x174
+#ifdef NOLFSRC_64
+	uint8 m_pad_178[0x28];
+#else
 	uint8  m_pad_178[0x190 - 0x178];
+#endif
 	CModelSub1D4Q444* m_pChildModels[16];                   // 0x190
 	uint32 m_nChildModels;                                  // 0x1d0
+#ifdef NOLFSRC_64
+	uint8 m_Sub1d4[0x54];
+#else
 	uint8  m_Sub1d4[0x204 - 0x1d4];                         // 0x1d4
+#endif
 	uint32 m_nFileVersion;                                  // 0x204
 	int32  m_CacheCount;                                    // 0x208
+#ifdef NOLFSRC_64
+	uint8 m_pad_20c[0xd0];
+#else
 	uint8  m_pad_20c[0x2c0 - 0x20c];
+#endif
 	CModelSub20CQ444* m_pSub20c;                            // 0x2c0
 };
 

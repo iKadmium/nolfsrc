@@ -157,7 +157,11 @@ public:
 	uint8    m_pad_144[0x150 - 0x144];
 	LTLink   m_Link150;                      // 0x150  m_pData is the object
 	float    m_fLink170Key;                  // 0x15c
+#ifdef NOLFSRC_64
+	uint8 m_pad_160[0x14];
+#else
 	uint8    m_pad_160[0x170 - 0x160];
+#endif
 	LTLink   m_Link170;                      // 0x170  m_pData is the object
 	void*    m_pUnknown17c;                  // 0x17c
 	uint16   m_n180;                         // 0x180
@@ -270,7 +274,11 @@ public:
 	CObjContainer();                         // 0x10025630
 
 	uint16 m_ContainerCode;                  // 0x270
+#ifdef NOLFSRC_64
+	uint8 m_pad_272[0x6];
+#else
 	uint8  m_pad_272[0x274 - 0x272];
+#endif
 };
 
 // A canvas draws itself, so it carries a callback and the distance it wants
@@ -337,7 +345,11 @@ public:
 
 	void*    m_pUnknown1a8;                  // 0x1a8
 	void*    m_pUnknown1ac;                  // 0x1ac
+#ifdef NOLFSRC_64
+	uint8 m_Storage[0x40];
+#else
 	uint8    m_Storage[0x1ec - 0x1b0];       // 0x1b0
+#endif
 	void*    m_pCursorA;                     // 0x1ec
 	void*    m_pCursorB;                     // 0x1f0
 	LTVector m_v1f4;                         // 0x1f4

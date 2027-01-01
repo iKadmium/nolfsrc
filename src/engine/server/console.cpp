@@ -4,6 +4,9 @@
 // Console variables live in a hash keyed by name, including the terminating
 // zero — which is why the length passed to the lookup is one more than the
 // string length. The file name is ours.
+#ifdef NOLFSRC_64
+#include <stddef.h>
+#endif
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -347,7 +350,11 @@ void con_Term(ConsoleState* pState)
 
 	dhash_Free(pState->m_hVarHash);
 
+#ifdef NOLFSRC_64
+	memset(pState, 0, offsetof(ConsoleState, m_pad_44));
+#else
 	memset(pState, 0, 0x44);
+#endif
 }
 
 
@@ -840,7 +847,11 @@ void con_RunString3(ConsoleState* pState, char* pString, int nSource)
 // that belong to whoever embedded it.
 void cc_InitState(CServerMgr* pMgr, ConsoleState* pState)
 {
+#ifdef NOLFSRC_64
+	memset(pState, 0, offsetof(ConsoleState, m_pad_44));
+#else
 	memset(pState, 0, 0x44);
+#endif
 
 	pState->m_pSavers = LTNULL;
 	pState->m_nSavers = 0;

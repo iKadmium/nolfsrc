@@ -1961,7 +1961,11 @@ LTRESULT TCPDriver::GetQueryResults(NetSession** ppList)
 				pSession->m_Ping = (uint32)(pResp->m_UnknownA0 * 1000.0f);
 
 				memset(&pSession->m_guidInst, 0, sizeof(LTGUID));
+#ifdef NOLFSRC_64
+				memcpy(&pSession->m_guidInst, &pResp, sizeof(pResp));
+#else
 				pSession->m_guidInst.a = (uint32)pResp;
+#endif
 				memset(&pSession->m_guidApp, 0, sizeof(LTGUID));
 
 				sprintf(pSession->m_HostIP, "%d.%d.%d.%d",

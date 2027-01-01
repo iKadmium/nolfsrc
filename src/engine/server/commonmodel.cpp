@@ -1439,7 +1439,11 @@ public:
 	CUnknownD974();                          // 0x10016534
 	// 0x10016578 — the same record with its owner and its 0x18 word given
 	// by argument, which is what slot 0x0c news up.
+#ifdef NOLFSRC_64
+	CUnknownD974(CUnknownD9E4* pOwner, void* n18);
+#else
 	CUnknownD974(CUnknownD9E4* pOwner, uint32 n18);
+#endif
 
 	virtual ~CUnknownD974();                 // 0x100165ac, vtable 0x1004d974
 	// Slots 1 and 2 are the getter and the setter for the owner at +0x2c —
@@ -1450,7 +1454,11 @@ public:
 	// constructor on them (names ours).
 	virtual CUnknownD9E4* _v04();            // 0x10016558
 	virtual void _v08(CUnknownD9E4* pOwner); // 0x1001665e
+#ifdef NOLFSRC_64
+	virtual CUnknownD974* _v0c(CUnknownD9E4* pOwner, void* n18);
+#else
 	virtual CUnknownD974* _v0c(CUnknownD9E4* pOwner, uint32 n18);  // 0x10016668
+#endif
 
 	// 0x100165e5 — three fields cleared and the 0x20-element collection
 	// assigned from a fresh empty one, exactly the shape Model's own
@@ -1491,7 +1499,11 @@ public:
 	// knows how many children to read (name ours).
 	Model::CModelSub20C* m_pSub20c04;        // 0x04
 	CMoArray<CModelXform, NoCache> m_Array08;// 0x08 .. 0x18
+#ifdef NOLFSRC_64
+	void*  m_Unknown18;                      // 0x18  the parent
+#else
 	uint32 m_Unknown18;                      // 0x18
+#endif
 	// The elements are CUnknownD974*, which the release names: the
 	// BaseDelete the array's own teardown reaches (0x1001ba94) is this
 	// class's own, and 0x1001bb37 fills the array with recursively-read
@@ -1567,7 +1579,11 @@ CUnknownD974::CUnknownD974()
 	sub_100165e5();
 }
 
+#ifdef NOLFSRC_64
+CUnknownD974::CUnknownD974(CUnknownD9E4* pOwner, void* n18)
+#else
 CUnknownD974::CUnknownD974(CUnknownD9E4* pOwner, uint32 n18)
+#endif
 {
 	sub_100165e5();
 
@@ -1627,7 +1643,11 @@ void CUnknownD974::_v08(CUnknownD9E4* pOwner)
 	m_pOwner2c = pOwner;
 }
 
+#ifdef NOLFSRC_64
+CUnknownD974* CUnknownD974::_v0c(CUnknownD9E4* pOwner, void* n18)
+#else
 CUnknownD974* CUnknownD974::_v0c(CUnknownD9E4* pOwner, uint32 n18)
+#endif
 {
 	return new CUnknownD974(pOwner, n18);
 }
@@ -1927,7 +1947,11 @@ LTBOOL CUnknownD974::sub_1001bb37(ILTStream* pStream)
 	for (i = 0; i < m_pSub20c04->m_Array18.GetSize(); i++)
 	{
 		pChild = BaseNew(sub_1001671c()->GetAlloc(),
+#ifdef NOLFSRC_64
+		                 (CUnknownD974*)0, 1, _v04(), this);
+#else
 		                 (CUnknownD974*)0, 1, _v04(), (uint32)this);
+#endif
 		if (!pChild)
 			return LTFALSE;
 
@@ -3240,7 +3264,11 @@ public:
 class CAnimInfoQ44C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c];
+#else
 	uint8    m_pad_00[0x14];
+#endif
 	LTVector m_vAnimBinding;                 // 0x14
 };
 

@@ -166,7 +166,11 @@ public:
 	LTLink* Allocate() { return (LTLink*)sm_sb_Allocate(&m_Bank); }
 #endif
 
+#ifdef NOLFSRC_64
+	void*      m_vptr;
+#else
 	uint8      m_vptr[4];
+#endif
 	StructBank m_Bank;                       // +0x04
 };
 
@@ -1196,6 +1200,16 @@ LTBOOL CServerMgr::Init()
 		m_Unknown7f8 = 0;
 		m_Unknown7f4 = 0;
 
+#ifdef NOLFSRC_64
+		sb_Init2(&m_ObjectListBank, sizeof(ObjectList), 0x10, 4);
+		sb_Init2(&m_ObjectLinkBank, sizeof(ObjectLink), 0x80, 0x40);
+		sb_Init2(&m_Bank848, 0x28, 0x20, 0x20);  // packet.cpp's InterObjectLink, which checks
+		sb_Init2(&m_Bank9D4, 0x168, 0x30, 0x20); // CQueuedMsgView, below
+		sb_Init2(&m_Bank864, 2 * sizeof(LTLink), 0x20, 0x10);   // CQueuedMsgNode
+		sb_Init2(&m_Bank0C, 0x30, 0x10, 0x10);   // CCacheRecView, below
+		sb_Init2(&m_Bank28, sizeof(SoundInstance), 0x10, 0x10);
+		sb_Init2(&m_PropBank, sizeof(ObjectProp), 0x10, 0x10);
+#else
 		sb_Init2(&m_ObjectListBank, 8, 0x10, 4);
 		sb_Init2(&m_ObjectLinkBank, 8, 0x80, 0x40);
 		sb_Init2(&m_Bank848, 0x14, 0x20, 0x20);
@@ -1204,6 +1218,7 @@ LTBOOL CServerMgr::Init()
 		sb_Init2(&m_Bank0C, 0x1c, 0x10, 0x10);
 		sb_Init2(&m_Bank28, 0x60, 0x10, 0x10);
 		sb_Init2(&m_PropBank, 0xc0, 0x10, 0x10);
+#endif
 		sb_Init2(&m_Bank89C, 10, 0x20, 0x20);
 
 		m_MessageBank.m_Bank.m_Unknown08 = 0x40;
@@ -5270,7 +5285,11 @@ LTBOOL CServerMgr::_v04(void* pA, void* pB)
 {
 	SetupGlobals();
 
+#ifdef NOLFSRC_64
+	sm_AddClientForConnection(this, (NetConnection*)pA, (int)(size_t)pB);
+#else
 	sm_AddClientForConnection(this, (NetConnection*)pA, (int)pB);
+#endif
 
 	return LTTRUE;
 }
@@ -5428,7 +5447,11 @@ void sm_DropConnection(CServerMgr* pMgr, NetConnection* pConn)
 class CModelInstView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x2d8];
+#else
 	uint8        m_pad_00[0x1dc];
+#endif
 	class Model* m_pModel;                   // +0x1dc
 };
 
@@ -6342,7 +6365,11 @@ public:
 	int GetSpaceLeft();                      // 0x1000e845
 	int GetSpaceLeftCall();                  // stand-in, see below
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x5a];
+#else
 	uint8  m_pad_00[0x36];
+#endif
 	uint16 m_MaxDataLen;                     // +0x36
 	uint16 m_Pos;                            // +0x38
 };
@@ -6572,9 +6599,17 @@ void sm_EndWorldD(CServerMgr* pMgr)
 class CClientAttachView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x188];
+#else
 	uint8  m_pad_00[0x164];
+#endif
 	LTLink m_AttachLink;                     // +0x164
+#ifdef NOLFSRC_64
+	uint8 m_pad_170[0x18];
+#else
 	uint8  m_pad_170[0x180 - 0x170];
+#endif
 	LTLink m_AttachHead;                     // +0x180
 };
 
@@ -6741,7 +6776,11 @@ void sm_PingObjects(CServerMgr* pMgr, LTObject* pObj)
 class CClassFlagsView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint32 m_Flags;                          // +0x08
 };
 
@@ -7569,11 +7608,19 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x3c];
+#else
 	uint8  m_pad_00[0x20];
+#endif
 	float  m_fTimer;                         // +0x20
 	uint8  m_pad_24[0x28 - 0x24];
 	uint32 m_nListeners;                     // +0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x10];
+#else
 	uint8  m_pad_2c[0x34 - 0x2c];
+#endif
 	uint32 m_PlaySoundFlags;                 // +0x34
 };
 
@@ -8030,9 +8077,17 @@ void sm_BroadcastCacheFile(CServerMgr* pMgr, uint32 fileType, uint16 nFileID)
 class CObjectModelView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x2d8];
+#else
 	uint8        m_pad_00[0x1dc];
+#endif
 	class Model* m_pModel;                   // +0x1dc
+#ifdef NOLFSRC_64
+	uint8 m_pad_1e0[0x30];
+#else
 	uint8        m_pad_1e0[0x204 - 0x1e0];
+#endif
 	// +0x204 — only ever read as "does this container-type object have one";
 	// nonzero makes the change-flag reader set the attachment bit even with
 	// no attachment list (name ours).
@@ -8279,7 +8334,11 @@ public:
 		return this;
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8          m_pad_00[0x2c];
+#endif
 	IObjDataOwned* m_pOwned2c;               // +0x2c
 };
 
@@ -8644,7 +8703,13 @@ void* sm_AddSoundRecord(CServerMgr* pMgr, int n)
 	LTLink*         pCur;
 	LTLink*         pHead;
 
+#ifdef NOLFSRC_64
+	static_assert(sizeof(CQueuedMsgView) == 0x168 && sizeof(CQueuedMsgNode) == 2 * sizeof(LTLink) &&
+	              sizeof(CCacheRecView) == 0x30, "CServerMgr::Init sizes these banks");
+	memset(pRec, 0, sizeof(CQueuedMsgView));
+#else
 	memset(pRec, 0, 0x160);
+#endif
 
 	dl_InitList(&pRec->m_List140);
 
@@ -9241,8 +9306,13 @@ void CServerThread::ProcessMessage(LThreadMessage* pMsg)
 
 		reply.m_Data[0] = (dResult != LT_OK);
 		reply.m_Data[2] = 0;
+#ifdef NOLFSRC_64
+		reply.m_Data[3] = (size_t)pFile;
+		reply.m_Data[4] = (size_t)pModel;
+#else
 		reply.m_Data[3] = (uint32)pFile;
 		reply.m_Data[4] = (uint32)pModel;
+#endif
 
 		m_OutgoingQueue.PostMessage(&reply);
 	}
@@ -9270,7 +9340,11 @@ public:
 	uint32 GetTrackerCount();                // 0x100250a4 / 0x0045b430
 	char*  GetFilename();                    // 0x100250b7 / 0x0045b450
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2f8];
+#else
 	uint8          m_pad_000[0x1f8];
+#endif
 	LTAnimTracker* m_pTrackerList;           // 0x1f8  (0x004672a3)
 };
 
@@ -9664,17 +9738,33 @@ inline Client::Client()
 class CSoundRangeView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8    m_pad_00[0x14];
+#endif
 	// +0x14 — a record whose +0x08 is the sound's id, read as a uint16 both
 	// for the wire and as snd_FindSentState's hash key (names ours).
 	class CSoundIDRec* m_pIDRec;             // +0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x8];
+#else
 	uint8    m_pad_18[0x1c - 0x18];
+#endif
 	float    m_fStartTime;                   // +0x1c  m_Time when it began
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x1c];
+#else
 	uint8    m_pad_20[0x34 - 0x20];
+#endif
 	// +0x34 — servermgr.h types this uint32; the shipped read is `mov ..,%ax`
 	// and the mask that follows is 16-bit, so the field is a WORD.
 	uint16   m_Flags;                        // +0x34
+#ifdef NOLFSRC_64
+	uint8 m_pad_36[0xe];
+#else
 	uint8    m_pad_36[0x3c - 0x36];
+#endif
 	uint8    m_Unknown3c;                    // +0x3c
 	uint8    m_pad_3d[0x40 - 0x3d];
 	float    m_fRadius;                      // +0x40
@@ -9760,9 +9850,17 @@ void snd_MergeSentState(CSoundSentState* pStored, CSoundSentState* pNew);
 class CSoundHoldView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x44];
+#else
 	uint8  m_pad_00[0x28];
+#endif
 	uint32 m_nHolds;                         // +0x28  SoundInstance::m_Unknown28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x10];
+#else
 	uint8  m_pad_2c[0x34 - 0x2c];
+#endif
 	uint32 m_PlaySoundFlags;                 // +0x34
 
 	void AddHold()                           // 0x10029b42
@@ -10034,7 +10132,11 @@ void sub_100298d9(CServerMgr* pMgr, SoundInstance* pSound, CObjInfo* pInfo,
 
 	if (pInfo->m_ChangeFlags & 2)
 	{
+#ifdef NOLFSRC_64
+		lmsg_WriteCompPos(&((ServerMessage*)pMsg)->m_Write, &pSnd->m_vPos,
+#else
 		lmsg_WriteCompPos((LMessageImpl*)((uint8*)pMsg + 8), &pSnd->m_vPos,
+#endif
 		                  (CPosRef*)&pMgr->m_World);
 	}
 }
@@ -10241,7 +10343,11 @@ void sm_GatherContainers(LTObject* pObj, void* pUser)
 				return;
 #endif
 
+#ifdef NOLFSRC_64
+			LTMatrix* pMat = &((WorldModelObject*)pObj)->m_Transform230;
+#else
 			LTMatrix* pMat = (class LTMatrix*)((uint8*)pObj + 0x230);
+#endif
 			MatVMul_H(&vLocal, pMat, &pGather->m_Position);
 
 			if (bsp_PointInside((BSPNode*)pBsp->m_pGeometry, &vLocal) != 0)
@@ -10872,7 +10978,11 @@ public:
 void* ph_CreateHolder(CPacketHolderDesc* pDesc, uint32 nFlags);  // 0x0042fbc0
 // servermessage.cpp's spelling: the holder view it defines this against.
 class CPacketHolderView;
+#ifdef NOLFSRC_64
+void  ph_SetUnknown74(CPacketHolderView* pHolder, void* nValue);
+#else
 void  ph_SetUnknown74(CPacketHolderView* pHolder, uint32 nValue);  // 0x1000e622
+#endif
 
 // The three slots the descriptor carries. 0x00463d10 is byte-for-byte server
 // 0x1002712c, which svtiny.cpp reconstructs as cb_Sub2712C; 0x00463d20 is
@@ -10939,7 +11049,11 @@ public:
 class CClientF12CView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x140];
+#else
 	uint8 m_pad_000[0x12c];
+#endif
 	float m_f12c;                            // +0x12c
 };
 
@@ -11108,7 +11222,11 @@ Client* sm_AddClientForConnection(CServerMgr* pMgr, NetConnection* pConn,
 	}
 
 	ph_SetUnknown74((CPacketHolderView*)pClient->m_pUnknown18C,
+#ifdef NOLFSRC_64
+	                pMgr);
+#else
 	                (uint32)pMgr);                           // 0x00463977
+#endif
 
 	// 0x00463985 `mov [esi+8],esi`, 0x00463989 `call 0x00463cc0`
 	// (CheapLTLink::AddAfter, out of line in both images), 0x00463994
@@ -11590,7 +11708,11 @@ public:
 class CObjSpriteQ291
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x298];
+#else
 	uint8  m_pad_000[0x1bc];
+#endif
 	uint32 m_Unknown1bc;                     // 0x1bc
 };
 
@@ -11599,7 +11721,11 @@ public:
 class CObjModelQ291
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x310];
+#else
 	uint8  m_pad_000[0x204];
+#endif
 	uint32 m_Unknown204;                     // 0x204
 };
 
@@ -11608,7 +11734,11 @@ public:
 class CObjContainerQ291
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x388];
+#else
 	uint8  m_pad_000[0x270];
+#endif
 	uint16 m_ContainerCode;                  // 0x270
 };
 
@@ -11619,10 +11749,18 @@ public:
 class CSObjDataQ291
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x50];
+#else
 	uint8          m_pad_000[0x2c];
+#endif
 	ServerMessage* m_pSFXMessage;            // +0x2c
 	void*          m_pModelFile;             // +0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_034[0x30];
+#else
 	uint8          m_pad_034[0x4c - 0x34];
+#endif
 	uint32         m_Unknown4c;              // +0x4c
 	uint16         m_ClientChangeFlags;      // +0x50
 	uint16         m_NetFlags;               // +0x52
@@ -12084,9 +12222,17 @@ CSoundSentState* snd_FindSentState(Client* pClient, uint16 nSoundID)
 class CClientDtorView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x148];
+#else
 	uint8                m_pad_000[0x134];
+#endif
 	CClientPacketSetView m_PacketSets[2][2];             // 0x134
+#ifdef NOLFSRC_64
+	uint8 m_pad_164[0x2d8];
+#else
 	uint8                m_pad_164[0x3e0 - 0x164];
+#endif
 };
 
 class CClientFilesView;

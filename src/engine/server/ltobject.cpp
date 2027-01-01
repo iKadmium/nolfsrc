@@ -542,7 +542,11 @@ void wt_InsertPoints(CWorldBspView* pWorld, CWorldNodeView* pNode,
 class CPolyGridView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2c8];
+#else
 	uint8  m_pad_000[0x1e4];
+#endif
 	LTLink m_Link1e4;                        // 0x1e4
 	uint32 m_Width;                          // 0x1f0
 	uint32 m_Height;                         // 0x1f4
@@ -727,3 +731,7 @@ void pg_FreeData(LTObject* pObj)
 		pCur = pNext;
 	}
 }
+
+#ifdef NOLFSRC_64
+static_assert(sizeof(PGRecord) == 0x40, "dsi.cpp sizes this bank's records");
+#endif

@@ -316,7 +316,11 @@ public:
 class ModelNode
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8    m_pad_00[0x04];
+#endif
 	// 0x04, 0x08, 0x0c — where this node sits relative to its parent,
 	// recomputed by 0x10017517 as the translation of the parent's inverse
 	// times this node's own transform. A root node (no parent in range)
@@ -324,13 +328,21 @@ public:
 	float    m_fRelX;                        // 0x04
 	float    m_fRelY;                        // 0x08
 	float    m_fRelZ;                        // 0x0c
+#ifdef NOLFSRC_64
+	uint8 m_pad_10[0x24];
+#else
 	uint8    m_pad_10[0x28 - 0x10];
+#endif
 	// 0x28 — this node's parent, as an index into the model's node array.
 	// A root's index is out of range (the tree writes all-ones), which is
 	// the test 0x10017517 makes.
 	uint32   m_iParent;                      // 0x28
 	LTMatrix m_Transform;                    // 0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_6c[0x4c];
+#else
 	uint8    m_pad_6c[0xb0 - 0x6c];
+#endif
 	char*    m_pName;                        // +0xb0
 };
 // EvalSocket reads every field of a socket: the offset the attachment sits
@@ -1160,10 +1172,18 @@ class ModelInstance : public LTObject
 public:
 	// (LTObject runs to 0x1b4 now that m_pWMIface is named)
 	ModelInstanceHookFn m_HookFn;            // 0x1b4
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b8[0x10];
+#else
 	uint8               m_pad_1b8[0x1c0 - 0x1b8];
+#endif
 	LTAnimTracker       m_AnimTracker;       // 0x1c0
 	LTAnimTracker*      m_pTrackerList;      // 0x1f8  extra trackers, singly linked
+#ifdef NOLFSRC_64
+	uint8 m_pad_1fc[0x10];
+#else
 	uint8               m_pad_1fc[0x204 - 0x1fc];
+#endif
 	uint32              m_HiddenPieces;      // 0x204  one bit per piece
 };
 
@@ -1221,13 +1241,30 @@ public:
 	                                         //        later addition to the
 	                                         //        constructor's body
 	LTMatrix*  m_pObjTransform;              // 0x0e4  where the model sits
+#ifdef NOLFSRC_64
+	void*      m_Unknown_e8;                 // 0x0e8  the transforms
+#else
 	uint32     m_Unknown_e8;                 // 0x0e8
+#endif
+#ifdef NOLFSRC_64
+	void*      m_Unknown_ec;                 // 0x0ec  the node control function; set by the setup call:
+#else
 	uint32     m_Unknown_ec;                 // 0x0ec  set by the setup call:
+#endif
 	                                         //        nonzero = the transforms
 	                                         //        come back world-relative
+#ifdef NOLFSRC_64
+	void*      m_Unknown_f0;                 // 0x0f0  its data
+	void*      m_Unknown_f4;                 // 0x0f4  and its object
+#else
 	uint32     m_Unknown_f0;                 // 0x0f0
 	uint32     m_Unknown_f4;                 // 0x0f4
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_0f8[0x1c8];
+#else
 	uint8      m_pad_0f8[0x248 - 0x0f8];
+#endif
 };
 
 // CommonModelLT's own vtable is not the one m_pModelLT points at. Reached

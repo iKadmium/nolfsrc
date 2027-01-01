@@ -417,11 +417,19 @@ public:
 class CModelNode_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8          m_pad_00[0x04];
+#endif
 	LTVector       m_vOffset;                // 0x04
 	uint16         m_iNode;                  // 0x10
 	uint8          m_Flags;                  // 0x12
+#ifdef NOLFSRC_64
+	uint8 m_pad_13[0x11];
+#else
 	uint8          m_pad_13[0x1c - 0x13];
+#endif
 	CModelNode_C** m_pChildren;              // 0x1c  (m_Array18's array)
 	uint32         m_nChildren;              // 0x20
 	uint8          m_pad_24[0x28 - 0x24];
@@ -431,17 +439,37 @@ public:
 class CModel_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8          m_pad_00[0x28];
+#endif
 	CModelNode_C** m_pNodes;                 // 0x028  m_Nodes' array
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x28];
+#else
 	uint8          m_pad_2c[0x48 - 0x2c];
+#endif
 	CWeightSet_C** m_pWeightSets;            // 0x048  m_WeightSets' array
 	uint32         m_nWeightSets;            // 0x04c
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0x34];
+#else
 	uint8          m_pad_50[0x74 - 0x50];
+#endif
 	LTMatrix*      m_pTransforms;            // 0x074  m_NodeTransforms' array
 	uint32         m_nTransforms;            // 0x078
+#ifdef NOLFSRC_64
+	uint8 m_pad_7c[0x114];
+#else
 	uint8          m_pad_7c[0x168 - 0x7c];
+#endif
 	CAnimInfo_C*   m_pAnims;                 // 0x168  m_AnimArray's array
+#ifdef NOLFSRC_64
+	uint8 m_pad_16c[0x1e8];
+#else
 	uint8          m_pad_16c[0x2c0 - 0x16c];
+#endif
 	CModelNode_C*  m_pRootNode;              // 0x2c0
 };
 
@@ -763,7 +791,11 @@ void CTransformMaker_C::ProcessNode(uint32 iNode, LTMatrix* pParent)
 class CVisObject_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xac];
+#else
 	uint8    m_pad_00[0x58];
+#endif
 	uint32   m_Unknown58;                    // 0x058  the visit mark
 };
 
@@ -1054,9 +1086,17 @@ void wt_CollectList_C(CVisLinkHead_C* pHead, CVisObject_C*** ppArray,
 class CVisObj_D
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xac];
+#else
 	uint8    m_pad_00[0x58];
+#endif
 	uint32   m_nMark;                        // 0x058
+#ifdef NOLFSRC_64
+	uint8 m_pad_5c[0x1a8];
+#else
 	uint8    m_pad_5c[0x18c - 0x5c];
+#endif
 	LTVector m_Pos;                          // 0x18c
 	uint8    m_pad_198[0x1a4 - 0x198];
 	float    m_Radius;                       // 0x1a4
