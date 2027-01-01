@@ -368,6 +368,9 @@ public:
 	virtual void _v04();
 	virtual void _v08(void* pRec);
 	virtual void Term();                     // slot 3; called by CServerMgr::Term
+	// 0x1002ce15 - not virtual. The body is in smgrnew.cpp: server.dll calls
+	// it there and lithtech.exe expands it.
+	void* Allocate();
 
 	StructBank m_Bank;                       // +0x04
 	uint32     m_Unknown20;                  // +0x20
@@ -1687,7 +1690,10 @@ public:
 	// 0x10033fca — tell one client which of its command bits changed this
 	// frame, as a list of indices and a count (name ours).
 	void NotifyCommandChanges(class Client* pClient, uint8* pChanged,
-	                          uint32 nChanged);
+	                          int nChanged);
+	// 0x10033253 — make every client's table of object records long enough
+	// for nCount ids (name ours).
+	void GrowClientObjInfos(uint32 nCount);
 	LPBASECLASS CreateObject(HCLASS hClass, ObjectCreateStruct* pStruct);  // 0x10033126
 	void   Term();                           // 0x1003233f
 
