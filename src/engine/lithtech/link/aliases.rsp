@@ -2095,6 +2095,7 @@
 # slot 14 (WriteToMessageObject) AND slot 15 (WriteToLoadSaveMessageObject): the two
 # bodies are identical and folded, as in server.dll (its aliases.rsp, same pair).
 /ALTERNATENAME:?WriteToLoadSaveMessageObject@ILTCSBase@@UAEKPAVILTMessage@@PAVLTObject@@@Z=?WriteToMessageObject@ILTCSBase@@UAEKPAVILTMessage@@PAVLTObject@@@Z
+/ALTERNATENAME:?sav_SaveObject@@YAXPAVCServerMgr@@PAVLTObject@@PAVILTStream@@K@Z=?sav_SaveObject@@YAXPAVSavServerMgr@@PAVSavObject@@PAVILTStream@@K@Z
 /ALTERNATENAME:?sav_SaveObjects@@YAKPAVCServerMgr@@PAVILTStream@@PAUObjectList@@KK@Z=?sav_SaveObjectsNoResult@@YAXPAVCServerMgr@@PAVILTStream@@PAUObjectList@@KK@Z
 /ALTERNATENAME:?sm_CreateInterlink@@YAKPAVCServerMgr@@PAVLTObject@@1K@Z=?sm_CreateInterObjectLink@@YAKPAVCLinkMgrView@@PAVCLinkedObject@@1H@Z
 /ALTERNATENAME:?un390_CreateAttachment@@YAKPAXPAVLTObject@@GKPAM20@Z=?am_CreateAttachment@@YAKPAVCObjMgrView@@PAVCObjLinked@@GHPAV?$_CVector@M@@PAVLTRotation@@PAPAVAttachment@@@Z
