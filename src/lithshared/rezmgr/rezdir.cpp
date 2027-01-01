@@ -937,7 +937,11 @@ BOOL_X380 CRezMgrX380::ReadEmulationDirectory(CRezFileDirectoryEmulationX380* pR
 	char sTypeStr[5];
 	char sDrive[4];
 	char sType[5];
+#ifdef NOLFSRC_64
+	intptr_t hFind;
+#else
 	long hFind;
+#endif
 
 	strcpy(sPath, sParamPath);
 	if (sPath[strlen(sPath) - 1] != '\\')

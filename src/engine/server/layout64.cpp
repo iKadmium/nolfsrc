@@ -8,6 +8,7 @@
 #include "servermgr.h"
 #include "ltobject_internal.h"
 #include "objtypes.h"
+#include "ltserverobj.h"
 
 #define SAME(A, a, B, b) \
 	static_assert(offsetof(A, a) == offsetof(B, b), #A "::" #a " is not where " #B "::" #b " is")
@@ -53,7 +54,14 @@ SAME(ContainerInstance, m_ContainerCode, CObjContainer, m_ContainerCode);
 
 // Numbers that servermgr.h has to write out, because the class is not known there.
 static_assert(sizeof(SObjData) == 0x98, "CMessageBank sizes its records");
-static_assert(offsetof(CServerMgr, m_Objects) == 0x7b8 + sizeof(LTList) + offsetof(LTList, m_Head),
+static_assert(offsetof(CServerMgr, m_Objects) == 0x838 + sizeof(LTList) + offsetof(LTList, m_Head),
               "CServerMgr::ObjectLists is not where the lists are");
+
+// CClassInfo is the SDK's ClassDef, or the stats record, as its comment says.
+SAME(CClassInfo, m_Stats, ClassDef, m_pInternal);
+SAME(CClassInfo, m_pClassDef, CClassStats, m_pClass);
+static_assert(sizeof(CClassStats) == sizeof(void*) + offsetof(CClassInfo, m_pStaticObject), "the static object is the record's last field");
+
+static_assert(offsetof(LTObject, m_pSData) == 0x250, "packet.cpp's CLinkedObject has this number");
 
 #endif  // NOLFSRC_64

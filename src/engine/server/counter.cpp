@@ -12,6 +12,9 @@
 // so a slow frame does not lose the sends it should have made.
 //
 // The file name is ours.
+#ifdef NOLFSRC_64
+#include <stddef.h>
+#endif
 #include <windows.h>
 #include <math.h>
 #include <string.h>
@@ -747,8 +750,13 @@ void sub_10001ae6(CClassMgr* pClassMgr)
 	{
 		ClassDef* pClass = ppClasses[i];
 
+#ifdef NOLFSRC_64
+		sub_10001b24(pClass, offsetof(ClassDef, m_ConstructFn));
+		sub_10001b24(pClass, offsetof(ClassDef, m_DestructFn));
+#else
 		sub_10001b24(pClass, 0x0c);
 		sub_10001b24(pClass, 0x10);
+#endif
 	}
 }
 
@@ -978,7 +986,7 @@ class CFileTreeRecView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x10];
+	uint8 m_pad_00[0x18];
 #else
 	uint8 m_pad_00[0x0c];
 #endif
@@ -1338,7 +1346,11 @@ void cb_ReleaseModule(CModuleRef* pRef)
 // were not allocated through it.
 void cb_FreeModule(void* p)
 {
+#ifdef NOLFSRC_64
+	cb_ReleaseModule(((CClassModuleView*)p)->m_pModuleRef);
+#else
 	cb_ReleaseModule(((CModuleRef**)p)[2]);
+#endif
 
 	free(p);
 }

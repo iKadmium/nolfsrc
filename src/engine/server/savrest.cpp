@@ -359,19 +359,19 @@ class SavServerMgrQ4S
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xb40];
+	uint8 m_pad_000[0xbc8];
 #else
 	uint8         m_pad_000[0x804];
 #endif
 	void*         m_pClassMgr;               // 0x804
 #ifdef NOLFSRC_64
-	uint8 m_pad_808[0x200];
+	uint8 m_pad_808[0x220];
 #else
 	uint8         m_pad_808[0x95c - 0x808];
 #endif
 	uint16        m_SkyObjects[30];          // 0x95c
 #ifdef NOLFSRC_64
-	uint8 m_pad_998[0xc4];
+	uint8 m_pad_998[0xe4];
 #else
 	uint8         m_pad_998[0xa2c - 0x998];
 #endif

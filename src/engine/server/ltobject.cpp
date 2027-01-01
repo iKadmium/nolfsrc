@@ -54,7 +54,11 @@ class StructBank
 public:
 	uint8  m_pad_00[0x08];
 	uint32 m_GrowCount;                      // +0x08  sb_Grow's argument
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // +0x18
 };
 

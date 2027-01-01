@@ -1064,7 +1064,11 @@ class CConClassInfo
 {
 public:
 	char*  m_pClassName;                                // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x38];
+#else
 	uint8  m_pad_04[0x20 - 0x04];
+#endif
 	uint32 m_nObjectSize;                               // +0x20
 };
 

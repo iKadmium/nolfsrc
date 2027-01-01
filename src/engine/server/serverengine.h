@@ -97,7 +97,7 @@ class CFileTreeRec
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x10];
+	uint8 m_pad_00[0x18];
 #else
 	uint8            m_pad_00[0x0c];
 #endif

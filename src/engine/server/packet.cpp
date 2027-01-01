@@ -72,7 +72,11 @@ class StructBank
 public:
 	uint8  m_pad_00[0x08];
 	uint32 m_Unknown08;                      // +0x08  the grow count
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // +0x18  intrusive free list
 };
 
@@ -141,7 +145,7 @@ class CLinkMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0xbc8];
+	uint8 m_pad_00[0xc50];
 #else
 	uint8      m_pad_00[0x848];
 #endif
@@ -183,13 +187,15 @@ class CLinkedObject
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x70];
+	// Not an object's field: with type 2 the linked end is a SoundInstance,
+	// whose m_pObjectRef this is, and in 64 bits that has its own offset.
+	uint8 m_pad_00[0x60];
 #else
 	uint8            m_pad_00[0x38];
 #endif
 	InterObjectLink* m_pLink38;              // +0x038
 #ifdef NOLFSRC_64
-	uint8 m_pad_3c[0x1d8];
+	uint8 m_pad_3c[0x1e8];
 #else
 	uint8            m_pad_3c[0x188 - 0x3c];
 #endif
@@ -753,5 +759,8 @@ int bspq_IntersectLineRec(CBspNode* pNode, CBspLineQuery* pQuery,
 }
 
 #ifdef NOLFSRC_64
+#include <stddef.h>
+static_assert(offsetof(CLinkedObject, m_pLink38) == offsetof(CLinkSound, m_pObjectRef), "one field, two views");
+static_assert(offsetof(CLinkedObject, m_pSData) == 0x250, "where LTObject has it (layout64.cpp)");
 static_assert(sizeof(InterObjectLink) == 0x28, "CServerMgr::Init sizes this bank's records");
 #endif

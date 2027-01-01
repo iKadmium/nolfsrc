@@ -6276,7 +6276,7 @@ public:
 	void ClearWantedFlags();                 // 0x10034702
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x58];
+	uint8 m_pad_00[0x68];
 #else
 	uint8  m_pad_00[0x44];
 #endif
@@ -6345,7 +6345,7 @@ class CPacketQueueView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x70];
+	uint8 m_pad_00[0x78];
 #else
 	uint8  m_pad_00[0x48];
 #endif
@@ -6841,7 +6841,7 @@ class CClassFlagsView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0xc];
+	uint8 m_pad_00[0x10];
 #else
 	uint8  m_pad_00[0x08];
 #endif
@@ -6955,7 +6955,7 @@ class CChangedObjectLists
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x2f0];
+	uint8 m_pad_00[0x360];
 #else
 	uint8  m_pad_00[0x220];
 #endif
@@ -8915,7 +8915,7 @@ public:
 	CCacheRecView* FindCachedFile(void* hFile);   // 0x1003446d
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x58];
+	uint8 m_pad_00[0x68];
 #else
 	uint8  m_pad_00[0x44];
 #endif

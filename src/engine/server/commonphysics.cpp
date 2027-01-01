@@ -4071,3 +4071,18 @@ CPushState453EE0::CPushState453EE0()
 	m_nUnknown08 = 0;
 	m_nUnknown64 = 0;
 }
+
+#ifdef NOLFSRC_64
+// CLTServer's vtable is filled in by the link (link/vtables.txt), so the compiler
+// takes it for abstract, and clang's deleting destructor for such a class is a
+// trap. This takes its slot.
+extern "C" void* del64_CLTServer(CLTServer* pObj, uint32 nFlags)
+{
+	pObj->CLTServer::~CLTServer();
+
+	if (nFlags & 1)
+		::operator delete(pObj);
+
+	return pObj;
+}
+#endif

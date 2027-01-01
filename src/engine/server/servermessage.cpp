@@ -2328,7 +2328,7 @@ class CPacketHolderView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8  m_pad_00[0xb0];
+	uint8  m_pad_00[0xb8];
 	void*  m_n74;                            // 0x74
 #else
 	uint8  m_pad_00[0x74];

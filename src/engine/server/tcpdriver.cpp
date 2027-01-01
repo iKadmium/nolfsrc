@@ -2796,3 +2796,18 @@ uint32 TCPDriver::GetRecvSize()
 	return 0x1c;
 }
 #endif
+
+#ifdef NOLFSRC_64
+// TCPDriver's vtable is filled in by the link (link/vtables.txt), so the compiler
+// takes it for abstract, and clang's deleting destructor for such a class is a
+// trap. This takes its slot.
+extern "C" void* del64_TCPDriver(TCPDriver* pObj, uint32 nFlags)
+{
+	pObj->TCPDriver::~TCPDriver();
+
+	if (nFlags & 1)
+		::operator delete(pObj);
+
+	return pObj;
+}
+#endif

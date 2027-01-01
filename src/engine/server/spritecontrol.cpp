@@ -215,7 +215,7 @@ class CSoundIDRec
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0xc];
+	uint8 m_pad_00[0x10];
 #else
 	uint8  m_pad_00[0x08];
 #endif

@@ -180,7 +180,7 @@ class CUnknown390SaveViewQ458
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x2f0];
+	uint8 m_pad_000[0x360];
 #else
 	uint8  m_pad_000[0x220];
 #endif
@@ -261,7 +261,8 @@ public:
 	// (`lea 0x4(%esi),%eax`) and 0x0045b073 (`add $0x48,%eax`).
 	char   m_Name[0x48 - 0x04];              // 0x04  the section's name
 #ifdef NOLFSRC_64
-	uint8 m_NodePath[0x8];
+	uint8 m_pad_4c[4];                       // IWorldBsp's base ends in padding
+	uint8 m_NodePath[0x8];                   // 0x48
 #else
 	uint8  m_NodePath[0x4c - 0x48];          // 0x48
 #endif

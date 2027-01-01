@@ -994,7 +994,7 @@ public:
 	int32                      m_LockCount;    // +0x004
 	LTLink                     m_Link;         // +0x008
 #ifdef NOLFSRC_64
-	uint8 m_pad_14[0x40];
+	uint8 m_pad_14[0x50];
 #else
 	uint8                      m_pad_14[0x4c - 0x14];
 #endif

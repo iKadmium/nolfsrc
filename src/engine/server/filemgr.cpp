@@ -243,7 +243,11 @@ class CFileWalk
 public:
 	COpenTree*         m_pTree;              // +0x000
 	struct _finddata_t m_Find;               // +0x004
+#ifdef NOLFSRC_64
+	intptr_t           m_hFind;              // +0x11c
+#else
 	long               m_hFind;              // +0x11c
+#endif
 	CRezDir*           m_pDir;               // +0x120
 	CRezTyp*           m_pTyp;               // +0x124
 	CRezItm*           m_pItm;               // +0x128
@@ -684,8 +688,13 @@ void fs_CloseTree(void* pTree)
 // fs_OpenStreamInTree.
 int ar_FindFile(COpenTree* pTree, char* pFilename, CFileFindState* pState)
 {
+#ifdef NOLFSRC_64
+	intptr_t           hFind;
+	intptr_t           nRet;
+#else
 	long               hFind;
 	long               nRet;
+#endif
 	char               szPath[500];
 	struct _finddata_t fd;
 
@@ -950,7 +959,11 @@ public:
 int fs_OpenTree(char* pName, void** phTree)
 {
 	struct _finddata_t fd;
+#ifdef NOLFSRC_64
+	intptr_t    hFind;
+#else
 	long        hFind;
+#endif
 	uint32      nSize;
 	COpenTree*  pRec;
 

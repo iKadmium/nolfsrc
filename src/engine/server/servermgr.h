@@ -272,7 +272,11 @@ public:
 	uint32 m_StructSize;                     // +0x00
 	uint32 m_Unknown04;                      // +0x04  sb_Grow's stride
 	uint32 m_Unknown08;                      // Init pokes the message bank's to 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // +0x18  intrusive free list
 };
 
@@ -529,7 +533,7 @@ class CAttachMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x80];
+	uint8 m_pad_00[0x90];
 #else
 	uint8 m_pad_00[0x64];
 #endif
@@ -694,6 +698,34 @@ public:
 // Per-class info reached from SObjData+0x24: the name is the first field and
 // the per-server stats records sit at +0x24 (indexed by the manager's 0x834
 // slot). Name ours.
+#ifdef NOLFSRC_64
+// Two objects go by this name. An object's class is the SDK's ClassDef; an
+// HCLASS is this server's stats record for it. Their fields fall on the same
+// offsets in 32 bits, and do not in 64.
+class CClassInfo
+{
+public:
+	union
+	{
+		char* m_pClassName;                  // ClassDef::m_ClassName
+		struct
+		{
+			uint8            m_pad_stats0[0x30];
+			struct ClassDef* m_pClassDef;    // CClassStats::m_pClass
+		};
+		struct
+		{
+			uint8        m_pad_def0[0x48];
+			CClassStats* m_Stats[2];         // ClassDef::m_pInternal
+		};
+		struct
+		{
+			uint8           m_pad_stats1[0x58];
+			class LTObject* m_pStaticObject; // CClassStatsView::m_pStaticObject
+		};
+	};
+};
+#else
 class CClassInfo
 {
 public:
@@ -712,6 +744,7 @@ public:
 	class LTObject* m_pStaticObject;         // 0x48  si_GetStaticObject's answer;
 	                                         //       null for most classes
 };
+#endif
 
 // The engine-internal counter is eight bytes — one QueryPerformanceCounter
 // snapshot — not the SDK LTCounter's four dwords (header drift again). The
@@ -1865,7 +1898,7 @@ public:
 	// members that 0x10034fcb happens to be able to stride over. Until one of
 	// those is settled the two known links stay as they are.
 #ifdef NOLFSRC_64
-	uint8 m_pad_394[0x310];
+	uint8 m_pad_394[0x380];
 #else
 	uint8              m_pad_394[0x5c4 - 0x394];
 #endif
@@ -1897,7 +1930,7 @@ public:
 	// constructor its byte identity. Cast rather than member so the layout
 	// above is untouched.
 #ifdef NOLFSRC_64
-	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x7b8); }   // layout64.cpp checks
+	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x838); }   // layout64.cpp checks
 #else
 	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x5b0); }
 #endif

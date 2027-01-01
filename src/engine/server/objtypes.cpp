@@ -452,7 +452,7 @@ class StructBank
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x20];
+	uint8 m_pad_00[0x28];
 #else
 	uint8  m_pad_00[0x1c];
 #endif
@@ -483,7 +483,7 @@ class CObjBankSlot
 {
 public:
 #ifdef NOLFSRC_64
-	void* m_pad_00[6];                       // vtable, StructBank, spare word
+	void* m_pad_00[7];                       // vtable, StructBank, spare word
 #else
 	uint8 m_pad_00[0x24];
 #endif
@@ -869,7 +869,11 @@ LTBOOL CObjWorldModel::IsWorldIdle()
 // Declared locally because this file cannot include that header yet.
 struct CSegmentBankView
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x18];
+#endif
 	void* m_pFreeList;                       // +0x18
 };
 

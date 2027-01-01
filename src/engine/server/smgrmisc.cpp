@@ -876,7 +876,7 @@ class CServerMgrIDListQ468
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xc58];
+	uint8 m_pad_000[0xd00];
 #else
 	uint8      m_pad_000[0x8c4];
 #endif
@@ -1074,7 +1074,7 @@ class CFileTreeRecQ468
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x10];
+	uint8 m_pad_00[0x18];
 #else
 	uint8 m_pad_00[0x0c];
 #endif
