@@ -876,7 +876,7 @@ class CServerMgrIDListQ468
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xd00];
+	uint8 m_pad_000[0xcf8];
 #else
 	uint8      m_pad_000[0x8c4];
 #endif

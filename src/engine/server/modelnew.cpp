@@ -586,8 +586,7 @@ public:
 	CModelSub1D4Q444* m_pChildModels[16];                   // 0x190
 	uint32 m_nChildModels;                                  // 0x1d0
 #ifdef NOLFSRC_64
-	uint8 m_pad_1d4[4];
-	uint8 m_Sub1d4[0x54];                                   // 0x1d4
+	void*  m_Sub1d4[0x50 / 8];                              // 0x1d4
 #else
 	uint8  m_Sub1d4[0x204 - 0x1d4];                         // 0x1d4
 #endif

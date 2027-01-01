@@ -1267,7 +1267,11 @@ public:
 class CWMMoveGeom
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x38];
+#else
 	uint8      m_pad_00[0x1c];
+#endif
 	LTVector*  m_pOrigPos;                   // 0x1c
 	LTVector   m_vPos;                       // 0x20
 	LTVector   m_vMove;                      // 0x2c

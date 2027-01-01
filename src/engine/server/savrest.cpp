@@ -359,7 +359,7 @@ class SavServerMgrQ4S
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xbc8];
+	uint8 m_pad_000[0xbc0];
 #else
 	uint8         m_pad_000[0x804];
 #endif

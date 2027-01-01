@@ -212,7 +212,7 @@ public:
 
 public:
 #ifdef NOLFSRC_64
-	uint8  m_Data1a8[0x28];                  // 0x1a8  a CParticle's links
+	uint8  m_Data1a8[0x20];                  // 0x1a8  a CParticle's links
 #else
 	uint8  m_Data1a8[0x1c8 - 0x1a8];         // 0x1a8
 #endif
@@ -739,7 +739,11 @@ public:
 struct CParticle
 {
 	void*            m_pNextFree;            // +0x00  sb_Free's link
+#ifdef NOLFSRC_64
+	uint8            m_pad_04[0x18];         // CObjParticleSystem's m_Data1a8 is one of these
+#else
 	uint8            m_pad_04[0x20 - 0x04];
+#endif
 	struct CParticle* m_pNext;               // +0x20
 };
 

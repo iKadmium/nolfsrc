@@ -61,7 +61,7 @@ class CWorldTrees
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1d0];
+	uint8 m_pad_00[0x240];
 #else
 	uint8       m_pad_00[0x18c];
 #endif

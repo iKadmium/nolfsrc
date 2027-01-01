@@ -54,7 +54,7 @@ SAME(ContainerInstance, m_ContainerCode, CObjContainer, m_ContainerCode);
 
 // Numbers that servermgr.h has to write out, because the class is not known there.
 static_assert(sizeof(SObjData) == 0x98, "CMessageBank sizes its records");
-static_assert(offsetof(CServerMgr, m_Objects) == 0x838 + sizeof(LTList) + offsetof(LTList, m_Head),
+static_assert(offsetof(CServerMgr, m_Objects) == 0x830 + sizeof(LTList) + offsetof(LTList, m_Head),
               "CServerMgr::ObjectLists is not where the lists are");
 
 // CClassInfo is the SDK's ClassDef, or the stats record, as its comment says.

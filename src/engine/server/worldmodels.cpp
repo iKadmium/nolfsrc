@@ -668,8 +668,14 @@ CWorldModelEntry* wd_FindWorldModel(class CWorldModelHost* pHost, char* pName);
 class CWMInstance
 {
 public:
+#ifdef NOLFSRC_64
+	// CWorldSimple: its base ends at 0x50
+	uint8 m_pad_00[0x50];
+	uint8 m_Data48[0xf0 - 0x50];             // 0x48
+#else
 	uint8 m_pad_00[0x48];
 	uint8 m_Data48[0xc0 - 0x48];             // 0x48
+#endif
 };
 
 // The same world model worldmodels.h's CWorldModelData is a view of, from the

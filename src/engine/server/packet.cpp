@@ -145,7 +145,7 @@ class CLinkMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0xc50];
+	uint8 m_pad_00[0xc48];
 #else
 	uint8      m_pad_00[0x848];
 #endif

@@ -1823,7 +1823,7 @@ public:
 	int                m_ErrorCode;          // 0x064
 	char               m_ErrorString[300];   // 0x068  SetupError formats into it
 #ifdef NOLFSRC_64
-	uint8 m_pad_194[0x8];
+	uint8 m_pad_194[0x4];
 #else
 	uint8              m_pad_194[0x198 - 0x194];
 #endif
@@ -1930,7 +1930,7 @@ public:
 	// constructor its byte identity. Cast rather than member so the layout
 	// above is untouched.
 #ifdef NOLFSRC_64
-	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x838); }   // layout64.cpp checks
+	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x830); }   // layout64.cpp checks
 #else
 	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x5b0); }
 #endif
@@ -2170,7 +2170,7 @@ struct WMMoveState
 #endif
 	uint32                m_nPushCount;      // +0x14
 #ifdef NOLFSRC_64
-	uint8 m_pad_18[0x44];
+	uint8 m_pad_18[0x48];
 #else
 	uint8                 m_pad_18[0x54 - 0x18];
 #endif
@@ -2180,7 +2180,7 @@ struct WMMoveState
 	// LTObject::m_Unknown54 in ltobject_internal.h, not a field here.
 	uint32                m_nUnknown54;      // +0x54
 #ifdef NOLFSRC_64
-	uint8 m_pad_58[0xc];
+	uint8 m_pad_58[0x8];
 #else
 	uint8                 m_pad_58[0x60 - 0x58];
 #endif

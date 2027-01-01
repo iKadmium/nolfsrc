@@ -496,13 +496,17 @@ public:
 	uint32 CountOwnAnims();                  // 0x100176b7
 
 #ifdef NOLFSRC_64
-	uint8  m_pad_000[0x28];                  // a ModelAnim: 0x20 is its model
+	uint8  m_pad_000[0x30];                  // a ModelAnim: 0x20 is its model
 #else
 	uint8  m_pad_000[0x20];
 #endif
 	// ModelAnim+0x20: the model the animation record belongs to.
 	CModelAnimOwnerView* m_pOwnerModel;      // 0x20
+#ifdef NOLFSRC_64
+	uint8  m_pad_024[0x1d0 - 0x38];
+#else
 	uint8  m_pad_024[0x168 - 0x24];
+#endif
 	CModelAnimInfoView*  m_pAnims;           // 0x168  (m_AnimArray.m_pArray)
 	uint32               m_nAnims;           // 0x16c  (m_AnimArray.m_nElements)
 };
