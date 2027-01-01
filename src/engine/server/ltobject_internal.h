@@ -247,7 +247,14 @@ public:
 	                                         //        from SFX broadcasts
 	int        m_Unknown58;                  // 0x058  -1 gates SetDeactivationTime's
 	                                         //        container bump
+	// The gaps below hold pointers, so a 64-bit build needs them named. The
+	// names are objtypes.h's: CObjBase is the same object (layout64.cpp).
+#ifdef NOLFSRC_64
+	class CAttachMgrView* m_pAttachMgr;      // 0x05c
+	LTLink     m_Link60;                     // 0x060
+#else
 	uint8      m_pad_05c[0x06c - 0x05c];
+#endif
 	LTLink     m_Link6c;                     // 0x06c  in whatever list the flag
 	                                         //        below says it is in
 	// 0x078 — not a flag but the world-tree NODE the object is in, which is
@@ -257,7 +264,11 @@ public:
 	// uint32, which is harmless there because nothing in that file writes it
 	// with anything but zero.
 	void*      m_pTreeNode78;                // 0x078
+#ifdef NOLFSRC_64
+	LTLink     m_Link7c;                     // 0x07c
+#else
 	uint8      m_pad_07c[0x088 - 0x07c];
+#endif
 	uint32     m_Flags;                      // 0x088  FLAG_*
 	uint32     m_Flags2;                     // 0x08c  the second flag word
 	uint32     m_UserFlags;                  // 0x090  the game's user flag word
@@ -294,7 +305,22 @@ public:
 	LTLink     m_StandingLink;               // 0x114  this object's place in the
 	                                         //        list of whatever it stands on
 	uint32     m_ChangeFlags;                // 0x120  what the client must be told
+#ifdef NOLFSRC_64
+	float      m_fLink150Key;                // 0x124
+	float      m_f128;                       // 0x128
+	LTVector   m_v12c;                       // 0x12c
+	LTVector   m_v138;                       // 0x138
+	uint8      m_pad_144[0x150 - 0x144];
+	LTLink     m_Link150;                    // 0x150
+	float      m_fLink170Key;                // 0x15c
+	uint8      m_pad_160[0x170 - 0x160];
+	LTLink     m_Link170;                    // 0x170
+	void*      m_pUnknown17c;                // 0x17c
+	uint16     m_n180;                       // 0x180
+	uint8      m_pad_182[0x188 - 0x182];
+#else
 	uint8      m_pad_124[0x188 - 0x124];
+#endif
 	class SObjData* m_pSData;                // 0x188  engine-side object data
 	LTVector   m_Pos;                        // 0x18c
 	LTVector   m_Dims;                       // 0x198
@@ -363,7 +389,11 @@ void obj_RetransformWorldModel(LTObject* pObj);                     // 0x1001e89
 class WorldModelObject : public LTObject
 {
 public:
+#ifdef NOLFSRC_64
+	LTLink     m_Links1b4[5];                // 0x1b4  as CObjWorldModel has it
+#else
 	uint8    m_pad_1b4[0x1f0 - 0x1b4];
+#endif
 	LTMatrix m_Transform1f0;                 // 0x1f0
 	LTMatrix m_Transform230;                 // 0x230
 };
@@ -391,7 +421,13 @@ int  bsp_IntersectBox(void* pBsp, LTVector* pMin, LTVector* pMax);  // 0x10002ff
 class ContainerInstance : public LTObject
 {
 public:
+#ifdef NOLFSRC_64
+	LTLink     m_Links1b4[5];                // 0x1b4  a container is a world model
+	LTMatrix   m_Transform1f0;               // 0x1f0  with a code at the end
+	LTMatrix   m_Transform230;               // 0x230
+#else
 	uint8  m_pad_1b4[0x270 - 0x1b4];
+#endif
 	uint16 m_ContainerCode;                  // 0x270
 };
 

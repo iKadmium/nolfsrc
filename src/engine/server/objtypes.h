@@ -99,7 +99,11 @@ public:
 	class CAttachMgrView* m_pAttachMgr;      // 0x05c
 	LTLink   m_Link60;                       // 0x060
 	LTLink   m_Link6c;                       // 0x06c  m_pData is the object
+#ifdef NOLFSRC_64
+	void*    m_bLinked6c;                    // 0x078  LTObject's m_pTreeNode78
+#else
 	uint32   m_bLinked6c;                    // 0x078  nonzero while linked
+#endif
 	// The link the object hangs by in its manager's per-type list.
 	// om_CreateObject (0x1002585f) dl_AddHeads it into
 	// CUnknown390::m_Lists[type] with the object as its data.
@@ -233,7 +237,11 @@ public:
 	// iterator (`??_H`) COMDAT that the shipped image has no counterpart
 	// for. Every function still matches either way — this only keeps an
 	// unmatchable 34-byte helper out of the object.
+#ifdef NOLFSRC_64
+	LTLink   m_Links1b4[5];                  // 0x1b4
+#else
 	uint8    m_Links1b4[0x1f0 - 0x1b4];      // 0x1b4
+#endif
 	// The transform pair the world-model retransform rebuilds; which of the
 	// two is the inverse is not established here, because the builder at
 	// 0x10011986 is not reconstructed.
