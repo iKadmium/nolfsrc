@@ -1640,9 +1640,17 @@ class LightAnim
 public:
 	uint8    m_pad_00[0x20];
 	LTBOOL   m_bShadowMap;                   // 0x20  fixed when it was baked
+#ifdef NOLFSRC_64
+	uint8 m_pad_24[0xc];
+#else
 	uint8    m_pad_24[0x28 - 0x24];
+#endif
 	uint32   m_nFrames;                      // 0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x10];
+#else
 	uint8    m_pad_2c[0x34 - 0x2c];
+#endif
 	uint32   m_iFrames[2];                   // 0x34
 	float    m_fPercentBetween;              // 0x3c
 	float    m_fBlendPercent;                // 0x40
@@ -1956,7 +1964,11 @@ LTRESULT sm_RemoveObjectFromWorld(CServerMgr* pMgr, class BaseClass* pClass);  /
 class WorldPortal
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa];
+#else
 	uint8  m_pad_00[0x06];
+#endif
 	uint16 m_Flags;                          // +0x06
 };
 WorldPortal* w_FindPortal(CServerWorld* pWorld, char* pName,
@@ -2176,7 +2188,11 @@ void sm_ClientExitWorld(CServerMgr* pMgr, class Client* pClient);       // 0x100
 class CFileRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa];
+#else
 	uint8  m_pad_00[0x06];
+#endif
 	uint16 m_nFlags;                         // +0x06  nonzero files get announced
 	uint8  m_pad_08[0x24 - 0x08];
 };
@@ -2184,9 +2200,17 @@ public:
 class CFileList
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x98];
+#else
 	uint8     m_pad_00[0x74];
+#endif
 	uint32    m_nPolies;                     // +0x74  GetNextPoly's per-world bound
+#ifdef NOLFSRC_64
+	uint8 m_pad_78[0x6c];
+#else
 	uint8     m_pad_78[0xb0 - 0x78];
+#endif
 	uint8*    m_pFiles;                      // +0xb0  CFileRec records, 0x24 apart
 	uint32    m_nFiles;                      // +0xb4
 };
@@ -2194,7 +2218,11 @@ public:
 class CFileTree
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8      m_pad_00[0x04];
+#endif
 	CFileList* m_pList;                      // +0x04
 };
 

@@ -5951,29 +5951,78 @@ class CServerWorldView
 public:
 	// Only the address of each sub-object is reached; what they are is not
 	// established, so they are named by offset.
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8   m_pad_00[0x04];
+#endif
+#ifdef NOLFSRC_64
+	void*   m_Collection04;                  // 0x04
+	void*   m_Unknown08;                     // 0x08
+#else
 	uint32  m_Collection04;                  // 0x04  SetSize(0, alloc) at teardown
 	uint32  m_Unknown08;                     // 0x08  the four the light-array
+#endif
 	uint32  m_Unknown0c;                     // 0x0c  teardown clears by hand
 	uint32  m_Unknown10;                     // 0x10
 	uint32  m_Unknown14;                     // 0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x8c];
+#else
 	uint8   m_pad_18[0x6c - 0x18];
+#endif
+#ifdef NOLFSRC_64
+	void*   m_Unknown6c;                     // 0x6c
+#else
 	uint32  m_Unknown6c;                     // 0x6c
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_70[0xc0];
+#else
 	uint8   m_pad_70[0xe8 - 0x70];
+#endif
 	LTLink  m_List0E8;                       // 0xe8  bare head; its payloads
 	                                         //       are deleted one by one
+#ifdef NOLFSRC_64
+	uint8 m_pad_f4[0x10];
+#else
 	uint8   m_pad_f4[0xfc - 0xf4];
+#endif
+#ifdef NOLFSRC_64
+	void*   m_Unknown0fc;                    // 0xfc
+#else
 	uint32  m_Unknown0fc;                    // 0xfc
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_100[0x88];
+#else
 	uint8   m_pad_100[0x184 - 0x100];
+#endif
 	IWorldObjectStore* m_pObjects;           // 0x184
+#ifdef NOLFSRC_64
+	void*   m_Collection188;                 // 0x188
+#else
 	uint32  m_Collection188;                 // 0x188
+#endif
 	void**  m_pUnknown18c;                   // 0x18c  array, count below
 	uint32  m_nUnknown190;                   // 0x190
+#ifdef NOLFSRC_64
+	uint8 m_pad_194[0x2c];
+#else
 	uint8   m_pad_194[0x1b0 - 0x194];
+#endif
 	void*   m_pUnknown1b0;                   // 0x1b0  net_Free'd
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b4[0x8];
+#else
 	uint8   m_pad_1b4[0x1b8 - 0x1b4];
+#endif
 	void*   m_pUnknown1b8;                   // 0x1b8  dfree'd
+#ifdef NOLFSRC_64
+	uint8 m_pad_1bc[0x20];
+#else
 	uint8   m_pad_1bc[0x1d0 - 0x1bc];
+#endif
 	LTLink  m_Children;                      // 0x1d0  child worlds
 	LTLink  m_Link1dc;                       // 0x1dc  this world's own link
 	uint32  m_bIsChild;                      // 0x1e8  nonzero takes the short
@@ -8844,7 +8893,11 @@ class CWorldArrayEntry
 {
 public:
 	uint8  m_Flags;                          // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_01[0x7];
+#else
 	uint8  m_pad_01[0x04 - 0x01];
+#endif
 	class CWorldArrayInner* m_pInner;        // +0x04
 
 	void Term();                             // 0x10007ebe
@@ -9000,7 +9053,11 @@ class CServerWorldRec
 public:
 	~CServerWorldRec();                      // 0x10007eb9
 
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x20];
+#else
 	uint8 m_pad[0x10];
+#endif
 };
 
 void CServerWorld::Term()
@@ -10109,7 +10166,11 @@ class CWorldBspInsideView
 public:
 	virtual int _v00() = 0;                  // slot 0: nonzero disqualifies
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0xd8];
+#else
 	uint8  m_pad_04[0x9c - 0x04];
+#endif
 	void*  m_pGeometry;                      // +0x9c
 };
 

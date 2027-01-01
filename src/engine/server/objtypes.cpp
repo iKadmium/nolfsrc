@@ -947,7 +947,11 @@ class CBspWalkNode
 public:
 	CBspPolyOwner*  m_pOwner;                // 0x00
 	CBspWalkNode*   m_pChild[2];             // 0x04  [0] behind, [1] in front
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x10];
+#else
 	uint8           m_pad_0c[0x14 - 0x0c];
+#endif
 	uint16          m_nPolyIndex;            // 0x14
 	uint8           m_Flags;                 // 0x16
 
@@ -959,14 +963,22 @@ public:
 class CBspPolyParent
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	LTPlane* m_pPlane;                       // 0x34
 };
 
 class CBspPolyOwner
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8            m_pad_00[0x28];
+#endif
 	CBspPolyParent*  m_pParent;              // 0x28
 };
 
@@ -981,18 +993,34 @@ inline LTPlane* CBspWalkNode::GetPlane()
 class CBspWorldPoly
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1a];
+#else
 	uint8  m_pad_00[0x16];
+#endif
 	uint16 m_nIndex;                         // 0x16
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x2c];
+#else
 	uint8  m_pad_18[0x30 - 0x18];
+#endif
 };
 
 // The two fields of worldbsp.h's CWorldBsp the walk reaches.
 class CBspWorldView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc0];
+#else
 	uint8           m_pad_00[0x88];
+#endif
 	CBspWorldPoly*  m_pPolys;                // 0x88
+#ifdef NOLFSRC_64
+	uint8 m_pad_8c[0x18];
+#else
 	uint8           m_pad_8c[0x9c - 0x8c];
+#endif
 	CBspWalkNode*   m_pRoot;                 // 0x9c
 };
 

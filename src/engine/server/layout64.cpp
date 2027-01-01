@@ -14,6 +14,8 @@
 
 #define SAME_OBJ(f) SAME(LTObject, f, CObjBase, f)
 
+SAME_OBJ(m_TreeLinks);
+SAME(LTObject, m_Unknown54, CObjBase, m_nTreeObjType);
 SAME(LTObject, m_Unknown58, CObjBase, m_Unknown58);
 SAME_OBJ(m_pAttachMgr);
 SAME_OBJ(m_Link60);

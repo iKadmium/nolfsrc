@@ -386,7 +386,11 @@ void sm_BreakAttachments(CLinkMgrView* pMgr, CLinkedObject* pObject,
 class CBspWorldData
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	LTPlane* m_pPlane;                       // 0x34
 	uint32   m_Flags;                        // 0x38  bit 0 gates the poly test
 };
@@ -397,19 +401,35 @@ class CBspVert
 {
 public:
 	LTVector* m_pVec;                        // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8     m_pad_04[0x18 - 0x04];
+#endif
 };
 
 class CBspPolyOwner
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8          m_pad_00[0x18];
+#endif
 	LTVector       m_Center;                 // 0x18  the bounding sphere
 	float          m_Radius;                 // 0x24
 	CBspWorldData* m_pParent;                // 0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x28];
+#else
 	uint8          m_pad_2c[0x50 - 0x2c];
+#endif
 	uint16         m_nVerts;                 // 0x50
+#ifdef NOLFSRC_64
+	uint8 m_pad_52[0x6];
+#else
 	uint8          m_pad_52[0x54 - 0x52];
+#endif
 	CBspVert       m_Verts[1];               // 0x54  runs on past the record
 };
 
@@ -418,7 +438,11 @@ class CBspNode
 public:
 	CBspPolyOwner* m_pOwner;                 // 0x00
 	CBspNode*      m_pChild[2];              // 0x04  [0] behind, [1] in front
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x12];
+#else
 	uint8          m_pad_0c[0x16 - 0x0c];
+#endif
 	uint8          m_Flags;                  // 0x16
 };
 

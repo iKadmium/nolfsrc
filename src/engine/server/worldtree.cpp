@@ -788,24 +788,40 @@ public:
 class CVisRecord_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8   m_pad_00[0x30];
+#endif
 };
 
 // 0x18 bytes: one per world leaf, at CWorldBsp +0x70/+0x74.
 class CVisLeaf_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8          m_pad_00[0x0c];
+#endif
 	CVisLinkHead_C m_Objects;                // 0x0c  the leaf's object list
 	uint16         m_iRecord;                // 0x14  0xffff = none
+#ifdef NOLFSRC_64
+	uint8 m_pad_16[0x6];
+#else
 	uint8      m_pad_16[0x18 - 0x16];
+#endif
 };
 
 // 0x24 bytes, at CWorldBsp +0xb0 (m_pChunks).
 class CVisChunk_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa];
+#else
 	uint8   m_pad_00[0x06];
+#endif
 	uint8   m_Flags;                         // 0x06  bit 0 tested
 	uint8   m_pad_07[0x24 - 0x07];
 };
@@ -827,14 +843,30 @@ public:
 class CVisWorld_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x90];
+#else
 	uint8        m_pad_00[0x70];
+#endif
 	CVisLeaf_C*  m_pLeaves;                  // 0x70
 	uint32       m_nLeaves;                  // 0x74
+#ifdef NOLFSRC_64
+	uint8 m_pad_78[0x1c];
+#else
 	uint8        m_pad_78[0x84 - 0x78];
+#endif
 	CVisRecordArray_C m_Records;             // 0x84
+#ifdef NOLFSRC_64
+	uint8 m_pad_90[0x10];
+#else
 	uint8        m_pad_90[0x9c - 0x90];
+#endif
 	void*        m_pRootNode;                // 0x9c
+#ifdef NOLFSRC_64
+	uint8 m_pad_a0[0x20];
+#else
 	uint8        m_pad_a0[0xb0 - 0xa0];
+#endif
 	CVisChunk_C* m_pChunks;                  // 0xb0
 
 };
@@ -844,8 +876,13 @@ class CVisTreeEntry_C
 {
 public:
 	uint16  m_iChunk;                        // 0x00
+#ifdef NOLFSRC_64
+	uint8   m_pad_02[0x6];
+	void*   m_Value;                         // 0x04
+#else
 	uint16  m_pad_02;
 	uint32  m_Value;                         // 0x04
+#endif
 };
 
 class CVisTree_C
@@ -853,7 +890,11 @@ class CVisTree_C
 public:
 	uint8            m_pad_00[0x10];
 	CVisTreeEntry_C* m_pEntries;             // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x2a];
+#else
 	uint8            m_pad_14[0x2e - 0x14];
+#endif
 	uint16           m_nEntries;             // 0x2e
 };
 
@@ -883,7 +924,11 @@ public:
 CVisObject_C**    g_pVisLimit_C;             // 0x10058c68
 CWorldVisQuery_C* g_pVisQuery_C;             // 0x10058c6c
 uint32            g_nVisBit_C;               // 0x10058c70
+#ifdef NOLFSRC_64
+void*             g_VisValue_C;              // 0x10058c74
+#else
 uint32            g_VisValue_C;              // 0x10058c74
+#endif
 
 // 0x10038ff1 — the per-node recursion (section D).
 void wt_VisitNode_C(void* pNode, CVisObject_C** pBuffer, uint32 nBuffered);
@@ -1020,13 +1065,21 @@ public:
 // A leaf record, 0x30 bytes (`lea (%ecx,%ecx,2); shl $4`).
 struct VisLeaf_D
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x48];
+#else
 	uint8 m_pad[0x30];
+#endif
 };
 
 class CVisWorld_D
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc0];
+#else
 	uint8      m_pad_00[0x88];
+#endif
 	VisLeaf_D* m_pLeafs;                     // 0x88
 	uint32     m_nLeafs;                     // 0x8c
 
@@ -1051,13 +1104,21 @@ struct VisQuery_D
 
 struct VisSurface_D
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	LTPlane* m_pPlane;                       // 0x34
 };
 
 struct VisPoly_D
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8         m_pad_00[0x28];
+#endif
 	VisSurface_D* m_pSurface;                // 0x28
 };
 
@@ -2787,3 +2848,12 @@ CRezItm_F::CRezItm_F()
 }
 
 // ==== END SECTION F =======================================================
+
+#ifdef NOLFSRC_64
+// The tree's three descriptions of an object have to be the object itself.
+#include <stddef.h>
+#define SAME_TREE_OBJ(T) 	static_assert(offsetof(T, m_Links) == offsetof(CObjBase, m_TreeLinks) && 	              sizeof(((T*)0)->m_Links) == sizeof(((CObjBase*)0)->m_TreeLinks) && 	              offsetof(T, m_nObjType) == offsetof(CObjBase, m_nTreeObjType) && 	              offsetof(T, m_nTouchCode) == offsetof(CObjBase, m_Unknown58), #T " is not CObjBase")
+SAME_TREE_OBJ(CWTObj_D);
+SAME_TREE_OBJ(CWTObj_E);
+SAME_TREE_OBJ(CWTObj_F);
+#endif

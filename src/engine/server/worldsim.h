@@ -27,7 +27,11 @@ class BSPNode
 public:
 	WorldPolyOwner* m_pOwner;                // 0x00
 	BSPNode*        m_pChild[2];             // 0x04  [0] behind, [1] in front
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x12];
+#else
 	uint8           m_pad_0c[0x16 - 0x0c];
+#endif
 	uint8           m_Flags;                 // 0x16
 
 	LTPlane* GetPlane() { return m_pOwner->m_pParent->m_pPlane; }

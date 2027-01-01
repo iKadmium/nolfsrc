@@ -270,7 +270,11 @@ class CWTNodeQ458
 public:
 	void AddObjectLinkQ458(CWTLinkQ458* pLink, uint32 nList);   // 0x0048cca0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x88];
+#else
 	uint8 m_pad_00[0x5c];
+#endif
 };
 
 // worldtree2.cpp's CWorldTreeN48C as slot 1 sees it: a vptr whose slot 0
@@ -283,7 +287,11 @@ class CWorldTreeQ458
 public:
 	virtual CWTNodeQ458* FindNodeFromPathQ458(void* pPath) = 0;   // slot 0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_004[0x10];
+#else
 	uint8       m_pad_004[0x0c - 0x04];
+#endif
 	CWTNodeQ458 m_RootNode;                  // 0x0c
 };
 
@@ -343,7 +351,11 @@ class CBspWalkNodeQ458
 public:
 	CBspPolyOwnerQ458* m_pOwner;             // 0x00
 	CBspWalkNodeQ458*  m_pChild[2];          // 0x04  [0] behind, [1] in front
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x10];
+#else
 	uint8              m_pad_0c[0x14 - 0x0c];
+#endif
 	uint16             m_nPolyIndex;         // 0x14
 	uint8              m_Flags;              // 0x16
 
@@ -353,14 +365,22 @@ public:
 class CBspPolyParentQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	LTPlane* m_pPlane;                       // 0x34
 };
 
 class CBspPolyOwnerQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8               m_pad_00[0x28];
+#endif
 	CBspPolyParentQ458* m_pParent;           // 0x28
 };
 
@@ -372,17 +392,33 @@ inline LTPlane* CBspWalkNodeQ458::GetPlane()
 class CBspWorldPolyQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1a];
+#else
 	uint8  m_pad_00[0x16];
+#endif
 	uint16 m_nIndex;                         // 0x16
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x2c];
+#else
 	uint8  m_pad_18[0x30 - 0x18];
+#endif
 };
 
 class CBspWorldViewQ458
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc0];
+#else
 	uint8               m_pad_00[0x88];
+#endif
 	CBspWorldPolyQ458*  m_pPolys;            // 0x88   0x0045af5f
+#ifdef NOLFSRC_64
+	uint8 m_pad_8c[0x18];
+#else
 	uint8               m_pad_8c[0x9c - 0x8c];
+#endif
 	CBspWalkNodeQ458*   m_pRoot;             // 0x9c   0x0045aeda
 };
 

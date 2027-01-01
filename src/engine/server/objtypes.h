@@ -87,7 +87,12 @@ public:
 	void InitFields();                       // 0x10024802
 
 public:
+#ifdef NOLFSRC_64
+	void*    m_TreeLinks[5][4];              // 0x04  worldtree.cpp's CWTLink, five of them
+	uint32   m_nTreeObjType;                 // 0x54
+#else
 	uint8    m_pad_04[0x58 - 0x04];
+#endif
 	// Cleared for every object of every type the first time the manager's
 	// counter comes off -1 (0x1002461c), and touched nowhere else in this
 	// file. A per-object cache stamp of some kind; name ours.

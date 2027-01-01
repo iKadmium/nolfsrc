@@ -1116,7 +1116,11 @@ LTBOOL Model::FindPiece(char* pName, HMODELPIECE* pPiece)
 			if (pPiece)
 				*pPiece = i;
 
+#ifdef NOLFSRC_64
+			return pCur != 0;
+#else
 			return (LTBOOL)pCur;
+#endif
 		}
 	}
 
@@ -1136,7 +1140,11 @@ LTBOOL Model::FindWeightSet(char* pName, HMODELWEIGHTSET* pSet)
 			if (pSet)
 				*pSet = i;
 
+#ifdef NOLFSRC_64
+			return pCur != 0;
+#else
 			return (LTBOOL)pCur;
+#endif
 		}
 	}
 
@@ -1156,7 +1164,11 @@ LTBOOL Model::FindNode(char* pName, HMODELNODE* pNode)
 			if (pNode)
 				*pNode = i;
 
+#ifdef NOLFSRC_64
+			return m_Nodes.m_pArray[i] != 0;
+#else
 			return (LTBOOL)m_Nodes.m_pArray[i];
+#endif
 		}
 	}
 
@@ -1183,7 +1195,11 @@ LTBOOL Model::FindAnim(char* pName, uint32* pIndex, AnimInfo** ppInfo)
 			if (ppInfo)
 				*ppInfo = &m_AnimArray.m_pArray[i];
 
+#ifdef NOLFSRC_64
+			return pAnim != 0;
+#else
 			return (LTBOOL)pAnim;
+#endif
 		}
 	}
 
@@ -1203,7 +1219,11 @@ LTBOOL Model::FindSocket(char* pName, HMODELSOCKET* pSocket)
 			if (pSocket)
 				*pSocket = i;
 
+#ifdef NOLFSRC_64
+			return pCur != 0;
+#else
 			return (LTBOOL)pCur;
+#endif
 		}
 	}
 
@@ -4237,7 +4257,11 @@ class CWorldAnimRecQ
 {
 public:
 	CWorldAnimRecQ();                        // 0x00422240
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x70];
+#else
 	uint8 m_pad[0x60];
+#endif
 };
 
 class CWorldAnimLightQ
@@ -4279,14 +4303,22 @@ public:
 class CWorldSurfaceRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8  m_pad_00[0x04];
+#endif
 	// The texture basis, the same three vectors worldbsp.cpp's
 	// CWorldSurface carries: origin, U and V. The polygon texture-coordinate
 	// pass below is what reads them here.
 	LTVector m_vO;                           // 0x04
 	LTVector m_vP;                           // 0x10
 	LTVector m_vQ;                           // 0x1c
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0x1c];
+#else
 	uint8  m_pad_28[0x34 - 0x28];
+#endif
 	// worldbsp.cpp's CWorldSurface::m_pPlane, the same field: the node
 	// projection pass below is the other reader of it.
 	class LTPlane* m_pPlane;                 // 0x34
@@ -4296,7 +4328,11 @@ public:
 class CWorldPolyRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8             m_pad_00[0x28];
+#endif
 	CWorldSurfaceRec* m_pSurface;            // 0x28
 };
 
@@ -4687,9 +4723,17 @@ public:
 	// 0x7c, not the 0x8c the gap to +0xf8 allows: the constructor's clear
 	// (0x10007f73) ties off a link at +0xe8 and zeroes a dword at +0xf4
 	// directly, which puts both of them outside the sub-object.
+#ifdef NOLFSRC_64
+	void* m_pad_00[3];                       // the tree's own, and its alignment
+#else
 	uint8            m_pad_00[0x0c];
+#endif
 	CWorldSub6CSub0C m_Sub0C;                // 0x0c
+#ifdef NOLFSRC_64
+	uint8 m_pad_10[0xac];
+#else
 	uint8            m_pad_10[0x7c - 0x10];
+#endif
 };
 
 // The world's geometry as the loader and the portal search see it: a
@@ -4720,21 +4764,37 @@ public:
 	// whichever TU carries the concrete world.
 	~CWorldGeom();                           // 0x1000abe5
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_004[0x48];
+#else
 	uint8  m_pad_004[0x048 - 0x004];
+#endif
 	uint32 m_Flags;                          // 0x048  bit 1 = there is a
 	                                         //        second, original copy
+#ifdef NOLFSRC_64
+	uint8 m_pad_04c[0x6c];
+#else
 	uint8  m_pad_04c[0x088 - 0x04c];
+#endif
 	// A run of 0x30-byte records, each carrying a list of poly keys that
 	// 0x1000a2e7 resolves into direct poly pointers once every world model
 	// is in memory (names ours).
 	class CGeomKeyList* m_pKeyLists;         // 0x088
 	uint32 m_nKeyLists;                      // 0x08c
+#ifdef NOLFSRC_64
+	uint8 m_pad_090[0x1c];
+#else
 	uint8  m_pad_090[0x0a0 - 0x090];
+#endif
 	// worldmodels.h reads the same pair as CWorldModelData::m_pPolies and
 	// m_nPolies, and worldbsp.h as CWorldBsp::m_ppParts/m_nParts.
 	CWorldPolyRec** m_pPolies;               // 0x0a0
 	uint32 m_nPolies;                        // 0x0a4
+#ifdef NOLFSRC_64
+	uint8 m_pad_0a8[0x14];
+#else
 	uint8  m_pad_0a8[0x0b0 - 0x0a8];
+#endif
 	// The world's portals: a run of 0x24-byte records with the name first,
 	// which worldbsp.h reads as m_pChunks/m_nChunks and worldmodels.h as
 	// CWorldModelData's run at 0xa0 — those are a *different* pair four
@@ -4743,7 +4803,11 @@ public:
 	// `lea (%ecx,%eax,4)`, i.e. i * 36). Names ours.
 	class WorldPortalRec* m_pPortals;        // 0x0b0
 	uint32 m_nPortals;                       // 0x0b4
+#ifdef NOLFSRC_64
+	uint8 m_pad_0b8[0x54];
+#else
 	uint8  m_pad_0b8[0x0f8 - 0x0b8];
+#endif
 	uint16 m_iModel;                         // 0x0f8  its index in the table
 };
 
@@ -4756,7 +4820,12 @@ class CWorldPolyKeyRec
 {
 public:
 	uint16 m_iModel;                         // 0x00
+#ifdef NOLFSRC_64
 	uint16 m_iPoly;                          // 0x02
+	uint8  m_pad_04[4];                      // room for the pointer
+#else
+	uint16 m_iPoly;                          // 0x02
+#endif
 };
 
 // One record of the run at CWorldGeom+0x88: only its key list is reached,
@@ -4764,10 +4833,18 @@ public:
 class CGeomKeyList
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8             m_pad_00[0x20];
+#endif
 	CWorldPolyKeyRec* m_pKeys;               // 0x20
 	uint32            m_nKeys;               // 0x24
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0xc];
+#else
 	uint8             m_pad_28[0x30 - 0x28];
+#endif
 };
 
 // One of those records as this file needs it. servermgr.h describes the same
@@ -5052,7 +5129,11 @@ public:
 	// The lights the world file's object list produced, hung off this head
 	// by the reader below (name ours).
 	LTLink       m_LightHead;                // 0x0e8  tied off by the clear
+#ifdef NOLFSRC_64
+	void*        m_n0f4;                     // 0x0f4  the world objects' list
+#else
 	uint32       m_n0f4;                     // 0x0f4
+#endif
 	float        m_f0f8;                     // 0x0f8  four bytes off the wire,
 	                                         //        and a float: the clear
 	                                         //        stores an `fldz` here
@@ -5069,10 +5150,18 @@ public:
 	LTVector     m_vBoxMax;                  // 0x174  (CServerMgr 0x30c/0x318)
 	uint32       m_n180;                     // 0x180  bit 1 set by a world
 	                                         //        model that asks for it
+#ifdef NOLFSRC_64
+	void*        m_n184;                     // 0x184
+#else
 	uint32       m_n184;                     // 0x184
+#endif
 	CWorldTable  m_Worlds;                   // 0x188
 	CWorldPolyList m_Polies;                 // 0x19c
+#ifdef NOLFSRC_64
+	void*        m_n1b0;                     // 0x1b0
+#else
 	uint32       m_n1b0;                     // 0x1b0
+#endif
 	uint32       m_n1b4;                     // 0x1b4
 	char*        m_pWorldName;               // 0x1b8  read from the file, one
 	                                         //        allocation, nul-added
@@ -5103,17 +5192,33 @@ class CServerWorldTeardown
 public:
 	~CServerWorldTeardown();                 // 0x1002c9e3
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x8];
+#else
 	uint8          m_pad_000[0x004];         // the function table
+#endif
 	CWorldSub04    m_Sub04;                  // 0x004
 	CWorldSub18    m_Sub18;                  // 0x018
 	CWorldSub2C    m_Sub2C;                  // 0x02c
 	CWorldSub40    m_Sub40;                  // 0x040
 	CWorldSub54    m_Sub54;                  // 0x054
+#ifdef NOLFSRC_64
+	uint8 m_pad_068[0x8];
+#else
 	uint8          m_pad_068[0x06c - 0x068];
+#endif
 	CWorldSub6C    m_Sub6C;                  // 0x06c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0e8[0x28];
+#else
 	uint8          m_pad_0e8[0x0fc - 0x0e8];
+#endif
 	CWorldSubFC    m_SubFC;                  // 0x0fc
+#ifdef NOLFSRC_64
+	uint8 m_pad_144[0x48];
+#else
 	uint8          m_pad_144[0x188 - 0x144];
+#endif
 	CWorldTable    m_Worlds;                 // 0x188
 	CWorldPolyList m_Polies;                 // 0x19c
 };
@@ -5601,7 +5706,11 @@ class CWorldTreeNodeQT1
 {
 public:
 	CWorldPolyRec* m_pPoly;                  // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x23];
+#else
 	uint8          m_pad_04[0x17 - 0x04];
+#endif
 	uint8          m_nProjection;            // 0x17
 };
 
@@ -6299,7 +6408,11 @@ public:
 	LTVector* m_pPos;                        // 0x00
 	float     m_fU;                          // 0x04
 	float     m_fV;                          // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x10];
+#else
 	uint8     m_pad_0c[0x18 - 0x0c];
+#endif
 };
 
 class CWorldPolyOwnerView
@@ -6320,7 +6433,11 @@ public:
 	}
 #endif
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x30];
+#else
 	uint8  m_pad_000[0x28];
+#endif
 	CWorldSurfaceRec* m_pSurface;            // 0x28
 	uint8  m_pad_02c[0x4c - 0x2c];
 	CWorldPolyVertexQT1* m_pVertexRun;       // 0x4c  (svnew.cpp's names)
@@ -6663,7 +6780,11 @@ Model::CModelSub14::~CModelSub14()
 	sub_10024419();
 }
 
+#ifdef NOLFSRC_64
+LTBOOL Model::CModelSub14::Init(void* nValue)
+#else
 LTBOOL Model::CModelSub14::Init(uint32 nValue)
+#endif
 {
 	m_Unknown00 = 0;
 	m_Unknown04 = nValue;

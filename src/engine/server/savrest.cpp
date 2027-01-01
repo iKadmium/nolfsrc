@@ -245,7 +245,11 @@ public:
 class SavWorldBspQ4S
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 	char  m_Name[0xc4 - 0x04];               // 0x04
 };
 

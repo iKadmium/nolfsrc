@@ -111,7 +111,11 @@ public:
 struct WorldPolyVertexView
 {
 	LTVector* m_pPos;                        // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8     m_pad_04[0x18 - 0x04];
+#endif
 };
 
 class CWorldPolyOwnerView
@@ -119,7 +123,11 @@ class CWorldPolyOwnerView
 public:
 	uint32 GetVertexCount();                 // 0x10007d8d
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x58];
+#else
 	uint8  m_pad_000[0x4c];
+#endif
 	// Normally &m_Vertices[0]; a polygon whose vertex run has been re-homed
 	// points it elsewhere and then carries the extra count below.
 	WorldPolyVertexView* m_pVertexRun;       // 0x4c

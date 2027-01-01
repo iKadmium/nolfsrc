@@ -44,7 +44,11 @@
 class WorldBspData
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x48];
+#else
 	uint8    m_pad_000[0x34];
+#endif
 	LTPlane* m_pPlane;                       // 0x34
 	uint32   m_nFlags;                       // 0x38
 };
@@ -59,21 +63,37 @@ public:
 struct WorldPolyVertex
 {
 	LTVector* m_pPos;                        // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8     m_pad_04[0x18 - 0x04];
+#endif
 };
 
 class WorldPolyOwner
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x20];
+#else
 	uint8         m_pad_000[0x18];
+#endif
 	// The polygon's bounding sphere, which is what the physics rejects on
 	// before it looks at any edge.
 	LTVector      m_vCentre;                 // 0x18
 	float         m_fRadius;                 // 0x24
 	WorldBspData* m_pParent;                 // 0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_02c[0x28];
+#else
 	uint8         m_pad_02c[0x50 - 0x2c];
+#endif
 	uint16        m_nVertices;               // 0x50
+#ifdef NOLFSRC_64
+	uint8 m_pad_052[0x6];
+#else
 	uint8         m_pad_052[0x54 - 0x52];
+#endif
 	WorldPolyVertex m_Vertices[1];           // 0x54  as many as m_nVertices
 
 	LTPlane* GetPlane() { return m_pParent->m_pPlane; }
@@ -82,7 +102,11 @@ public:
 class WorldSurface
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x54];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	uint16 m_nTextureFlags;                  // 0x3c
 };
 
@@ -92,7 +116,11 @@ public:
 struct WorldPolyRef
 {
 	WorldPolyOwner* m_pOwner;                // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x23];
+#else
 	uint8           m_pad_04[0x17 - 0x04];
+#endif
 	// Which of the seven box projections applies to this polygon's plane:
 	// one per axis direction for a plane that is axis-aligned, and the
 	// general one for everything else (name ours).
@@ -148,7 +176,11 @@ public:
 
 	// The world's name, inline rather than a pointer -- the physics passes
 	// &m_Name to a %s.
+#ifdef NOLFSRC_64
+	char     m_Name[0x12c - 0x008];          // 0x004
+#else
 	char     m_Name[0x0c4 - 0x004];          // 0x004
+#endif
 	LTVector m_vBoxMin;                      // 0x0c4
 	LTVector m_vBoxMax;                      // 0x0d0
 };
@@ -242,7 +274,11 @@ public:
 	virtual void _p3c()=0;
 	virtual LTBOOL FindTracker(LTAnimTracker* pTracker, LTAnimTracker*** pppLink)=0;  // 0x40
 
+#ifdef NOLFSRC_64
+	void*      m_TreeLinks[5][4];            // 0x004  worldtree.cpp's CWTLink, five of them
+#else
 	uint8      m_pad_004[0x054 - 0x004];
+#endif
 	int        m_Unknown54;                  // 0x054  nonzero excludes the object
 	                                         //        from SFX broadcasts
 	int        m_Unknown58;                  // 0x058  -1 gates SetDeactivationTime's

@@ -1472,7 +1472,11 @@ uint32 g_nIsectTime;
 class CIsectSurface
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	// 0x34 — the polygon's plane, in the world model's own space. The
 	// per-object test transforms it out (name ours).
 	LTPlane* m_pPlane;                       // 0x34
@@ -1483,7 +1487,11 @@ public:
 class CIsectPoly
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8          m_pad_00[0x28];
+#endif
 	CIsectSurface* m_pSurface;               // 0x28
 };
 

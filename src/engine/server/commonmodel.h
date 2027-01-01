@@ -782,10 +782,19 @@ public:
 		// own release at +0x14, so it is a member and not the destructor
 		// body (name ours).
 		void   sub_10024419();               // 0x10024419
+#ifdef NOLFSRC_64
+		LTBOOL Init(void* pOwner);
+#else
 		LTBOOL Init(uint32 nValue);          // 0x10024409
+#endif
 
+#ifdef NOLFSRC_64
+		void*  m_Unknown00;                  // 0x00  zeroed by Init
+		void*  m_Unknown04;                  // 0x04  Init's argument
+#else
 		uint32 m_Unknown00;                  // 0x00  zeroed by Init
 		uint32 m_Unknown04;                  // 0x04  Init's argument
+#endif
 	};
 
 	CModelSub14 m_Sub014;                    // 0x014
