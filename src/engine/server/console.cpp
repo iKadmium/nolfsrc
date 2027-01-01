@@ -1071,7 +1071,11 @@ public:
 class CConObjClassView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8 m_pad_00[0x24];
+#endif
 	CConClassInfo* m_pClass;                           // +0x24  SObjData+0x24
 };
 
@@ -1273,9 +1277,17 @@ void cc_DisableWMPhysics(int argc, char** argv)
 class CConServerView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8  m_pad_00[0x24];
+#endif
 	HCLASS (*GetClass)(char* pName);                                  // 0x24
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0x20];
+#else
 	uint8  m_pad_28[0x38 - 0x28];
+#endif
 	void*  (*CreateObjectProps)(HCLASS hClass,
 	                            ObjectCreateStruct* pStruct,
 	                            char* pszProps);                      // 0x38

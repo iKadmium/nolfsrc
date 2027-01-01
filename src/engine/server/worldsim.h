@@ -420,8 +420,13 @@ public:
 	LTVector*  m_pStart;                     // 0x00
 	LTVector*  m_pEnd;                       // 0x04
 	LTVector*  m_pHit;                       // 0x08
+#ifdef NOLFSRC_64
+	void*      m_Unknown0c;                  // 0x0c  an IntersectQuery
+	void*      m_Unknown10;                  // 0x10  an IWorldBsp
+#else
 	uint32     m_Unknown0c;                  // 0x0c
 	uint32     m_Unknown10;                  // 0x10
+#endif
 	WorldPoly* m_pPoly;                      // 0x14  what the walk found
 };
 

@@ -279,7 +279,11 @@ public:
 	// 0x008 -- one transform per keyframe (vtable 0x004a2708 stored at
 	// 0x00445592, `lea 0x8(%edi),%esi` at 0x0044558c).
 	CMoArray<CModelXform, NoCache> m_Xforms;            // 0x008 .. 0x018
+#ifdef NOLFSRC_64
+	void*  m_Unknown018;                     // 0x18  the parent
+#else
 	uint32 m_Unknown018;                                // 0x018
+#endif
 	// 0x01c -- the child list (vtable 0x004a26d8 stored at 0x004455b4,
 	// `lea 0x1c(%edi),%esi` at 0x004455a9).  Its m_pArray lands on 0x020
 	// and its m_nElements on 0x024, which is exactly what 0x004458f0 and
@@ -466,7 +470,11 @@ public:
 	~CModelSub1D4Q444();                                // 0x004454c0
 	void sub_10016501Q444();                            // 0x00445510
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x24];
+#else
 	uint8    m_pad_000[0x018];
+#endif
 	uint32   m_Unknown018;                              // 0x018
 	char*    m_pName;                                   // 0x01c
 	uint32   m_Unknown020;                              // 0x020

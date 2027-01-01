@@ -319,7 +319,11 @@ public:
 	CXferBaseView();                         // 0x1003d500
 	~CXferBaseView();                        // 0x1003d580
 
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x28];
+#else
 	uint8 m_pad[0x18];
+#endif
 };
 
 // The record bank at CClientFiles+0x18 is servermessage.cpp's CXferFileBank,
@@ -491,7 +495,11 @@ class CModelAnimOwnerView
 public:
 	uint32 CountOwnAnims();                  // 0x100176b7
 
+#ifdef NOLFSRC_64
+	uint8  m_pad_000[0x28];                  // a ModelAnim: 0x20 is its model
+#else
 	uint8  m_pad_000[0x20];
+#endif
 	// ModelAnim+0x20: the model the animation record belongs to.
 	CModelAnimOwnerView* m_pOwnerModel;      // 0x20
 	uint8  m_pad_024[0x168 - 0x24];
@@ -561,13 +569,26 @@ class CObjWorldQuery
 public:
 	CObjWorldQuery();                        // 0x10024c87
 
+#ifdef NOLFSRC_64
+	void*  m_Unknown00;                      // +0x00
+	void*  m_Unknown04;                      // +0x04
+#else
 	uint32 m_Unknown00;                      // +0x00
 	uint32 m_Unknown04;                      // +0x04
+#endif
 	void (*m_pFn08)(void*, void*);           // +0x08
 	void (*m_pFn0c)(void*, void*);           // +0x0c
+#ifdef NOLFSRC_64
+	void*  m_Unknown10;                      // +0x10
+#else
 	uint32 m_Unknown10;                      // +0x10
+#endif
 	int  (*m_pFn14)(void*, void*);           // +0x14
+#ifdef NOLFSRC_64
+	void*  m_Unknown18;                      // +0x18
+#else
 	uint32 m_Unknown18;                      // +0x18
+#endif
 	// Never written by the constructor, and the caller's frame is 0x20 —
 	// so the record is seven initialised words and one that is not.
 	uint32 m_Unknown1c;                      // +0x1c
@@ -631,7 +652,11 @@ class CListenerSlotOwner
 public:
 	void ReleaseSlots();                     // 0x100274bc
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x148];
+#else
 	uint8         m_pad_000[0x134];
+#endif
 	CListenerSlot m_Slots[4];                // 0x134 .. 0x163
 };
 
@@ -678,7 +703,11 @@ public:
 	// 0x1002ceac. Returns `this`, which nothing reads.
 	void* Release(uint32 nFlags);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x98];
+#else
 	uint8 m_pad[0x54];
+#endif
 };
 
 class CMsgRecordBank : public CGlobalBankBase
@@ -732,7 +761,11 @@ class CNetSessionView
 public:
 	void Clear();                            // 0x10036bc5
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x8];
+#else
 	uint8  m_pad_000[0x04];
+#endif
 	uint32 m_Unknown04;                      // 0x04
 	uint8  m_pad_008[0x28 - 0x08];
 	uint32 m_Unknown28;                      // 0x28
@@ -742,7 +775,11 @@ public:
 	uint32 m_Unknown54;                      // 0x54
 	char   m_Str58[0x1058 - 0x58];           // 0x58
 	char   m_Str1058[0x1098 - 0x1058];       // 0x1058
+#ifdef NOLFSRC_64
+	void*  m_Unknown1098;                    // 0x1098  NetSession::m_pNext
+#else
 	uint32 m_Unknown1098;                    // 0x1098
+#endif
 };
 
 void CNetSessionView::Clear()

@@ -505,7 +505,11 @@ public:
 	CUnknownA14();                           // 0x1003d500
 	~CUnknownA14();                          // 0x1003d580
 	void Init(int n);                        // 0x1003d600
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x28];
+#else
 	uint8 m_pad[0xa2c - 0xa14];
+#endif
 };
 
 // The object at 0x210 (only its initializer is reached; 0x10039baa).
@@ -639,7 +643,11 @@ public:
 	// 0x0c — a dword, not a slot: 0x10032332 reads it as
 	// `mov 0xc(%eax),%eax` straight off the object, with no vtable
 	// indirection in front of it (name ours).
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x10];
+#else
 	uint8  m_pad_04[0x0c - 0x04];
+#endif
 	uint32 m_n0c;                            // 0x0c
 };
 
@@ -1272,7 +1280,12 @@ public:
 	uint32          m_Unknown00;
 	CNetSentPacket* m_pNext;                 // +0x04
 	float           m_ResendTimer;           // +0x08
+#ifdef NOLFSRC_64
+	uint8           m_pad_14[4];
+	uint8           m_Data0C[0xac];          // +0x0c  the wire payload
+#else
 	uint8           m_Data0C[0x70 - 0x0c];   // +0x0c  the wire payload
+#endif
 };
 
 // The manager's two message queues. The first is an LMessageList: CNetMgr's
@@ -2123,13 +2136,21 @@ struct WMMoveState
 	uint32                m_pPushList;       // +0x10
 #endif
 	uint32                m_nPushCount;      // +0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x44];
+#else
 	uint8                 m_pad_18[0x54 - 0x18];
+#endif
 	// +0x54 is unused by this struct. The gate the per-object push filter
 	// (0x1002115c) tests for zero is read off ARGUMENT ONE of 0x00454f00 —
 	// the object the container's box query hands the callback — so it is
 	// LTObject::m_Unknown54 in ltobject_internal.h, not a field here.
 	uint32                m_nUnknown54;      // +0x54
+#ifdef NOLFSRC_64
+	uint8 m_pad_58[0xc];
+#else
 	uint8                 m_pad_58[0x60 - 0x58];
+#endif
 	// 0x60 — the rotation itself, as a 4x4. wm_RotatePushObject runs each
 	// overlapping object's position through it to find where the rotation
 	// would put that object (name ours).
@@ -2440,7 +2461,11 @@ public:
 	void  (*m_pFn20)(void*, void*);          // +0x20
 	int   (*m_pFn24)(void*, void*);          // +0x24
 	uint32  m_Unknown28;                     // +0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x24];
+#else
 	uint8   m_pad_2c[0x48 - 0x2c];
+#endif
 };
 
 // The object container at 0x210 answers sphere queries through its vtable
@@ -2759,7 +2784,11 @@ int   fs_GetFileIdentifier(CFileMgr* pFileMgr, char* pFilename,
 class CFileIdentifier
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint16 m_FileID;                         // +0x08
 };
 

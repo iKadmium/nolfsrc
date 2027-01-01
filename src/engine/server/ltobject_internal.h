@@ -131,7 +131,11 @@ class WorldPoly
 {
 public:
 	WorldPolyOwner* m_pOwner;                // 0x00
+#ifdef NOLFSRC_64
+	uint8           m_pad_04[0x28];
+#else
 	uint8           m_pad_04[0x28 - 0x04];
+#endif
 	WorldSurface*   m_pSurface;              // 0x28
 
 	LTPlane* GetPlane() { return m_pOwner->m_pParent->m_pPlane; }

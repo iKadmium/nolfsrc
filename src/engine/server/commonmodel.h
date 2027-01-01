@@ -267,7 +267,11 @@ public:
 	// whole collection volatile) nor a volatile-qualified GetLength (not
 	// probed yet).
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8         m_pad_00[0x0c];
+#endif
 	AnimKeyFrame* m_pKeyFrames;              // 0x0c
 	// volatile, and the bytes insist on it: GetLength compares the count
 	// against memory and then loads it a second time for the subscript,
@@ -393,13 +397,21 @@ public:
 	ModelPiece(class Model* pModel);
 	~ModelPiece();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	// 0x08 and 0x28 — how much of the model's vertex data this piece takes,
 	// and where it starts. 0x100171f4 walks the piece table assigning each
 	// one the running total of the sizes before it, which is what pairs
 	// them (names ours).
 	uint32 m_nSize;                          // +0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x24];
+#else
 	uint8  m_pad_0c[0x24 - 0x0c];
+#endif
 	// 0x24 — a word off the wire, widened to a dword (`movzwl` then a
 	// four-byte store), read first of everything the piece carries.
 	uint32 m_Unknown24;                      // +0x24
@@ -408,7 +420,11 @@ public:
 	float  m_f30;                            // +0x30
 	// 0x34 — the rest of the piece's vertex-data records, 0x24 bytes each,
 	// one per whatever the model counts at its own +0x94.
+#ifdef NOLFSRC_64
+	uint8 m_Array34[0x18];
+#else
 	uint8  m_Array34[0x44 - 0x34];           // +0x34
+#endif
 	// 0x44 — one more dword, and only for file version 10 and up.
 	uint32 m_Unknown44;                      // +0x44
 	char   m_Name[0x68 - 0x48];              // +0x48

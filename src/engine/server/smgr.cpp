@@ -408,7 +408,11 @@ inline LTRESULT sm_SetSoundTrackChangeFlags(CServerMgr* pServerMgr,
                                             SoundInstance* pSound, uint32 dwFlag)
 {
 	CObjectMapEntry* pEntry =
+#ifdef NOLFSRC_64
+		&pServerMgr->m_Unknown8fc.m_pArray[((uint32*)pSound->m_pUnknown0c)[4]];
+#else
 		&pServerMgr->m_Unknown8fc.m_pArray[((uint32*)pSound->m_pUnknown0c)[2]];
+#endif
 
 	if (pEntry->m_nFlags != 2 || pEntry->m_pRecord == LTNULL)
 		RETURN_ERROR(1, "SetSoundTrackChangeFlags", LT_ERROR);
@@ -977,27 +981,51 @@ HCLASS CClassMgrFindView::FindClass(char* pszName)
 class CPrecacheListView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8  m_pad_00[0x04];
+#endif
 	uint32 m_Table04;                        // +0x04  the table 0x10007e44 indexes
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x44];
+#else
 	uint8  m_pad_08[0x48 - 0x08];
+#endif
 	uint32 m_Flags48;                        // +0x48
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c[0x17c];
+#else
 	uint8  m_pad_4c[0x140 - 0x4c];
+#endif
 	uint32 m_nEntries140;                    // +0x140
 };
 
 class CPrecacheNameView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 	char  m_Name[1];                         // +0x04  inline
 };
 
 class CPrecacheTreeView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8              m_pad_00[0x04];
+#endif
 	CPrecacheListView* m_pList;              // +0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x8];
+#else
 	uint8              m_pad_08[0x0c - 0x08];
+#endif
 	CPrecacheNameView* m_pName0c;            // +0x0c
 };
 
@@ -1204,7 +1232,7 @@ LTBOOL CServerMgr::Init()
 		sb_Init2(&m_ObjectListBank, sizeof(ObjectList), 0x10, 4);
 		sb_Init2(&m_ObjectLinkBank, sizeof(ObjectLink), 0x80, 0x40);
 		sb_Init2(&m_Bank848, 0x28, 0x20, 0x20);  // packet.cpp's InterObjectLink, which checks
-		sb_Init2(&m_Bank9D4, 0x168, 0x30, 0x20); // CQueuedMsgView, below
+		sb_Init2(&m_Bank9D4, 0x180, 0x30, 0x20); // CQueuedMsgView, below
 		sb_Init2(&m_Bank864, 2 * sizeof(LTLink), 0x20, 0x10);   // CQueuedMsgNode
 		sb_Init2(&m_Bank0C, 0x30, 0x10, 0x10);   // CCacheRecView, below
 		sb_Init2(&m_Bank28, sizeof(SoundInstance), 0x10, 0x10);
@@ -1959,7 +1987,11 @@ void sm_ApplyChangeFlags(CServerMgr* pMgr)
 			pSound = pMgr->m_pChangedSounds;
 			while (pSound)
 			{
+#ifdef NOLFSRC_64
+				uint32 nIndex = ((uint32*)pSound->m_pUnknown0c)[4];
+#else
 				uint32 nIndex = ((uint32*)pSound->m_pUnknown0c)[2];
+#endif
 				pClient->m_pObjInfos[(uint16)nIndex].m_ChangeFlags |= pSound->m_Unknown2c;
 				pSound = pSound->m_pNextChanged;
 			}
@@ -2730,7 +2762,11 @@ LTRESULT sm_UpdateClientState2(CServerMgr* pMgr, Client* pClient)
 		while (pCur != &pMgr->m_List54.m_Head)
 		{
 			SoundInstance* pSound = (SoundInstance*)pCur->m_pData;
+#ifdef NOLFSRC_64
+			pInfo = &pClient->m_pObjInfos[((uint32*)pSound->m_pUnknown0c)[4]];
+#else
 			pInfo = &pClient->m_pObjInfos[*(uint32*)&pSound->m_pUnknown0c[4]];
+#endif
 			// Change flags first: /O1 normalises the pair to (byte, word)
 			// -- server.dll stores 0x2 with `andb $0` BEFORE the word --
 			// while /O2 keeps source order, and lithtech.exe has the word
@@ -5531,13 +5567,21 @@ public:
 // renamed, because what either structure is has not been established.
 void sm_VisCallbackA(void* pUser, void* pObject)
 {
+#ifdef NOLFSRC_64
+	if (((LTObject*)pUser)->m_Unknown54 != 0)
+#else
 	if (((uint32*)pUser)[0x54 / 4] != 0)
+#endif
 		return;
 
 	if (!sub_10027be0(*(CServerMgr**)pObject, (LTObject*)pUser))
 		return;
 
+#ifdef NOLFSRC_64
+	if (((CUpdateContext*)pObject)->m_bLocal == 0)
+#else
 	if (((uint32*)pObject)[0x1c / 4] == 0)
+#endif
 		return;
 
 	// A DWORD clear of change flag 0x200: lithtech.exe (0x00464f42) ands
@@ -6186,7 +6230,11 @@ void sm_RemoveObject(CServerMgr* pServerMgr, HOBJECT hObj)
 class CQueuedMsgView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x158];
+#else
 	uint8  m_pad_00[0x140];
+#endif
 	LTList m_List140;                        // +0x140
 	uint32 m_RefCount;                       // +0x150
 };
@@ -6227,7 +6275,11 @@ class CCachePassView
 public:
 	void ClearWantedFlags();                 // 0x10034702
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x58];
+#else
 	uint8  m_pad_00[0x44];
+#endif
 	LTList m_List44;                         // +0x44
 };
 
@@ -6292,7 +6344,11 @@ LTRESULT sm_StartCachePass(CServerMgr* pMgr, int bCaching)
 class CPacketQueueView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x70];
+#else
 	uint8  m_pad_00[0x48];
+#endif
 	uint32 m_nQueued;                        // +0x48
 	uint32 m_nUnacked;                       // +0x4c
 };
@@ -6546,7 +6602,11 @@ void dsi_PrintFileName(char* pFormat, char* pFilename);
 class CSoundFileView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8 m_pad_00[0x14];
+#endif
 	void* m_pFile;                           // +0x14
 };
 
@@ -6694,7 +6754,11 @@ LPBASECLASS CServerMgr::CreateObject(HCLASS hClass, ObjectCreateStruct* pStruct)
 class CVisQueryState
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8           m_pad_00[0x18];
+#endif
 	CUpdateContext* m_pUser;                 // +0x18
 };
 
@@ -6890,7 +6954,11 @@ void sub_10027918(LTObject* pObject, CUpdateContext* pCtx);  // defined below
 class CChangedObjectLists
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x2f0];
+#else
 	uint8  m_pad_00[0x220];
+#endif
 	LTList m_Lists[NUM_CHANGEDOBJECT_LISTS];    // +0x220
 };
 
@@ -6961,7 +7029,11 @@ LTRESULT sm_SendCacheEntry(CServerMgr* pMgr, Client* pClient, uint32 iEntry);
 class CModelRefView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8  m_pad_00[0x1c];
+#endif
 	uint16 m_FileID;                         // +0x1c
 };
 
@@ -7656,7 +7728,11 @@ void sm_RemoveClient(CServerMgr* pMgr, Client* pClient)
 	{
 		SoundInstance* pSound = (SoundInstance*)pCur->m_pData;
 		CObjInfo* pInfo =
+#ifdef NOLFSRC_64
+			&pClient->m_pObjInfos[((uint32*)pSound->m_pUnknown0c)[4]];
+#else
 			&pClient->m_pObjInfos[((uint32*)pSound->m_pUnknown0c)[2]];
+#endif
 
 		if (!(pInfo->m_Unknown02 & 1))
 			((CSoundListenerView*)pSound)
@@ -8350,7 +8426,11 @@ public:
 class CObjectIDRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint32 m_nID;                            // +0x08
 };
 
@@ -8704,7 +8784,7 @@ void* sm_AddSoundRecord(CServerMgr* pMgr, int n)
 	LTLink*         pHead;
 
 #ifdef NOLFSRC_64
-	static_assert(sizeof(CQueuedMsgView) == 0x168 && sizeof(CQueuedMsgNode) == 2 * sizeof(LTLink) &&
+	static_assert(sizeof(CQueuedMsgView) == 0x180 && sizeof(CQueuedMsgNode) == 2 * sizeof(LTLink) &&
 	              sizeof(CCacheRecView) == 0x30, "CServerMgr::Init sizes these banks");
 	memset(pRec, 0, sizeof(CQueuedMsgView));
 #else
@@ -8834,7 +8914,11 @@ class CCacheLookupView
 public:
 	CCacheRecView* FindCachedFile(void* hFile);   // 0x1003446d
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x58];
+#else
 	uint8  m_pad_00[0x44];
+#endif
 	LTList m_List44;                         // +0x44
 };
 
@@ -8903,7 +8987,11 @@ CCacheRec* CServerMgr::AddCachedFile(void* hFile)
 
 				pRec = (CCacheRecView*)sm_sb_Allocate(pBank);
 
+#ifdef NOLFSRC_64
+				bOK = pRec->Init(hFile, pSource, (void*)(size_t)((uint32*)hFile)[2]);   // m_Unknown04
+#else
 				bOK = pRec->Init(hFile, pSource, ((void**)hFile)[1]);
+#endif
 
 				pSource->Release();
 
@@ -8990,7 +9078,11 @@ class CWorldObjClassView
 {
 public:
 	void*  m_pMake;                          // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	void   (*m_pFree)(void* pObject);        // +0x08
 };
 
@@ -9007,7 +9099,11 @@ public:
 class CWorldObjListView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x190];
+#else
 	uint8  m_pad_00[0xf4];
+#endif
 	CWorldObjRecView* m_pObjRecs;            // +0xf4
 };
 
@@ -9789,14 +9885,22 @@ public:
 class CSoundClientRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint32 m_nIndex;                         // +0x08
 };
 
 class CSoundIDRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint16 m_nID;                            // +0x08
 };
 
@@ -10173,7 +10277,11 @@ void sm_WriteRemovedObjects(CUpdateContext* pCtx, ServerMessage* pMsg)
 		if (pSound->m_bKill)
 		{
 			if (!(pCtx->m_pClient->m_pObjInfos[
+#ifdef NOLFSRC_64
+					((uint32*)pSound->m_pUnknown0c)[4]].m_ChangeFlags & 0x20))
+#else
 					((uint32*)pSound->m_pUnknown0c)[2]].m_ChangeFlags & 0x20))
+#endif
 			{
 				continue;
 			}
@@ -10203,7 +10311,11 @@ void sm_WriteRemovedObjects(CUpdateContext* pCtx, ServerMessage* pMsg)
 
 		{
 			CObjInfo* pInfo = &pCtx->m_pClient->m_pObjInfos[
+#ifdef NOLFSRC_64
+				((uint32*)pSound->m_pUnknown0c)[4]];
+#else
 				((uint32*)pSound->m_pUnknown0c)[2]];
+#endif
 
 			if (g_pFillIDList->m_nIDs >= g_pFillIDList->m_nMaxIDs)
 			{
@@ -10229,7 +10341,11 @@ void sm_WriteRemovedObjects(CUpdateContext* pCtx, ServerMessage* pMsg)
 			// sm_FinishUpdatePacket and costs four bytes of frame. One
 			// byte, and the only difference this function had.
 			{
+#ifdef NOLFSRC_64
+				uint32 nID = ((uint32*)pSound->m_pUnknown0c)[4];
+#else
 				uint32 nID = ((uint32*)pSound->m_pUnknown0c)[2];
+#endif
 
 				g_pFillIDList->m_pIDs[g_pFillIDList->m_nIDs] =
 					(uint16)nID;
@@ -10465,7 +10581,11 @@ void sm_SendToClient(CServerMgr* pMgr, Client* pClient, int nPacketID,
 class CGlobalLightView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8    m_pad_00[sizeof(BaseClass)];
+#else
 	uint8    m_pad_00[0x10];
+#endif
 	LTVector m_vColor;                       // +0x10
 	uint8    m_pad_1c[0x28 - 0x1c];
 	float    m_fUnknown28;                   // +0x28
@@ -10914,8 +11034,16 @@ void CRefHolder4666F0::ReleaseRef()
 // the file-scope pointer at 0x004b48c8.
 struct SObj476770
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa8];
+#else
 	uint8 m_pad_00[0x54];
+#endif
+#ifdef NOLFSRC_64
+	uint32 m_pUnknown54;                     // 0x54  LTObject::m_Unknown54
+#else
 	void* m_pUnknown54;                      // 0x54
+#endif
 };
 
 void sub_476660(SObj476770* p);              // 0x00476660
@@ -11771,7 +11899,11 @@ public:
 class CFileIDRecQ291
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint16 m_nID;                            // +0x08
 };
 

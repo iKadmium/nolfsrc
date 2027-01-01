@@ -124,7 +124,11 @@ public:
 	// 0xd4 is the size the open asks the allocator for, and it is the class's
 	// own size and not a literal: it reaches the allocator as `push $0xd4`
 	// out of a `new`, which is five bytes where a literal 1 would be two.
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x110];
+#else
 	uint8 m_pad_00[0xd4];
+#endif
 };
 
 // The record fs_OpenTree builds and fs_CloseTree tears down: this is
@@ -178,7 +182,11 @@ void fs_TermModule()
 class CFileBankRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8           m_pad_00[0x10];
+#endif
 	CFileTreeNode*  m_pTreeNode;             // +0x10
 };
 
@@ -201,7 +209,11 @@ public:
 	uint32 GetType();                        // 0x1003a640
 
 	char*  m_pName;                          // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	uint32 m_Time;                           // +0x08
 	uint32 m_nSize;                          // +0x0c
 };

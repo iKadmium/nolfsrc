@@ -5598,7 +5598,11 @@ public:
 	// sphere (name the base's).
 	virtual void GetDims(LTVector* pMin, LTVector* pMax);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0xa8];
+#else
 	uint8    m_pad_04[0x5c - 0x04];
+#endif
 	LTLink   m_Link;                         // 0x5c
 	LTVector m_vPos;                         // 0x68
 	float    m_fRadius;                      // 0x74
@@ -5684,7 +5688,11 @@ LTBOOL dsi_StringsEqualUpperQ6L(char* pStr1, char* pStr2);   // dsi.cpp, 0x1000e
 
 struct CWorldClassLinkQ6L
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8               m_pad_00[0x0c];
+#endif
 	CWorldClassLinkQ6L* m_pNext;             // +0x0c
 	char                m_Name[1];           // +0x10
 };

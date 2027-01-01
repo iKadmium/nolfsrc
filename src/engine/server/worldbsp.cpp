@@ -747,7 +747,11 @@ public:
 	void* (*m_pMake)(struct WorldObjectInfoQT1* pInfo, int nArgs,
 	                 char** pArgs);          // 0x00
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x10];
+#else
 	uint8         m_pad_04[0x0c - 0x04];
+#endif
 	WorldClassQT1* m_pNext;                  // 0x0c
 	char          m_Name[1];                 // 0x10
 };

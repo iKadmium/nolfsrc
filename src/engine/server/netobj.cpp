@@ -272,7 +272,11 @@ public:
 class CWTLinkQ458
 {
 public:
+#ifdef NOLFSRC_64
+	void* m_pad_00[4];
+#else
 	uint8 m_pad_00[0x10];
+#endif
 };
 
 // worldtree2.cpp's CWTNodeN48C, 0x5c bytes.  AddObjectLink is 0x0048cca0,
@@ -329,7 +333,11 @@ struct WTFindInfoQ458
 	LTVector           m_vCenter;            // +0x04   0x0045aeeb
 	float              m_fRadius;            // +0x10
 	WTBoxCallbackQ458  m_pfnCallback;        // +0x14   0x0045af73
+#ifdef NOLFSRC_64
+	void*              m_n018;               // +0x18
+#else
 	uint32             m_n018;               // +0x18   0x0045af7d
+#endif
 	void*              m_pUserData;          // +0x1c   0x0045af76
 #ifdef NOLFSRC_64
 	void*              m_n020;               // +0x20
@@ -338,7 +346,11 @@ struct WTFindInfoQ458
 	uint32             m_n020;               // +0x20   0x0045af84
 	uint32             m_n024;               // +0x24   0x0045af9f
 #endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_028[0x20];
+#else
 	uint8              m_pad_028[0x44 - 0x28];
+#endif
 	CWTCodeHolderQ458* m_pCodeHolder;        // +0x44   0x0045af8b
 };
 
@@ -537,7 +549,11 @@ public:
 	void*  m_Unknown04;                      // +0x04
 	void (*m_pFn08)(void*, void*);           // +0x08
 	void (*m_pFn0c)(void*, void*);           // +0x0c
+#ifdef NOLFSRC_64
+	void*  m_Unknown10;                      // +0x10
+#else
 	uint32 m_Unknown10;                      // +0x10
+#endif
 	int  (*m_pFn14)(void*, void*);           // +0x14
 	void*  m_Unknown18;                      // +0x18
 	// Never written by the constructor; 0x0045afa2 is its only store.
@@ -808,7 +824,11 @@ public:
 	~CTermMessageQ458() {}
 
 	CTermAbstractIOQ458           m_Base;            // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x78];
+#else
 	uint8                         m_pad_08[0x50 - 0x08];
+#endif
 	CMoArray<uint8, DefaultCache> m_PacketData;      // +0x50
 };
 
@@ -826,7 +846,11 @@ public:
 	void* DeleteQ458(unsigned int nFlags);           // 0x0045a160
 
 	uint32           m_Unknown00;                    // +0x00
+#ifdef NOLFSRC_64
+	void*        m_Unknown04;                // +0x04
+#else
 	uint32           m_Unknown04;                    // +0x04
+#endif
 	uint32           m_Unknown08;                    // +0x08
 	CTermMessageQ458 m_Msg;                          // +0x0c
 };

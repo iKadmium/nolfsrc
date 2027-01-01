@@ -262,7 +262,10 @@ CUnknown928Obj* sub_1002d355(CServerMgr* pMgr)
 
 	if (pMem)
 #ifdef NOLFSRC_64
-		pServer = new (pMem) CLTServer(pMgr);
+	{
+		pServer = (CLTServer*)pMem;
+		pServer->CLTServer::CLTServer(pMgr);
+	}
 #else
 		pServer = &((CLTServer*)pMem)->CLTServer::CLTServer(pMgr);
 #endif
@@ -4048,8 +4051,16 @@ public:
 
 	void*  m_pUnknown00;                     // 0x00
 	void*  m_pUnknown04;                     // 0x04
+#ifdef NOLFSRC_64
+	void*  m_nUnknown08;                     // 0x08
+#else
 	uint32 m_nUnknown08;                     // 0x08
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x70];
+#else
 	uint8  m_pad_0c[0x64 - 0x0c];
+#endif
 	uint32 m_nUnknown64;                     // 0x64
 };
 

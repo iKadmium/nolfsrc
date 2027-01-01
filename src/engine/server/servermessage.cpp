@@ -915,7 +915,11 @@ class CLTServerWriteView
 public:
 	HMESSAGEWRITE StartHMessageWrite();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x448];
+#else
 	uint8       m_pad_000[0x224];
+#endif
 	CServerMgr* m_pServerMgr;                // 0x224
 };
 
@@ -2324,7 +2328,7 @@ class CPacketHolderView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8  m_pad_00[0xa0];
+	uint8  m_pad_00[0xb0];
 	void*  m_n74;                            // 0x74
 #else
 	uint8  m_pad_00[0x74];

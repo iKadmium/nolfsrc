@@ -109,9 +109,15 @@ public:
 	LTBOOL   SendTo(uint32 hSocket, void* pData, uint32 nLen,
 	                SockAddr_A* pTo);                               // 0x10036278
 
+#ifdef NOLFSRC_64
+	uint8  m_pad00[0xb8];
+	unsigned __int64 m_Socket;                       // 0x90
+	uint8  m_pad94[0x38];
+#else
 	uint8  m_pad00[0x90];
 	uint32 m_Socket;                         // 0x90
 	uint8  m_pad94[0xb0 - 0x94];
+#endif
 };
 
 // 0x10037b7c -- slot 0x54 (lithtech twin 0x004870f0).
@@ -376,14 +382,22 @@ public:
 class CAnimNode_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8          m_pad_00[0x0c];
+#endif
 	CModelXform_C* m_pXforms;                // 0x0c
 };
 
 class CModelAnim_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8          m_pad_00[0x04];
+#endif
 	CAnimNode_C**  m_pNodes;                 // 0x04
 };
 
@@ -391,7 +405,11 @@ public:
 class CChildModel_C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8          m_pad_00[0x04];
+#endif
 	CModelXform_C* m_pXforms;                // 0x04
 };
 
@@ -409,7 +427,11 @@ class CWeightSet_C
 {
 public:
 	char    m_Name[0x10];                    // 0x00
+#ifdef NOLFSRC_64
+	void*   m_nAllocedWeights;               // 0x10  the array's vtable
+#else
 	uint32  m_nAllocedWeights;               // 0x10
+#endif
 	float*  m_pWeights;                      // 0x14
 };
 
@@ -1669,10 +1691,19 @@ struct WTFindInfo_D
 	LTVector        m_vCenter;               // +0x04
 	float           m_fRadius;               // +0x10
 	WTBoxCallback_D m_pfnCallback;           // +0x14
+#ifdef NOLFSRC_64
+	void*           m_n018;                  // +0x18
+#else
 	uint32          m_n018;                  // +0x18
+#endif
 	void*           m_pUserData;             // +0x1c
+#ifdef NOLFSRC_64
+	void*           m_n020;                  // +0x20
+	void*           m_n024;                  // +0x24
+#else
 	uint32          m_n020;                  // +0x20
 	uint32          m_n024;                  // +0x24
+#endif
 	WTNodeTest_D    m_pfnNodeTest;           // +0x28
 	LTVector        m_vBoxMin;               // +0x2c
 	LTVector        m_vBoxMax;               // +0x38
@@ -2453,10 +2484,19 @@ struct WTSphereInfo_F
 	LTVector        m_vCenter;               // +0x04
 	float           m_fRadius;               // +0x10
 	WTBoxCallback_F m_pfnCallback;           // +0x14
+#ifdef NOLFSRC_64
+	void*           m_n018;                  // +0x18
+#else
 	uint32          m_n018;                  // +0x18
+#endif
 	void*           m_pUserData;             // +0x1c
+#ifdef NOLFSRC_64
+	void*           m_n020;                  // +0x20
+	void*           m_n024;                  // +0x24
+#else
 	uint32          m_n020;                  // +0x20
 	uint32          m_n024;                  // +0x24
+#endif
 	WTNodeTest_F    m_pfnNodeTest;           // +0x28
 	LTVector        m_vBoxMin;               // +0x2c
 	LTVector        m_vBoxMax;               // +0x38

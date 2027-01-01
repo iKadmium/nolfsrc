@@ -449,7 +449,11 @@ public:
 	// off, which is what the two globals below are for.
 	unsigned long Read(void* pData, unsigned long size, unsigned long offset);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x14];
+#else
 	uint8  m_pad_00[0x0c];
+#endif
 	uint32 m_nLen;                           // +0x0c  the member's length
 };
 

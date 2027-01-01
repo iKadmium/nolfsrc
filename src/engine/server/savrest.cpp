@@ -371,7 +371,7 @@ public:
 #endif
 	uint16        m_SkyObjects[30];          // 0x95c
 #ifdef NOLFSRC_64
-	uint8 m_pad_998[0xb4];
+	uint8 m_pad_998[0xc4];
 #else
 	uint8         m_pad_998[0xa2c - 0x998];
 #endif

@@ -214,7 +214,11 @@ public:
 class CSoundIDRec
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint32 m_nIndex;                         // +0x08
 };
 
@@ -240,7 +244,11 @@ inline LTRESULT sm_SetSoundTrackChangeFlags(CServerMgr* pServerMgr,
                                             SoundInstance* pSound, uint32 dwFlag)
 {
 	CObjectMapEntry* pEntry =
+#ifdef NOLFSRC_64
+		&pServerMgr->m_Unknown8fc.m_pArray[((uint32*)pSound->m_pUnknown0c)[4]];
+#else
 		&pServerMgr->m_Unknown8fc.m_pArray[((uint32*)pSound->m_pUnknown0c)[2]];
+#endif
 
 	if (pEntry->m_nFlags != 2 || pEntry->m_pRecord == LTNULL)
 		RETURN_ERROR(1, "SetSoundTrackChangeFlags", LT_ERROR);
@@ -639,7 +647,11 @@ claimed:
 class CMoveRequest
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8            m_pad_00[0x08];
+#endif
 	class LTObject*  m_pObject;              // +0x08
 	uint32           m_nBlockingPriority;    // +0x0c
 };
