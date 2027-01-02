@@ -1255,6 +1255,12 @@ LTRESULT Model::Load(ILTStream* pStream, IMoAllocator* pAlloc)
 	{
 		CMoMemBlock* pBlock = &m_DataBlock;
 
+#ifdef NOLFSRC_64
+		// The sum is of 32-bit sizes. Nothing it counts more than doubles,
+		// and neither does a DWORD that is rounded up to eight bytes.
+		nBytes *= 2;
+#endif
+
 		if (!pBlock->Alloc(pAlloc, nBytes))
 			return LT_OUTOFMEMORY;
 
@@ -3707,7 +3713,11 @@ char* CMoDataRef::sub_1001638c(char* pName)
 			pCur = pCur->m_pNext;
 		}
 
+#ifdef NOLFSRC_64
+		nSize = strlen(pName) + sizeof(CMoDataLink);
+#else
 		nSize = strlen(pName) + 0xc;
+#endif
 
 		pNew = (CMoDataLink*)m_pAlloc->Alloc(nSize);
 

@@ -35,7 +35,11 @@
 class CAttachMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x98];
+#else
 	uint8  m_pad_00[0x64];
+#endif
 	class Attachment* m_pFreeList;           // +0x64
 };
 

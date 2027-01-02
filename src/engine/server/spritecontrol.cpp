@@ -227,7 +227,11 @@ public:
 class CSoundTrack
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x10];
+#endif
 	float m_fLength;                         // +0x10
 };
 
@@ -671,7 +675,11 @@ public:
 	// 0x10032332 — slot 12, one past the twelve the note above counted: the
 	// table runs to 0x1004e8f8 before the float at 0x1004e8fc ends it. Three
 	// loads and a return, no arguments (name ours).
+#ifdef NOLFSRC_64
+	virtual size_t GetUnknown928Value();     // really a pointer
+#else
 	virtual uint32 GetUnknown928Value();
+#endif
 
 	// +0x04 — the server manager, which slot 5 already reaches through
 	// `this+4`. No pad in front of it: the vptr is what occupies +0x00.
@@ -747,7 +755,11 @@ void CObjectMover::CheckMaxPos(CMoveRequest* pRequest, LTVector* pPos)
 // line rather than in the class body, because nothing in this translation
 // unit calls it and the class is abstract, so an inline definition is never
 // emitted at all.
+#ifdef NOLFSRC_64
+size_t CObjectMover::GetUnknown928Value()
+#else
 uint32 CObjectMover::GetUnknown928Value()
+#endif
 {
 	return m_pMgr->m_pUnknown928->m_n0c;
 }

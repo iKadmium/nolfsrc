@@ -533,7 +533,7 @@ class CAttachMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x90];
+	uint8 m_pad_00[0x98];
 #else
 	uint8 m_pad_00[0x64];
 #endif
@@ -652,7 +652,11 @@ public:
 #else
 	uint8  m_pad_04[0x0c - 0x04];
 #endif
+#ifdef NOLFSRC_64
+	size_t m_n0c;                            // really a pointer
+#else
 	uint32 m_n0c;                            // 0x0c
+#endif
 };
 
 // This is Model — commonmodel.h describes the same class from the other side.

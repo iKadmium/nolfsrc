@@ -1125,7 +1125,11 @@ class CCollElem24Owner
 public:
 	LAlloc* GetAlloc() { return m_pAlloc; }
 
+#ifdef NOLFSRC_64
+	uint8 m_pad[0x1e0];
+#else
 	uint8   m_pad[0x174];
+#endif
 	LAlloc* m_pAlloc;                 // +0x174
 };
 

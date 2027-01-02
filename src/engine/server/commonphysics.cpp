@@ -297,7 +297,12 @@ LTRESULT SPhysicsLT::SetVelocity(HOBJECT hObj, LTVector* pVel)
 	if (!hObj || !pVel)
 		RETURN_ERROR(1, "ILTPhysics::SetVelocity", LT_INVALIDPARAMS);
 
+#ifdef NOLFSRC_64
+	// A NaN passes VC6's x87 `<`, so retail ignores the call; SSE's fails it.
+	if (!(hObj->m_Velocity.DistSqr(*pVel) >= 0.001f))
+#else
 	if (hObj->m_Velocity.DistSqr(*pVel) < 0.001f)
+#endif
 		return LT_OK;
 
 	hObj->m_ChangeFlags |= CHANGEFLAG_MOTION;
@@ -311,7 +316,12 @@ LTRESULT SPhysicsLT::SetAcceleration(HOBJECT hObj, LTVector* pAccel)
 	if (!hObj)
 		RETURN_ERROR(1, "ILTPhysics::SetAcceleration", LT_INVALIDPARAMS);
 
+#ifdef NOLFSRC_64
+	// A NaN passes VC6's x87 `<`, so retail ignores the call; SSE's fails it.
+	if (!(hObj->m_Acceleration.DistSqr(*pAccel) >= 0.001f))
+#else
 	if (hObj->m_Acceleration.DistSqr(*pAccel) < 0.001f)
+#endif
 		return LT_OK;
 
 	hObj->m_ChangeFlags |= CHANGEFLAG_MOTION;
@@ -668,7 +678,12 @@ int wm_SetObjectDims(WMMoveState* pState, LTVector* pDims, int bFlag, int bUnkno
 #endif
 	}
 
+#ifdef NOLFSRC_64
+	// A NaN passes VC6's x87 `<`, so retail ignores the call; SSE's fails it.
+	if (bUnknown && !(fDiffSqr >= 0.0001f))
+#else
 	if (bUnknown && fDiffSqr < 0.0001f)
+#endif
 		return 1;
 
 	if (bFlag && (pObj->m_Flags & (FLAG_SOLID | FLAG_TOUCH_NOTIFY | FLAG_CONTAINER)))
@@ -1514,7 +1529,13 @@ void wm_MoveObject(WMMoveState* pState, LTVector vPos, uint32 flags)
 
 	vDelta = vPos - pState->m_pObj->m_Pos;
 
+#ifdef NOLFSRC_64
+	// A NaN passes VC6's x87 `<`, so retail ignores a move to one (a door or switch
+	// with nowhere to go asks for that); SSE's fails it.
+	if (!(vDelta.MagSqr() >= WM_MOVE_EPSILON_SQR))
+#else
 	if (vDelta.MagSqr() < WM_MOVE_EPSILON_SQR)
+#endif
 		return;
 
 	if (((IWMSetupSource*)pState->m_pUnknown04)->_v28(pState->m_pObj))

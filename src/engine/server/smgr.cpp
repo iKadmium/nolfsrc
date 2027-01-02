@@ -4882,10 +4882,23 @@ LTRESULT sm_SetObjectRotation(LTObject* hObj, LTRotation* pRotation, int bGuaran
 	if (!hObj)
 		RETURN_ERROR(1, "ILTPhysics::SetObjectRotation", LT_ERROR);
 
+#ifdef NOLFSRC_64
+	// VC6's x87 `==` is true for a NaN, so retail ignores a rotation made of
+	// them; SSE's is false.
+	int iQuat;
+	for (iQuat = 0; iQuat < 4; iQuat++)
+	{
+		if (hObj->m_Rotation.m_Quat[iQuat] < pRotation->m_Quat[iQuat] ||
+		    hObj->m_Rotation.m_Quat[iQuat] > pRotation->m_Quat[iQuat])
+			break;
+	}
+	if (iQuat == 4)
+#else
 	if (hObj->m_Rotation.m_Quat[0] == pRotation->m_Quat[0] &&
 	    hObj->m_Rotation.m_Quat[1] == pRotation->m_Quat[1] &&
 	    hObj->m_Rotation.m_Quat[2] == pRotation->m_Quat[2] &&
 	    hObj->m_Rotation.m_Quat[3] == pRotation->m_Quat[3])
+#endif
 		return LT_OK;
 
 	if (sm_IsWorldModelType(hObj))
