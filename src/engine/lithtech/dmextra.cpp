@@ -1082,7 +1082,11 @@ __declspec(dllimport) long __stdcall CoInitialize(void* pvReserved);
 __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pSection);
 __declspec(dllimport) void* __stdcall CreateEventA(void* lpEventAttributes, int bManualReset,
                                                   int bInitialState, const char* lpName);
+#ifdef NOLFSRC_64
+size_t __cdecl _beginthread(void (__cdecl* pStartAddress)(void*),
+#else
 unsigned long __cdecl _beginthread(void (__cdecl* pStartAddress)(void*),
+#endif
                                    unsigned int nStackSize, void* pArgList);
 }
 

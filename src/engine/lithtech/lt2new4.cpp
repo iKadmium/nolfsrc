@@ -421,9 +421,17 @@ public:
 public:
 	uint8 m_pad_0000[0x0c];
 	int   m_nMode;                            // 0x00c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0010[0xc];
+#else
 	uint8 m_pad_0010[0x18 - 0x10];
+#endif
 	char  m_Live[0x100];                      // 0x018
+#ifdef NOLFSRC_64
+	uint8 m_pad_0118[0x34];
+#else
 	uint8 m_pad_0118[0x148 - 0x118];
+#endif
 	char  m_Saved[0x100];                     // 0x148
 };
 
@@ -864,7 +872,7 @@ public:
 	void GetTextRect(LTRect* pRect);          // 0x0041d040
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x278];
+	void* m_pad_000[0x280 / 8];
 #else
 	uint8                 m_pad_000[0x268];
 #endif

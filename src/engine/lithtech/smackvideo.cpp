@@ -263,7 +263,11 @@ public:
 
 	// 0x004476b0, `mov 0x4(%ecx),%eax; ret`, called out of line
 	// (lttexmod.cpp's PFormat::GetType).
+#ifdef NOLFSRC_64
+	uint32 GetType() { return m_nBitDepth; }                                       // 0x004476b0
+#else
 	uint32 GetType();                                       // 0x004476b0
+#endif
 
 public:
 	uint32 m_nBitDepth;                      // 0x04
@@ -333,8 +337,16 @@ public:
 };
 
 TextureDataS* tex_CreateTextureDataS(uint32 nBitDepth, uint32 nWidth, uint32 nHeight,
+#ifdef NOLFSRC_64
+                                     uint32 nMipmaps, size_t nUnknown5,
+#else
                                      uint32 nMipmaps, uint32 nUnknown5,
+#endif
+#ifdef NOLFSRC_64
+                                     size_t nUnknown6, uint32 bBumpmap); // 0x0042e8e0
+#else
                                      uint32 nUnknown6, uint32 bBumpmap); // 0x0042e8e0
+#endif
 void          rif_BindTextureS(SharedTextureS* pTexture, LTBOOL bChanged);  // 0x004628e0
 
 // clientrender.cpp's RenderStruct at 0x004b4358, the two members used here.

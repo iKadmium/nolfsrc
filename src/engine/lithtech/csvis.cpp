@@ -873,7 +873,11 @@ public:
 
 	LThreadMessageQ414* m_pNext;                               // 0x00
 	LThreadMessageQ414* m_pPrev;                               // 0x04
+#ifdef NOLFSRC_64
+	size_t              m_Data[6];                             // 0x08
+#else
 	uint32              m_Data[6];                             // 0x08
+#endif
 };
 
 class LThreadQueueQ414
@@ -931,8 +935,16 @@ void CLoaderThreadQ414::LoadModel(CFileRecQ414* pRec)
 
 	msg.m_Data[0] = dResult != LT_OK;
 	msg.m_Data[2] = 0;
+#ifdef NOLFSRC_64
+	msg.m_Data[3] = (size_t)pRec;
+#else
 	msg.m_Data[3] = (uint32)pRec;
+#endif
+#ifdef NOLFSRC_64
+	msg.m_Data[4] = (size_t)pModel;
+#else
 	msg.m_Data[4] = (uint32)pModel;
+#endif
 	m_OutgoingQueue.PostMessage(&msg);
 }
 

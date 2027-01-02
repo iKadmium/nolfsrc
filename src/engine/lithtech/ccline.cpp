@@ -218,7 +218,11 @@ public:
 	void Clear();                                      // 0x0041bb90
 	void SetText(char* pText);                         // 0x0041bba0
 
+#ifdef NOLFSRC_64
+	size_t m_Unknown00;                      // 0x000
+#else
 	uint32 m_Unknown00;                      // 0x000
+#endif
 	int    m_nLen;                           // 0x004
 	char   m_szText[0x100];                  // 0x008
 	uint32 m_Unknown108;                     // 0x108

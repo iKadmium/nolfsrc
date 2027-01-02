@@ -2137,7 +2137,11 @@ void clu_fm_Destroy(CluFileMgr* pMgr)
 //  already did it.  That is in the bytes; it is not a mistake in the
 //  reconstruction.
 // ----------------------------------------------------------------------- //
+#ifdef NOLFSRC_64
+void clu_fm_Init(CluFileMgr* pMgr, size_t nUnknown)
+#else
 void clu_fm_Init(CluFileMgr* pMgr, int nUnknown)
+#endif
 {
 	CluQueueDesc desc;
 	int          i;

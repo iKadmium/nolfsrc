@@ -824,7 +824,7 @@ public:
 	LTRESULT LoadBackground();                         // 0x0041cd50
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x3c0];
+	uint8 m_pad_000[0x3c8];
 #else
 	uint8        m_pad_000[0x3a4];
 #endif

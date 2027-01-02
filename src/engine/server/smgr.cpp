@@ -494,7 +494,11 @@ int CServerMgr::GetErrorCode()
 // stores hoist above m_World.Term() in both, and the memset is a real call at
 // /O1 and four inline dword stores at /O2 (that is /Oi, not source).
 #ifndef LT_SERVER_BUILD
+#ifdef NOLFSRC_64
+size_t cm_GetUnknown11d8();               // 0x00414920 (client only)
+#else
 uint32 cm_GetUnknown11d8();               // 0x00414920 (client only)
+#endif
 void   cs_Sub4149e0(int n);               // 0x004149e0 (client only)
 
 // lithtech.exe 0x00474650, 9 bytes, directly in front of LoadWorld -- the

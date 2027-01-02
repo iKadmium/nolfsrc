@@ -116,7 +116,11 @@ public:
 	void MoveCursorWord(int nDelta);                   // 0x0041bd70
 	void HandleKey(uint32 nKey);                       // 0x0041bea0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x008];
+#else
 	uint8 m_pad_000[0x004];
+#endif
 	int   m_nLen;                            // 0x004
 	char  m_szText[0x100];                   // 0x008
 	uint8 m_pad_108[0x12c - 0x108];

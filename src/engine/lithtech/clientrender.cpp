@@ -591,7 +591,11 @@ void              con_Print(char* pFormat, ...);                                
 void              con_Sub41b820(int nStage);                                     // 0x0041b820
 // clientconsole.cpp defines it with three ints (the rect, the printer and
 // the RenderStruct, passed straight through to CConsole::Init).
+#ifdef NOLFSRC_64
+void              con_Sub41b850(size_t pRect, size_t pPrint, size_t pStruct);                    // 0x0041b850
+#else
 void              con_Sub41b850(int pRect, int pPrint, int pStruct);                    // 0x0041b850
+#endif
 
 void* dalloc(uint32 size);                                      // 0x00428fd0
 void  dfree(void* ptr);                                         // 0x00429080
@@ -761,7 +765,11 @@ void CClientMgrView::Sub4105c0()
 	rect.bottom = g_RenderStruct.m_Height / 2;
 
 	con_Sub41b820(0);
+#ifdef NOLFSRC_64
+	con_Sub41b850((size_t)&rect, (size_t)con_PrintString, (size_t)&g_RenderStruct);
+#else
 	con_Sub41b850((int)&rect, (int)con_PrintString, (int)&g_RenderStruct);
+#endif
 }
 
 

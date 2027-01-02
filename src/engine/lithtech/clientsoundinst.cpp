@@ -422,8 +422,16 @@ public:
 	uint32           m_bReverbB;             // 0x7ec  clientsound.h
 
 	// clientsoundmgr.cpp's non-virtual voice members, by its names.
+#ifdef NOLFSRC_64
+	LTRESULT SetSampleUserData(void* hSample, size_t nValue);   // 0x00481910
+#else
 	LTRESULT SetSampleUserData(void* hSample, uint32 nValue);   // 0x00481910
+#endif
+#ifdef NOLFSRC_64
+	LTRESULT Set3DUserData(void* h3DSample, size_t nValue);     // 0x00481980
+#else
 	LTRESULT Set3DUserData(void* h3DSample, uint32 nValue);     // 0x00481980
+#endif
 	void*    GetFree3DVoice(CSoundInstanceView* pSound);        // 0x00481a80
 	void     FreeSWVoice(void* hSample);                        // 0x00481bc0
 	void     Free3DVoice(void* h3DSample);                      // 0x00481c10
@@ -953,9 +961,17 @@ __declspec(dllimport) void   __stdcall AIL_set_sample_volume(void* hSample, int 
 __declspec(dllimport) void   __stdcall AIL_stop_sample(void* hSample);
 __declspec(dllimport) uint32 __stdcall AIL_3D_sample_status(void* hSample);
 __declspec(dllimport) void   __stdcall AIL_stop_3D_sample(void* hSample);
+#ifdef NOLFSRC_64
+__declspec(dllimport) size_t __stdcall AIL_3D_user_data(void* hObj, uint32 nIndex);
+#else
 __declspec(dllimport) int    __stdcall AIL_3D_user_data(void* hObj, uint32 nIndex);
+#endif
 __declspec(dllimport) void   __stdcall AIL_set_3D_user_data(void* hObj, uint32 nIndex,
+#ifdef NOLFSRC_64
+                                                            size_t nValue);
+#else
                                                             int nValue);
+#endif
 __declspec(dllimport) int    __stdcall AIL_set_3D_sample_info(void* hSample, void* pInfo);
 __declspec(dllimport) void   __stdcall AIL_set_3D_sample_playback_rate(void* hSample,
                                                                        int nRate);
@@ -1184,7 +1200,11 @@ LTRESULT CSoundInstanceView::_v0c()
 	AIL_lock();
 
 	pData = m_pData;
+#ifdef NOLFSRC_64
+	if (AIL_3D_user_data(m_h3DSample, 3) != (size_t)pData)
+#else
 	if (AIL_3D_user_data(m_h3DSample, 3) != (int)pData)
+#endif
 	{
 		if ((pData->m_wFormatTag == 0x11 || pData->m_wFormatTag == 0x55)
 		    && !pData->m_pDecompressed
@@ -1208,7 +1228,11 @@ LTRESULT CSoundInstanceView::_v0c()
 		if (nRate != m_pData->GetWaveInfo()->nSamplesPerSec)
 			AIL_set_3D_sample_playback_rate(m_h3DSample, nRate);
 
+#ifdef NOLFSRC_64
+		AIL_set_3D_user_data(m_h3DSample, 3, (size_t)m_pData);
+#else
 		AIL_set_3D_user_data(m_h3DSample, 3, (int)m_pData);
+#endif
 	}
 
 	AIL_set_3D_sample_distances(m_h3DSample, *(float*)&m_Unknown78,
@@ -1230,7 +1254,11 @@ LTRESULT CSoundInstanceView::_v0c()
 		AIL_set_3D_sample_preference(m_h3DSample, "EAX sample reverb mix", &fMix);
 	}
 
+#ifdef NOLFSRC_64
+	ci_GetSoundMgrSI()->Set3DUserData(m_h3DSample, (size_t)this);
+#else
 	ci_GetSoundMgrSI()->Set3DUserData(m_h3DSample, (uint32)this);
+#endif
 
 	AIL_unlock();
 

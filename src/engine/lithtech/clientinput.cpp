@@ -321,8 +321,16 @@ struct CInputBindRec
 		}
 	}
 
+#ifdef NOLFSRC_64
+	size_t         m_n00;                    // 0x00
+#else
 	uint32         m_n00;                    // 0x00
+#endif
+#ifdef NOLFSRC_64
+	size_t         m_n04;                    // 0x04
+#else
 	uint32         m_n04;                    // 0x04
+#endif
 	CInputBindRec* m_pNext;                  // 0x08
 };
 
@@ -952,7 +960,11 @@ LTBOOL input_AddTrigger(InputMgr* pMgr, char* pDeviceName, char* pTriggerName,
 	pBinding->m_pBind      = pRec;
 
 	if (pRec)
+#ifdef NOLFSRC_64
+		pRec->m_n00 = (size_t)pBinding;
+#else
 		pRec->m_n00 = (uint32)pBinding;
+#endif
 
 	pBinding->m_pAction = pAction;
 
@@ -1906,7 +1918,11 @@ void input_ReadActions(InputMgr* pMgr, uint8* pActions, float* pAxisOffsets)
 			con_SetVar((ConsoleState*)g_pInputClient, di_BindRecVarName(pRec), szValue);
 		}
 
+#ifdef NOLFSRC_64
+		pRec->m_n04 = (size_t)con_FindVar((ConsoleState*)g_pInputClient,
+#else
 		pRec->m_n04 = (uint32)con_FindVar((ConsoleState*)g_pInputClient,
+#endif
 		                                  di_BindRecVarName(pRec));
 	}
 

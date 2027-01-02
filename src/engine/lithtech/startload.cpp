@@ -248,7 +248,11 @@ public:
 	// SendToServer (0x00413cd0) is `add ecx,0x50c ; push 0x80 ; push
 	// <connid> ; push <msg> ; call` with no cleanup after, so the callee
 	// cleans and `this` is the sub-object.
+#ifdef NOLFSRC_64
+	void SendPacket(CPacket* pMsg, size_t nConnID, uint32 nFlags);
+#else
 	void SendPacket(CPacket* pMsg, uint32 nConnID, uint32 nFlags);
+#endif
 
 #ifdef NOLFSRC_64
 	uint8 m_pad_000[0x60];
@@ -601,7 +605,11 @@ public:
 #endif
 	// clientmgr2.cpp: the third argument of every send through the
 	// manager's CNetMgr.  StartGame reads it at 0x00410324.
+#ifdef NOLFSRC_64
+	size_t           m_nConnID;                                // 0x034
+#else
 	uint32           m_nConnID;                                // 0x034
+#endif
 	uint8            m_pad_0038[0x3c - 0x38];
 	// clientshell.cpp: "1 in StartupLocal".  DoLoadWorld branches on it to
 	// choose inheriting the server's world over loading the file.
@@ -643,7 +651,11 @@ public:
 	// be free anyway.
 	LTRESULT SetUnknown30(void* pValue);                       // 0x00413430 (clientmgr2.cpp)
 	LTRESULT StartupLocal(StartGameRequest* pRequest, LTBOOL bHost,
+#ifdef NOLFSRC_64
+	                      size_t nGameType);                   // 0x00413440 (clientshell.cpp)
+#else
 	                      uint32 nGameType);                   // 0x00413440 (clientshell.cpp)
+#endif
 	void     Sub4143f0Q2B();                                   // 0x004143f0 (clientmgr2.cpp)
 	LTBOOL   CreateRenderWorld();                              // 0x00414860 (clientmgr2.cpp)
 	LTBOOL   CreateVisContainerObjects();                      // 0x004144e0 (csvis.cpp)
@@ -1241,7 +1253,11 @@ LTRESULT CClientMgrQ2B::StartGame(StartGameRequest* pRequest)
 
 		dResult = pShell->StartupLocal(pRequest,
 		                               pRequest->m_Type == STARTGAME_HOST,
+#ifdef NOLFSRC_64
+		                               (size_t)pDriver);            // 0x0040ff74
+#else
 		                               (uint32)pDriver);            // 0x0040ff74
+#endif
 
 		if (dResult != LT_OK)                                       // 0x0040ff7b
 		{

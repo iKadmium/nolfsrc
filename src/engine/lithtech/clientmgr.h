@@ -55,13 +55,13 @@ public:
 	float  m_fGameTime;                      // 0x018  GetGameTime
 	float  m_fFrameTime;                     // 0x01c  GetGameFrameTime
 #ifdef NOLFSRC_64
-	uint8 m_pad_20[0x1c];
+	uint8 m_pad_20[0x20];
 #else
 	uint8  m_pad_20[0x38 - 0x20];
 #endif
 	uint16 m_nLocalID;                       // 0x038  GetLocalClientID
 #ifdef NOLFSRC_64
-	uint8 m_pad_3a[0x7a];
+	uint8 m_pad_3a[0x76];
 #else
 	uint8  m_pad_3a[0x84 - 0x3a];
 #endif
@@ -272,7 +272,11 @@ extern char g_ShutdownMessage[];             // 0x004b0ab4
 
 void sub_42e6a0(char* pMsg);                 // 0x0042e6a0
 HLOCALOBJ sub_47bcd0();                      // 0x0047bcd0
+#ifdef NOLFSRC_64
+void sub_40ad40(HLOCALOBJ hObj, float* r, float* g, float* b, size_t nUnused);  // 0x0040ad40
+#else
 void sub_40ad40(HLOCALOBJ hObj, float* r, float* g, float* b, int nUnused);  // 0x0040ad40
+#endif
 LTBOOL sub_4305f0(ClientIntersectQuery* pQuery, ClientIntersectInfo* pInfo,
                   void* pWorld, int nUnused);                                // 0x004305f0
 void sub_420930(CClientMgr* pMgr, HLOCALOBJ hObj, LTVector* pPos,
@@ -703,7 +707,11 @@ LTRESULT sub_411a70(CClientMgr* pClientMgr, uint32 nServerID,
                     CClientCreateRequest* pRequest, HLOCALOBJ* phObject,
                     int nUnknown1, int nUnknown2);                           // 0x00411a70
 LTBOOL   sub_411700(CClientMgr* pClientMgr, HLOCALOBJ hCamera, int nMode,
+#ifdef NOLFSRC_64
+                    HLOCALOBJ* pObjects, size_t nObjects);                      // 0x00411700
+#else
                     HLOCALOBJ* pObjects, int nObjects);                      // 0x00411700
+#endif
 void     sub_42de60(char* pFilename, RMode** ppModeList);                    // 0x0042de60
 LTRESULT sub_476e80(CClientMgr* pClientMgr, CClientFileRef* pRef, void** ppTexture); // 0x00476e80
 void     sub_483cc0(void* pUnknown, void* pTexture);                         // 0x00483cc0

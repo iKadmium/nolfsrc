@@ -119,7 +119,11 @@ public:
 	// 0x004476b0, `mov 0x4(%ecx),%eax; ret` -- a linker-folded one-line
 	// getter shared with other classes' identical accessors. Convert
 	// (0x0045f3f1 / 0x0045f3fa) calls it out of line for both formats.
+#ifdef NOLFSRC_64
+	uint32 GetType() { return m_nBitDepth; }                        // 0x004476b0 (name ours)
+#else
 	uint32 GetType();                        // 0x004476b0 (name ours)
+#endif
 
 public:
 	uint32 m_nBitDepth;                      // 0x04

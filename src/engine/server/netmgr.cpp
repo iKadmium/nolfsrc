@@ -2397,7 +2397,11 @@ extern float g_NetDropRate;
 class CConnListO2
 {
 public:
+#ifdef NOLFSRC_64
+	LTBOOL Insert2(uint32 index, NetConnection* const& toInsert, LAlloc* pAlloc) { return ((CConnList*)this)->Insert2(index, toInsert, pAlloc); }
+#else
 	LTBOOL Insert2(uint32 index, NetConnection* const& toInsert, LAlloc* pAlloc);
+#endif
 
 	inline uint32 GetNumAllocatedElements() {return m_nElements + m_Cache.GetCacheSize();}
 

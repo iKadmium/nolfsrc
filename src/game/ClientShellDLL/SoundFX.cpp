@@ -62,7 +62,11 @@ LTBOOL CSoundFX::CreateObject(ILTClient *pClientDE)
 LTBOOL CSoundFX::Update()
 {
 	// Stay around as long as we have a valid sound...
+#ifdef NOLFSRC_64
+	return m_hSnd != LTNULL;
+#else
 	return (LTBOOL) m_hSnd;
+#endif
 }
 
 

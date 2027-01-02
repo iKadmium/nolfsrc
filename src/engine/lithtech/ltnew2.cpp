@@ -445,7 +445,11 @@ CMsgRefQ17 msg_StartWrite(uint32 nMaxSize, uint32 nSize);
 class CNetMgrQ17
 {
 public:
+#ifdef NOLFSRC_64
+	void SendTo(CMsgQ17* pMsg, size_t nConnID, uint32 nFlags);  // 0x00456360
+#else
 	void SendTo(CMsgQ17* pMsg, uint32 nConnID, uint32 nFlags);  // 0x00456360
+#endif
 };
 
 // clientdsi.cpp's CHookRecord with clientwin.cpp's descriptor names.
@@ -461,7 +465,11 @@ struct CHookRecordQ17
 	void*        m_pfn0c;                    // 0x14
 	void*        m_pfn10;                    // 0x18
 	CNetMgrQ17*  m_pNetMgr;                  // 0x1c
+#ifdef NOLFSRC_64
+	size_t       m_nConnID;                  // 0x20
+#else
 	uint32       m_nConnID;                  // 0x20
+#endif
 	void*        m_pUser;                    // 0x24
 };
 

@@ -79,7 +79,11 @@ public:
 class CNetMgrQ2C
 {
 public:
+#ifdef NOLFSRC_64
+	LTRESULT SendTo(void* pMsg, size_t nConnID, uint32 nFlags);     // 0x00456360
+#else
 	LTRESULT SendTo(void* pMsg, uint32 nConnID, uint32 nFlags);     // 0x00456360
+#endif
 
 #ifdef NOLFSRC_64
 	uint8 m_pad_00[0xe8];
@@ -315,9 +319,13 @@ public:
 #endif
 	// The third argument of every send through the manager's CNetMgr, and
 	// the only thing 0x00413cd0 varies.
-	uint32           m_nConnID;                   // 0x034
 #ifdef NOLFSRC_64
-	uint8 m_pad_38[0x54];
+	size_t           m_nConnID;                   // 0x034
+#else
+	uint32           m_nConnID;                   // 0x034
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_38[0x50];
 #else
 	uint8            m_pad_38[0x6c - 0x38];
 #endif
@@ -342,7 +350,11 @@ public:
 	// 0x00413310
 	LTBOOL Init(CClientMgrView* pClientMgr);
 	// 0x00413430
+#ifdef NOLFSRC_64
+	LTRESULT SetUnknown30(size_t nValue);
+#else
 	LTRESULT SetUnknown30(uint32 nValue);
+#endif
 	// 0x00413cd0
 	LTRESULT SendToServer(void* pMsg);
 	// 0x00413cf0
@@ -1731,7 +1743,11 @@ void CClientMgrView::Sub410610()
 // The field is zeroed by the constructor at 0x00410ce5 and read by exactly
 // one caller (0x004746aa); nothing in this run writes it, so it keeps its
 // offset for a name.
+#ifdef NOLFSRC_64
+size_t cm_GetUnknown11d8()
+#else
 uint32 cm_GetUnknown11d8()
+#endif
 {
 	return g_pClientMgr->m_Unknown11d8;
 }
@@ -1767,7 +1783,11 @@ LTBOOL CClientShell::Init(CClientMgrView* pClientMgr)
 
 // 0x00413430 — store and report LT_OK.  The zero comes out of an `xor`
 // *after* the store, so it is the return value and not the value stored.
+#ifdef NOLFSRC_64
+LTRESULT CClientShell::SetUnknown30(size_t nValue)
+#else
 LTRESULT CClientShell::SetUnknown30(uint32 nValue)
+#endif
 {
 	m_Unknown30 = nValue;
 

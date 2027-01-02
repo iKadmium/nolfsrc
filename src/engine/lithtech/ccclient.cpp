@@ -256,7 +256,7 @@ public:
 	void SetNameList(CConNameList* pList);             // 0x0041cba0
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x400];
+	uint8 m_pad_000[0x408];
 #else
 	uint8       m_pad_000[0x3cc];
 #endif

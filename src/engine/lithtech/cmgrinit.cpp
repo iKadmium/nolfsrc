@@ -93,7 +93,11 @@ void con_InitQ46C(void* pState);                              // 0x0041b190
 // 0x004041f0 -- clientwin.cpp's clu_fm_Init, reconstructed there as
 // `void clu_fm_Init(CluFileMgr* pMgr, int nUnknown)`.  Declared through
 // void* here because CluFileMgr is that file's class.
+#ifdef NOLFSRC_64
+void clu_fm_InitQ46C(void* pFileMgr, size_t nConnID);         // 0x004041f0
+#else
 void clu_fm_InitQ46C(void* pFileMgr, uint32 nConnID);         // 0x004041f0
+#endif
 
 // 0x00490c20 -- sb_Grow, the struct bank's block adder.  Same function
 // src/engine/server/objbank.cpp and structbank.cpp declare on the server
@@ -173,7 +177,11 @@ public:
 #else
 	uint8  m_pad_00[0x34];                   // 0x00
 #endif
+#ifdef NOLFSRC_64
+	size_t m_nConnID;                        // 0x34  <- 0x00411572
+#else
 	uint32 m_nConnID;                        // 0x34  <- 0x00411572
+#endif
 };
 
 class CClientMgrQ46C

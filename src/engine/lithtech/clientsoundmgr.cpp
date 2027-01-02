@@ -538,11 +538,23 @@ public:
 	LTRESULT  ReleaseSound(CSoundInstanceRef* pSound);           // 0x00480bd0
 	LTRESULT  StopAllSounds();                                   // 0x00480ca0
 	LTRESULT  Update();                                          // 0x00480d40
+#ifdef NOLFSRC_64
+	LTRESULT  SetSampleUserData(void* hSample, size_t nValue);   // 0x00481910
+#else
 	LTRESULT  SetSampleUserData(void* hSample, uint32 nValue);   // 0x00481910
+#endif
 	CSoundInstanceRef* GetSampleUserData(void* hSample);         // 0x00481950
+#ifdef NOLFSRC_64
+	LTRESULT  Set3DUserData(void* h3DSample, size_t nValue);     // 0x00481980
+#else
 	LTRESULT  Set3DUserData(void* h3DSample, uint32 nValue);     // 0x00481980
+#endif
 	CSoundInstanceRef* Get3DUserData(void* h3DSample);           // 0x004819c0
+#ifdef NOLFSRC_64
+	LTRESULT  SetStreamUserData(void* hStream, size_t nValue);   // 0x004819f0
+#else
 	LTRESULT  SetStreamUserData(void* hStream, uint32 nValue);   // 0x004819f0
+#endif
 	void*     GetFreeSWVoice();                                  // 0x00481a30
 	void      FreeSWVoice(void* hSample);                        // 0x00481bc0
 	void      Free3DVoice(void* h3DSample);                      // 0x00481c10
@@ -695,17 +707,37 @@ __declspec(dllimport) void*  __stdcall AIL_allocate_sample_handle(void* hDig);
 __declspec(dllimport) void   __stdcall AIL_release_sample_handle(void* hSample);
 __declspec(dllimport) void   __stdcall AIL_set_sample_user_data(void* hSample,
                                                                 uint32 nIndex,
+#ifdef NOLFSRC_64
+                                                                size_t nValue);
+#else
                                                                 uint32 nValue);
+#endif
+#ifdef NOLFSRC_64
+__declspec(dllimport) size_t __stdcall AIL_sample_user_data(void* hSample,
+#else
 __declspec(dllimport) uint32 __stdcall AIL_sample_user_data(void* hSample,
+#endif
                                                             uint32 nIndex);
 __declspec(dllimport) void   __stdcall AIL_set_3D_user_data(void* hSample,
                                                             uint32 nIndex,
+#ifdef NOLFSRC_64
+                                                            size_t nValue);
+#else
                                                             uint32 nValue);
+#endif
+#ifdef NOLFSRC_64
+__declspec(dllimport) size_t __stdcall AIL_3D_user_data(void* hSample,
+#else
 __declspec(dllimport) uint32 __stdcall AIL_3D_user_data(void* hSample,
+#endif
                                                         uint32 nIndex);
 __declspec(dllimport) void   __stdcall AIL_set_stream_user_data(void* hStream,
                                                                uint32 nIndex,
+#ifdef NOLFSRC_64
+                                                               size_t nValue);
+#else
                                                                uint32 nValue);
+#endif
 __declspec(dllimport) int    __stdcall AIL_digital_handle_release(void* hDig);
 __declspec(dllimport) int    __stdcall AIL_digital_handle_reacquire(void* hDig);
 __declspec(dllimport) uint32 __stdcall AIL_ms_count(void);
@@ -1472,7 +1504,11 @@ LTRESULT CSoundMgrView::Alloc3DVoices()
 				break;
 
 			AIL_set_3D_user_data(m_p3DVoices[i].m_hSample, 1, 1);
+#ifdef NOLFSRC_64
+			AIL_set_3D_user_data(m_p3DVoices[i].m_hSample, 2, (size_t)&m_p3DVoices[i]);
+#else
 			AIL_set_3D_user_data(m_p3DVoices[i].m_hSample, 2, (uint32)&m_p3DVoices[i]);
+#endif
 
 			dl_AddHead(&m_3DVoiceList, &m_p3DVoices[i].m_Link, &m_p3DVoices[i]);
 		}
@@ -1575,7 +1611,11 @@ LTRESULT CSoundMgrView::AllocSWVoices()
 				break;
 
 			AIL_set_sample_user_data(m_pSWVoices[i].m_hSample, 1, 0);
+#ifdef NOLFSRC_64
+			AIL_set_sample_user_data(m_pSWVoices[i].m_hSample, 2, (size_t)&m_pSWVoices[i]);
+#else
 			AIL_set_sample_user_data(m_pSWVoices[i].m_hSample, 2, (uint32)&m_pSWVoices[i]);
+#endif
 
 			dl_AddHead(&m_SWVoiceList, &m_pSWVoices[i].m_Link, &m_pSWVoices[i]);
 		}
@@ -1696,7 +1736,11 @@ void CSoundMgrView::Free3DVoice(void* h3DSample)
 // ======================================================================== //
 
 // 0x00481910
+#ifdef NOLFSRC_64
+LTRESULT CSoundMgrView::SetSampleUserData(void* hSample, size_t nValue)
+#else
 LTRESULT CSoundMgrView::SetSampleUserData(void* hSample, uint32 nValue)
+#endif
 {
 	if (!hSample)
 		return LT_ERROR;
@@ -1724,7 +1768,11 @@ CSoundInstanceRef* CSoundMgrView::GetSampleUserData(void* hSample)
 }
 
 // 0x00481980
+#ifdef NOLFSRC_64
+LTRESULT CSoundMgrView::Set3DUserData(void* h3DSample, size_t nValue)
+#else
 LTRESULT CSoundMgrView::Set3DUserData(void* h3DSample, uint32 nValue)
+#endif
 {
 	if (!h3DSample)
 		return LT_ERROR;
@@ -1752,7 +1800,11 @@ CSoundInstanceRef* CSoundMgrView::Get3DUserData(void* h3DSample)
 }
 
 // 0x004819f0
+#ifdef NOLFSRC_64
+LTRESULT CSoundMgrView::SetStreamUserData(void* hStream, size_t nValue)
+#else
 LTRESULT CSoundMgrView::SetStreamUserData(void* hStream, uint32 nValue)
+#endif
 {
 	if (!hStream)
 		return LT_ERROR;
@@ -2527,7 +2579,11 @@ LTRESULT CSoundMgrView::FreeSoundData(CSoundDataRef* pData)
 
 			if (pVoice && pVoice->m_hSample)
 			{
+#ifdef NOLFSRC_64
+				if (AIL_3D_user_data(pVoice->m_hSample, 3) == (size_t)pData)
+#else
 				if (AIL_3D_user_data(pVoice->m_hSample, 3) == (uint32)pData)
+#endif
 					AIL_set_3D_user_data(pVoice->m_hSample, 3, 0);
 			}
 		}

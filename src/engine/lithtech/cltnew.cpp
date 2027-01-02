@@ -300,7 +300,11 @@ void cm_GatherContainers(void* pObj, void* pUser);
 class CClientNetMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	LTRESULT SendTo(ServerMessageView* pMsg, size_t nConnID, uint32 flags);
+#else
 	LTRESULT SendTo(ServerMessageView* pMsg, uint32 nConnID, uint32 flags);
+#endif
 #ifdef NOLFSRC_64
 	uint8 m_pad_00[0x158];
 #else
@@ -338,7 +342,11 @@ public:
 #else
 	uint8  m_pad_00[0x34];
 #endif
+#ifdef NOLFSRC_64
+	size_t m_nConnID;                        // 0x34
+#else
 	uint32 m_nConnID;                        // 0x34
+#endif
 };
 
 class CClientMgrView

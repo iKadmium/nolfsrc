@@ -204,17 +204,29 @@ class CElem1CQ428
 {
 public:
 	CElem1CQ428();                           // inlined; see BaseNew 0x0042bbd0
+#ifdef NOLFSRC_64
+	CElem1CQ428(uint32 n00, size_t n04);     // 0x0042b580
+#else
 	CElem1CQ428(uint32 n00, uint32 n04);     // 0x0042b580
+#endif
 
 	uint32 m_n00;                            // +0x00
+#ifdef NOLFSRC_64
+	size_t m_n04;                            // +0x04
+#else
 	uint32 m_n04;                            // +0x04
+#endif
 	CMoArray<CElem08Q428, DefaultCache> m_Array08;   // +0x08 .. +0x1c
 };
 
 // 0x0042b580.  `m_Array08` is default-constructed by the implicit member
 // initialisation first — that is the 0x0042b59c..0x0042b5de block — and the
 // one statement of the body is the re-Init with the 0x400 cache.
+#ifdef NOLFSRC_64
+CElem1CQ428::CElem1CQ428(uint32 n00, size_t n04)
+#else
 CElem1CQ428::CElem1CQ428(uint32 n00, uint32 n04)
+#endif
 	: m_n00(n00), m_n04(n04)
 {
 	m_Array08.Init(0, 0x400);

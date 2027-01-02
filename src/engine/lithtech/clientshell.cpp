@@ -382,11 +382,19 @@ public:
 
 	// ("Client: ", pClientMgr->m_Unknown125c, 1) from both StartupLocal and
 	// Update — the per-frame service of the client's own connection.
+#ifdef NOLFSRC_64
+	void  Update(char* pPrefix, float fTime, int nFlag);    // 0x00455790
+#else
 	void  Update(char* pPrefix, uint32 nUnknown, int nFlag);    // 0x00455790
+#endif
 	// ("local") -> the connection object the shell keeps at +0x30.
 	class CConnObj* Connect(char* pDriverName);                 // 0x00456010
 	// (m_nConnID, 0, 0) from Term.
+#ifdef NOLFSRC_64
+	void  Disconnect(size_t nConnID, uint32 n2, uint32 n3);     // 0x00456320
+#else
 	void  Disconnect(uint32 nConnID, uint32 n2, uint32 n3);     // 0x00456320
+#endif
 	// (&pClientMgr->m_NetMgr.m_Unknownf0) from CreateServerMgr — the server
 	// manager's net manager is handed something out of the client's.
 	void  Sub459ac0(void* p);                                   // 0x00459ac0
@@ -395,7 +403,11 @@ public:
 	void   EndGettingPackets();                                 // 0x004563f0
 	LTBOOL GetPacket(class ILTMessageView* pMsg);               // 0x00457840
 	// (msg, connection id, 0x80) from CClientShell::Sub47bbb0.
+#ifdef NOLFSRC_64
+	LTBOOL SendToConnection(class ILTMessageView* pMsg, size_t nConnID,
+#else
 	LTBOOL SendToConnection(class ILTMessageView* pMsg, uint32 nConnID,
+#endif
 	                        uint32 nFlags);                     // 0x00456360
 
 #ifdef NOLFSRC_64
@@ -549,7 +561,11 @@ public:
 	uint8* m_pData;                                             // 0x54
 
 	// __thiscall, one dword, callee-cleaned.                    0x0045c350
+#ifdef NOLFSRC_64
+	void   WriteDWord(size_t n);
+#else
 	void   WriteDWord(uint32 n);
+#endif
 };
 
 // The by-value holder 0x0045c080 hands back.  Four bytes, and both halves
@@ -623,7 +639,11 @@ public:
 	uint8            m_pad_113c[0x125c - 0x113c];
 #endif
 	// The second argument of both CNetMgr updates in this run.
+#ifdef NOLFSRC_64
+	float            m_Unknown125c;               // 0x00125c
+#else
 	uint32           m_Unknown125c;               // 0x00125c
+#endif
 #ifdef NOLFSRC_64
 	uint8 m_pad_1260[0x2fc];
 #else
@@ -689,7 +709,11 @@ public:
 	// (%esi)`).  CClientShell is singly derived -- see the header note --
 	// so that store is the only one, which is why no base is modelled.
 	virtual ~CClientShell();                                    // 0x004132c0
+#ifdef NOLFSRC_64
+	virtual LTBOOL _v04(size_t nConnID, LTBOOL bLocal);         // 0x00477f40
+#else
 	virtual LTBOOL _v04(uint32 nConnID, LTBOOL bLocal);         // 0x00477f40
+#endif
 	virtual void _v08(void* pConn);                             // 0x00477f60
 	// Slot 3 is CBaseMgr's ProcessPacket (servermgr.h); the client's
 	// override is empty -- 0x00477fa0 is `ret $0xc` and nothing else.
@@ -699,14 +723,26 @@ public:
 
 	void     Term();                                            // 0x00413350
 	LTRESULT StartupLocal(StartGameRequest* pRequest, LTBOOL bHost,
+#ifdef NOLFSRC_64
+	                      size_t nGameType);                     // 0x00413440
+#else
 	                      uint32 nGameType);                     // 0x00413440
+#endif
 	LTRESULT CreateServerMgr();                                 // 0x00413590
 	LTRESULT Update();                                          // 0x004139a0
+#ifdef NOLFSRC_64
+	void     SendMessage0A(size_t nData);                       // 0x00413c60
+#else
 	void     SendMessage0A(uint32 nData);                       // 0x00413c60
+#endif
 
 	// clientmgr2.cpp's and clientmgr.h's, all outside this run.
 	LTBOOL   Init(CClientMgrView* pClientMgr);                  // 0x00413310
+#ifdef NOLFSRC_64
+	LTRESULT SetUnknown30(size_t nValue);                       // 0x00413430
+#else
 	LTRESULT SetUnknown30(uint32 nValue);                       // 0x00413430
+#endif
 	LTRESULT SendToServer(ILTMessageView* pMsg);                // 0x00413cd0
 	void     ResetRecords();                                    // 0x00413cf0
 	void     UnloadWorld();                                     // 0x004143d0
@@ -715,7 +751,11 @@ public:
 	// names any of them.
 	void     Sub47bbb0();                                       // 0x0047bbb0
 	LTRESULT Sub47bab0();                                       // 0x0047bab0
+#ifdef NOLFSRC_64
+	size_t   Sub47bcd0();                                       // 0x0047bcd0
+#else
 	uint32   Sub47bcd0();                                       // 0x0047bcd0
+#endif
 
 	// 0x000 is the vptr (&0x004a1d18), which the virtuals above supply.
 	// Sixteen bytes the constructor fills with a ramp; nothing else in the
@@ -732,7 +772,11 @@ public:
 	// clientmgr2.cpp's SetUnknown30 writes this; StartupLocal fills it with
 	// whatever the manager's CNetMgr answers and then calls slot 4 on it.
 	CConnObj*        m_pConnection;               // 0x030
+#ifdef NOLFSRC_64
+	size_t           m_nConnID;                   // 0x034  (clientmgr2.cpp)
+#else
 	uint32           m_nConnID;                   // 0x034  (clientmgr2.cpp)
+#endif
 	uint16           m_Unknown38;                 // 0x038  0xffff at birth
 	uint8            m_pad_003a[0x3c - 0x3a];
 	LTBOOL           m_bLocal;                    // 0x03c  1 in StartupLocal
@@ -1226,7 +1270,11 @@ public:
 	void   GetErrorString(char* pBuf, int nMaxLen);            // 0x00474580
 	LTBOOL Sub4738f0(class CDriverView* pDriver);              // 0x004738f0
 	class CDriverView* Sub475970();                            // 0x00475970
+#ifdef NOLFSRC_64
+	LTBOOL Update(LTBOOL bPaused, float fTime);            // 0x004742a0
+#else
 	LTBOOL Update(LTBOOL bPaused, uint32 nUnknown);            // 0x004742a0
+#endif
 
 	uint32            m_ClientServerType;                      // 0x008
 #ifdef NOLFSRC_64
@@ -1455,7 +1503,11 @@ void CClientShell::Term()
 // ======================================================================= //
 
 LTRESULT CClientShell::StartupLocal(StartGameRequest* pRequest, LTBOOL /*bHost*/,
+#ifdef NOLFSRC_64
+                                    size_t nGameType)
+#else
                                     uint32 nGameType)
+#endif
 {
 	char     errorString[256];
 	LTRESULT dResult;
@@ -1653,7 +1705,11 @@ LTRESULT CClientShell::Update()
 	LTBOOL             bPaused;
 	LTCommandVarView*  pVar;
 	LTRESULT           dResult;
+#ifdef NOLFSRC_64
+	size_t             hObject;
+#else
 	uint32             hObject;
+#endif
 
 	pClientShell = m_pClientMgr->m_pClientShell;
 
@@ -1846,7 +1902,11 @@ public:
 	ILTMessageView* m_pMsg;                                     // 0x00
 };
 
+#ifdef NOLFSRC_64
+void CClientShell::SendMessage0A(size_t nData)
+#else
 void CClientShell::SendMessage0A(uint32 nData)
+#endif
 {
 	CMsgHold cMsg(msg_StartWrite(0x1000, 0x1000).m_pMsg);
 
@@ -1976,7 +2036,11 @@ LTBOOL CServerMgrView::Sub4738f0(CDriverView* pDriver)
 // otherwise the connection is kept, +0x5c set, and the answer is TRUE (the
 // one `mov $1,%eax` serves both the store and the return).  The row used to
 // be cut at 0x00477f4c, the `je` target after the interior `ret $0x8`.
+#ifdef NOLFSRC_64
+LTBOOL CClientShell::_v04(size_t nConnID, LTBOOL bLocal)
+#else
 LTBOOL CClientShell::_v04(uint32 nConnID, LTBOOL bLocal)
+#endif
 {
 	if (m_nConnID)
 		return LTFALSE;
@@ -2093,12 +2157,20 @@ void CClientShell::Sub47bbb0()
 // CPacket::ReadType (0x0047bc50).
 void* tbl_GetObjectQ47b(CClientMgrView* pClientMgr, uint16 nID);  // 0x00420520
 
+#ifdef NOLFSRC_64
+size_t CClientShell::Sub47bcd0()
+#else
 uint32 CClientShell::Sub47bcd0()
+#endif
 {
 	if (m_Unknown6c == 0xffff)
 		return 0;
 
+#ifdef NOLFSRC_64
+	return (size_t)tbl_GetObjectQ47b(m_pClientMgr, m_Unknown6c);
+#else
 	return (uint32)tbl_GetObjectQ47b(m_pClientMgr, m_Unknown6c);
+#endif
 }
 
 // 0x00421fc0 -- 222 bytes.  HOME: the world-geometry TU between

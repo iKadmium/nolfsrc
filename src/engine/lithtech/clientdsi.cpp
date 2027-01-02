@@ -144,7 +144,11 @@ void sub_41b880(uint32 nColor, int nUnknown, char* pMsg);        // 0x0041b880
 // 0x0041b870 -- `mov 0x4(%esp),%eax; mov %eax,0x004b2ea8; ret`.  One store,
 // so this installs the console's line hook and nothing else.  Written in
 // clientconsole.cpp as con_Sub41b870(int); the hook goes in as that int.
+#ifdef NOLFSRC_64
+void con_Sub41b870(size_t nValue);                                  // 0x0041b870
+#else
 void con_Sub41b870(int nValue);                                  // 0x0041b870
+#endif
 
 // 0x0041b3e0 -- the console variable lookup: strlen(pName), then a hash
 // lookup in pState+0x3c, then 0x0042d080 on the element.  servermgr.h
@@ -2013,7 +2017,11 @@ void errorlog_Init()
 	if (g_CV_ErrorLog)
 		g_pErrorLogFile = fopen(pFilename, "wtc");
 
+#ifdef NOLFSRC_64
+	con_Sub41b870((size_t)errorlog_Print);
+#else
 	con_Sub41b870((int)errorlog_Print);
+#endif
 }
 
 

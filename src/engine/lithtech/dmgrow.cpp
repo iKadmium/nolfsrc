@@ -658,8 +658,16 @@ class CcnLineQ440
 {
 public:
 	void   ResetQ440();                      // 0x0041bb80
+#ifdef NOLFSRC_64
+	size_t m_Unknown00;                      // 0x000
+#else
 	uint32 m_Unknown00;                      // 0x000
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x130];
+#else
 	uint8  m_pad_04[0x130 - 0x004];
+#endif
 };
 
 // 0x0041bb80, 7 bytes: `movl $0x0,(%ecx) ; ret`.  Its real home is

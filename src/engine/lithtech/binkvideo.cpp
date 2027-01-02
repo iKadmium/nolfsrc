@@ -202,8 +202,16 @@ public:
 // 0x0042e8e0 / 0x0042ee30 -- lttexmod.cpp names both.  Seven cdecl
 // arguments and one, respectively.
 TextureDataK* tex_CreateTextureDataK(uint32 nBitDepth, uint32 nWidth, uint32 nHeight,
+#ifdef NOLFSRC_64
+                                     uint32 nMipmaps, size_t nUnknown5,
+#else
                                      uint32 nMipmaps, uint32 nUnknown5,
+#endif
+#ifdef NOLFSRC_64
+                                     size_t nUnknown6, uint32 bBumpmap);
+#else
                                      uint32 nUnknown6, uint32 bBumpmap);
+#endif
 void          tex_FreeTextureDataK(TextureDataK* pData);
 
 // clienttexmgr.cpp's SharedTextureView, field for field: 0x34 bytes, which

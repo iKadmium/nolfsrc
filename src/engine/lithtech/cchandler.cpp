@@ -173,7 +173,11 @@ public:
 #else
 	uint8   m_pad_0000[0x34];
 #endif
+#ifdef NOLFSRC_64
+	size_t  m_nConnID;                       // 0x034  (clientmgr2.cpp)
+#else
 	uint32  m_nConnID;                       // 0x034  (clientmgr2.cpp)
+#endif
 	// 0xffff at birth (clientshell.cpp); the server stamps the client's own
 	// id into it here, which is what clientmgr.h calls m_nLocalID and what
 	// ci_GetLocalClientID hands back.
@@ -181,7 +185,7 @@ public:
 	uint8   m_pad_003a[0x3c - 0x3a];
 	LTBOOL  m_bLocal;                        // 0x03c  (clientshell.cpp)
 #ifdef NOLFSRC_64
-	uint8 m_pad_0040[0x4c];
+	uint8 m_pad_0040[0x48];
 #else
 	uint8   m_pad_0040[0x6c - 0x40];
 #endif
@@ -464,7 +468,11 @@ public:
 	uint8 m_pad_00[0x04];
 #endif
 
+#ifdef NOLFSRC_64
+	void SendTo(CMsgQ478* pMsg, size_t nConnID, uint32 nFlags);  // 0x00456360
+#else
 	void SendTo(CMsgQ478* pMsg, uint32 nConnID, uint32 nFlags);  // 0x00456360
+#endif
 };
 
 // CClientMgr, as far as this run reaches it.  0x50c is clientmgr2.cpp's and
@@ -1847,7 +1855,11 @@ void    sub_460db0(void* pShell, CObjChangeInfoQ478* pInfo, LTVector* pPos,
 void    sub_461120(void* pShell, CObjChangeInfoQ478* pInfo, LTRotation* pRot,
                    uint32 nNew, uint32 nForce);                          // 0x00461120
 void    sub_45be40(CAttachListQ478* pList, CObjChangeInfoQ478* pInfo, uint16 nID,
+#ifdef NOLFSRC_64
+                   void* pArg5, LTVector* pOffset, LTRotation* pRot, size_t nZero);
+#else
                    void* pArg5, LTVector* pOffset, LTRotation* pRot, int nZero);
+#endif
                                                                          // 0x0045be40
 void    lmsg_ReadCompRotation(LMessageReadViewQ478* pMsg, LTRotation* pRot);
                                                                          // 0x00435d90
@@ -3073,7 +3085,11 @@ class LThreadMessageQ478
 public:
 	LThreadMessageQ478* m_pNext;             // +0x00
 	LThreadMessageQ478* m_pPrev;             // +0x04
+#ifdef NOLFSRC_64
+	size_t              m_Data[6];           // +0x08
+#else
 	uint32              m_Data[6];           // +0x08
+#endif
 };
 
 struct LThreadQueueQ478

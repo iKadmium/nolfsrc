@@ -777,7 +777,11 @@ public:
 	void MoveCursor(int nDelta);                       // 0x0041bd30
 	void HandleKey(int nKey);                          // 0x0041bea0 (conline.cpp)
 
+#ifdef NOLFSRC_64
+	size_t m_Unknown00;                      // 0x000
+#else
 	uint32 m_Unknown00;                      // 0x000
+#endif
 	int    m_nLen;                           // 0x004
 	char   m_szText[0x100];                  // 0x008
 	uint32 m_Unknown108;                     // 0x108
@@ -975,7 +979,11 @@ public:
 	void   Term(LTBOOL bFreeLines);                    // 0x0041c4e0 (dmgrow.cpp)
 	void   VPrintf(uint32 nColor, int nLevel, char* pFormat, va_list ap);  // 0x0041d320
 	LTBOOL Init(LTRect* pRect, void (*pfnCommand)(char* pText),
+#ifdef NOLFSRC_64
+	            size_t nUnknown268, CConsoleNameList* pHistory);  // 0x0041c3e0
+#else
 	            uint32 nUnknown268, CConsoleNameList* pHistory);  // 0x0041c3e0
+#endif
 	LTBOOL InitFont();                                 // 0x0041c5a0
 	LTRESULT LoadBackground();                         // 0x0041cd50 (cltcursor.cpp)
 	LTBOOL SetNumLines(uint32 nNumLines);              // 0x0041c910 (ccline.cpp)
@@ -1020,7 +1028,11 @@ public:
 	void*              m_hSurface;           // 0x3a4
 	float              m_fAlpha;             // 0x3a8  (ccline.cpp's name); 1.0f
 	LTRESULT           m_nOptimized;         // 0x3ac  (ccline.cpp's name)
+#ifdef NOLFSRC_64
+	size_t             m_Unknown3b0;         // 0x3b0
+#else
 	uint32             m_Unknown3b0;         // 0x3b0
+#endif
 	void*              m_hMainWnd;           // 0x3b4  the window GetDC takes
 	CConsoleLineList   m_Lines;              // 0x3b8 .. 0x3c4
 	int                m_nNumVisible;        // 0x3c4  (ccline.cpp's name)
@@ -1088,7 +1100,11 @@ CConsoleView::~CConsoleView()
 HWND dsi_GetMainWindow();                                   // 0x0042e740
 
 LTBOOL CConsoleView::Init(LTRect* pRect, void (*pfnCommand)(char* pText),
+#ifdef NOLFSRC_64
+                          size_t nUnknown268, CConsoleNameList* pHistory)
+#else
                           uint32 nUnknown268, CConsoleNameList* pHistory)
+#endif
 {
 	void* hWnd;
 
@@ -1114,7 +1130,11 @@ LTBOOL CConsoleView::Init(LTRect* pRect, void (*pfnCommand)(char* pText),
 	if (!m_Lines.GetNumLines())
 		SetNumLines(200);
 
+#ifdef NOLFSRC_64
+	m_Line.m_Unknown00 = (size_t)this;
+#else
 	m_Line.m_Unknown00 = (uint32)this;
+#endif
 
 	if (!m_History.GetMaxEntries())
 		m_History.SetSize(20);
@@ -1556,19 +1576,35 @@ void con_Sub41b840()
 
 // 0x0041b850 — three arguments through to Init (0x0041c3e0) with a fourth
 // of zero.
+#ifdef NOLFSRC_64
+void con_Sub41b850(size_t p1, size_t p2, size_t p3)
+#else
 void con_Sub41b850(int p1, int p2, int p3)
+#endif
 {
+#ifdef NOLFSRC_64
+	g_Console.Init((LTRect*)p1, (void (*)(char*))p2, p3, LTNULL);
+#else
 	g_Console.Init((LTRect*)p1, (void (*)(char*))p2, (uint32)p3, LTNULL);
+#endif
 }
 
 // 0x0041b870
+#ifdef NOLFSRC_64
+void con_Sub41b870(size_t nValue)
+#else
 void con_Sub41b870(int nValue)
+#endif
 {
 	g_Console.m_Unknown3b0 = nValue;
 }
 
 // 0x0041b880
+#ifdef NOLFSRC_64
+void con_Sub41b880(int p1, int p2, size_t p3)
+#else
 void con_Sub41b880(int p1, int p2, int p3)
+#endif
 {
 	g_Console.Sub41d1c0((uint32)p1, p2, (char*)p3);
 }

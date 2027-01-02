@@ -226,8 +226,16 @@ public:
 	uint32         m_bConvert16To8;          // 0x7e4
 	uint32         m_bReverbA;               // 0x7e8  clientsound.h
 
+#ifdef NOLFSRC_64
+	LTRESULT SetSampleUserData(void* hSample, size_t nValue);   // 0x00481910
+#else
 	LTRESULT SetSampleUserData(void* hSample, uint32 nValue);   // 0x00481910
+#endif
+#ifdef NOLFSRC_64
+	LTRESULT SetStreamUserData(void* hStream, size_t nValue);   // 0x004819f0
+#else
 	LTRESULT SetStreamUserData(void* hStream, uint32 nValue);   // 0x004819f0
+#endif
 	void*    GetFreeSWVoice();                                  // 0x00481a30
 	void     FreeSWVoice(void* hSample);                        // 0x00481bc0
 };
@@ -1315,7 +1323,11 @@ LTRESULT CSoundInstanceQ47C::sub_47d9a0()
 
 	AIL_set_sample_pan(m_hSample44, 0x40);
 
+#ifdef NOLFSRC_64
+	ci_GetSoundMgrQ47C()->SetSampleUserData(m_hSample44, (size_t)this);
+#else
 	ci_GetSoundMgrQ47C()->SetSampleUserData(m_hSample44, (uint32)this);
+#endif
 
 	AIL_unlock();
 
@@ -1444,7 +1456,11 @@ LTRESULT CSoundInstanceQ47C::sub_47dd50()
 
 	AIL_set_stream_volume(m_hStream4c, m_nUnknown20 * 127 / 100);
 
+#ifdef NOLFSRC_64
+	ci_GetSoundMgrQ47C()->SetStreamUserData(m_hStream4c, (size_t)this);
+#else
 	ci_GetSoundMgrQ47C()->SetStreamUserData(m_hStream4c, (uint32)this);
+#endif
 
 	AIL_unlock();
 

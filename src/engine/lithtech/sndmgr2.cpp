@@ -383,7 +383,11 @@ public:
 // Names and stack sizes are the import table's own.  The first two are
 // already declared in clientsoundmgr.cpp; the last two are new.
 extern "C" {
+#ifdef NOLFSRC_64
+__declspec(dllimport) size_t __stdcall AIL_3D_user_data(void* hSample,
+#else
 __declspec(dllimport) uint32 __stdcall AIL_3D_user_data(void* hSample,
+#endif
                                                         uint32 nIndex);
 __declspec(dllimport) void   __stdcall AIL_3D_position(void* hSample,
                                                        float* pX, float* pY,
@@ -527,7 +531,11 @@ void* CSoundMgrQ480::GetFree3DVoice(CSoundInstanceQ480* pSound)
 			if (pVoice)                                      // 0x00481ac4
 			{
 				if (AIL_3D_user_data(pVoice->m_hSample, 3)
+#ifdef NOLFSRC_64
+				        == (size_t)pSound->m_pData)          // 0x00481acd
+#else
 				        == (uint32)pSound->m_pData)          // 0x00481acd
+#endif
 				{
 					pFound = pVoice;                         // 0x00481aee
 

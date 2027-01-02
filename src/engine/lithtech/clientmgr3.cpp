@@ -754,7 +754,11 @@ public:
 	void SetName(char* pName);                                  // 0x004554d0
 	void Term();                                                // 0x00455540
 	// 0x00456360, __thiscall, three arguments (cchandler.cpp's SendTo).
+#ifdef NOLFSRC_64
+	void SendTo(void* pMsg, size_t nConnID, uint32 nFlags);
+#else
 	void SendTo(void* pMsg, uint32 nConnID, uint32 nFlags);
+#endif
 
 #ifdef NOLFSRC_64
 	uint8 m_pad_00[0x144];
@@ -1268,11 +1272,19 @@ public:
 	// (0x0042bbd0) and CALLED out of line as 0x0042b580 (push 0; push 0) by
 	// InternalNiceSetSize's placement new.  m_n00/m_n04 are INITIALISERS:
 	// 0x0042bc19 and 0x0042b592 store them before the member array's vptr.
+#ifdef NOLFSRC_64
+	CCmgElem1C(uint32 n00 = 0, size_t n04 = 0)
+#else
 	CCmgElem1C(uint32 n00 = 0, uint32 n04 = 0)
+#endif
 		: m_n00(n00), m_n04(n04) { m_Array08.Init(0, 0x400); }  // 0x0042b580
 
 	uint32 m_n00;                                               // +0x00
+#ifdef NOLFSRC_64
+	size_t m_n04;                                               // +0x04
+#else
 	uint32 m_n04;                                               // +0x04
+#endif
 	CMoArray<CCmgElem08, DefaultCache> m_Array08;               // +0x08
 };
 
@@ -1315,9 +1327,13 @@ public:
 #else
 	uint8    m_pad_00[0x34];
 #endif
-	uint32   m_nConnID;                                         // 0x34
 #ifdef NOLFSRC_64
-	uint8 m_pad_38[0x74];
+	size_t   m_nConnID;                                         // 0x34
+#else
+	uint32   m_nConnID;                                         // 0x34
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_38[0x70];
 #else
 	uint8    m_pad_38[0x7c - 0x38];
 #endif
@@ -1539,7 +1555,11 @@ public:
 	void  HandleThreadMessage(CCmgThreadMessage* pMsg);         // 0x00410640
 	void  Sub41fdd0(uint32* pCommands, int nCommands);          // 0x0041fdd0
 	LTRESULT SetupError(LTRESULT dResult, ...);                 // 0x0041fc60
+#ifdef NOLFSRC_64
+	void  Sub415810(CCmgNetMgr* pNetMgr, size_t nConnID,
+#else
 	void  Sub415810(CCmgNetMgr* pNetMgr, uint32 nConnID,
+#endif
 	                uint32* pChanges, int nChanges);            // 0x00415810
 	void  Sub415bb0();                                          // 0x00415bb0
 	void  Sub410500();                                          // 0x00410500
@@ -2207,7 +2227,11 @@ void CCmgClientMgr::UpdateCounters(LTBOOL bForce)
 //  off m_SoundMgr.m_Packet it swapped esi/edi and addressed off ebp.
 // ======================================================================= //
 
+#ifdef NOLFSRC_64
+void CCmgClientMgr::Sub415810(CCmgNetMgr* pNetMgr, size_t nConnID,
+#else
 void CCmgClientMgr::Sub415810(CCmgNetMgr* pNetMgr, uint32 nConnID,
+#endif
                               uint32* pChanges, int nChanges)
 {
 	uint8  nRate;
