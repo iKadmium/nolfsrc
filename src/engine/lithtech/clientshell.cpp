@@ -1103,7 +1103,11 @@ public:
 	void  Term() { SetSize2(0, &g_DefAlloc); }
 	int   SetSize2(uint32 nNewSize, LAlloc* pAlloc);
 	virtual void _g00();
+#ifdef NOLFSRC_64
+	void* m_pad_04[0x48 / 8];
+#else
 	uint8 m_pad_04[0x30 - 0x04];
+#endif
 };
 
 // 0xa2c: servermgr.h's CFileMgr.  Its constructor is out of line and its
