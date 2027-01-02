@@ -2497,9 +2497,13 @@ public:
 	// answers 1), with a context word after each (names ours).
 	void  (*m_pFn20)(void*, void*);          // +0x20
 	int   (*m_pFn24)(void*, void*);          // +0x24
-	uint32  m_Unknown28;                     // +0x28
 #ifdef NOLFSRC_64
-	uint8 m_pad_2c[0x24];
+	size_t  m_Unknown28;                     // the node test, null for the default
+#else
+	uint32  m_Unknown28;                     // +0x28
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x20];
 #else
 	uint8   m_pad_2c[0x48 - 0x2c];
 #endif

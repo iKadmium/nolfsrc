@@ -2665,7 +2665,11 @@ LTRESULT sm_UpdateClientState2(CServerMgr* pMgr, Client* pClient)
 			CFileList* pList = pMgr->m_pFileTrees[i]->m_pList;
 			for (j = 0; j < pList->m_nFiles; j++)
 			{
+#ifdef NOLFSRC_64
+				if (((CFileRec*)(pList->m_pFiles + j * sizeof(CFileRec)))->m_nFlags)
+#else
 				if (((CFileRec*)(pList->m_pFiles + j * 0x24))->m_nFlags)
+#endif
 				{
 					{
 						ServerMessage* pMsg = msg.m_pMsg;
@@ -2674,7 +2678,11 @@ LTRESULT sm_UpdateClientState2(CServerMgr* pMgr, Client* pClient)
 					}
 					msg.m_pMsg->WriteWord((uint16)i);
 					msg.m_pMsg->WriteWord((uint16)j);
+#ifdef NOLFSRC_64
+					msg.m_pMsg->WriteByte((uint8)((CFileRec*)(pList->m_pFiles + j * sizeof(CFileRec)))->m_nFlags);
+#else
 					msg.m_pMsg->WriteByte((uint8)((CFileRec*)(pList->m_pFiles + j * 0x24))->m_nFlags);
+#endif
 					sm_SendToClient(pMgr, pClient, 0x13, msg.m_pMsg, 0, 0x80);
 				}
 			}
@@ -6335,7 +6343,11 @@ LTRESULT sm_StartCachePass(CServerMgr* pMgr, int bCaching)
 	{
 		uint32* pRef = (uint32*)dhash_GetData(dhash_GetNext(&hElement));
 
+#ifdef NOLFSRC_64
+		((Model*)pRef)->m_Flags &= ~1;
+#else
 		pRef[0x20 / 4] &= ~1;
+#endif
 	}
 
 	if (bCaching)

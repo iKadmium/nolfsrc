@@ -439,7 +439,11 @@ public:
 
 	uint8              m_pad_b8[0xbc - 0xb8];
 	struct sockaddr_in m_Addr;               // 0xbc  who is on the other end
+#ifdef NOLFSRC_64
+	TCPConnNode        m_TableNode;
+#else
 	uint8              m_TableNode[0x0c];    // 0xcc  the connection table fills it
+#endif
 	SOCKET             m_Socket;             // 0xd8
 	uint32             m_Unknown_dc;         // 0xdc
 };
