@@ -922,7 +922,11 @@ class CDMPendingAllocQ440 : public CDMPendingNode
 {
 public:
 	CDMPendingAllocQ440(uint32 nType) : CDMPendingNode(nType) {}
+#ifdef NOLFSRC_64
+	void* operator new(size_t nSize) { return g_PendingBank.Alloc(); }
+#else
 	void* operator new(unsigned int nSize) { return g_PendingBank.Alloc(); }
+#endif
 };
 
 inline void* CDMBankPopInlineQ440(CDMBank* pBank)
@@ -939,7 +943,11 @@ class CDMPendingAllocInlineQ440 : public CDMPendingNode
 {
 public:
 	CDMPendingAllocInlineQ440(uint32 nType) : CDMPendingNode(nType) {}
+#ifdef NOLFSRC_64
+	void* operator new(size_t nSize)
+#else
 	void* operator new(unsigned int nSize)
+#endif
 	{
 		void* pRecord = g_PendingBank.m_pFree;
 

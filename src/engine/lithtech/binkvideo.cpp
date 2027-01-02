@@ -1271,7 +1271,11 @@ LTRESULT BinkVideoInstK::InitScreen()
 		m_pMgr->m_bSoftwareCursor = 0;
 
 		hWnd = dsi_GetMainWindow();
+#ifdef NOLFSRC_64
+		hCursor = (HCURSOR)GetClassLongPtr(hWnd, GCLP_HCURSOR);
+#else
 		hCursor = (HCURSOR)GetClassLong(hWnd, GCL_HCURSOR);
+#endif
 		if (m_pMgr->m_pBinkIsSoftwareCursor(
 		        g_RenderStructK.GetHook("BACKBUFFER"), hCursor))
 		{

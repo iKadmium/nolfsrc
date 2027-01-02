@@ -1022,12 +1022,22 @@ static uint16 s_wzEmptyQ440[2];
 //   0x00494731 counts to the terminator, /2, -1               = wcslen
 //   0x004944f6 takes the CRT locale lock round a three-argument
 //              conversion                                      = wcstombs
+#ifdef NOLFSRC_64
+// wchar_t is a type of its own now
+inline int          wcscmp(const uint16* s1, const uint16* s2) { return wcscmp((const wchar_t*)s1, (const wchar_t*)s2); }
+inline uint16*      wcscpy(uint16* d, const uint16* s)         { return (uint16*)wcscpy((wchar_t*)d, (const wchar_t*)s); }
+inline uint16*      wcscat(uint16* d, const uint16* s)         { return (uint16*)wcscat((wchar_t*)d, (const wchar_t*)s); }
+inline unsigned int wcslen(const uint16* s)                    { return (unsigned int)wcslen((const wchar_t*)s); }
+inline unsigned int wcstombs(char* d, const uint16* s, unsigned int n) { return (unsigned int)wcstombs(d, (const wchar_t*)s, n); }
+#endif
 extern "C" {
+#ifndef NOLFSRC_64
 int          __cdecl wcscmp(const uint16* s1, const uint16* s2);
 uint16*      __cdecl wcscpy(uint16* d, const uint16* s);
 uint16*      __cdecl wcscat(uint16* d, const uint16* s);
 unsigned int __cdecl wcslen(const uint16* s);
 unsigned int __cdecl wcstombs(char* d, const uint16* s, unsigned int n);
+#endif
 // 0x00492f30, the CRT's case-insensitive compare.
 int          __cdecl _stricmp(const char* s1, const char* s2);
 

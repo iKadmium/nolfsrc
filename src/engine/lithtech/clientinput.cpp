@@ -70,6 +70,9 @@
 // *********************************************************************** //
 
 #include <windows.h>
+#ifdef NOLFSRC_64
+#define DIRECTINPUT_VERSION 0x0500   // as VC6's dinput.h has it
+#endif
 #include <dinput.h>
 #include <string.h>
 #include <stdio.h>

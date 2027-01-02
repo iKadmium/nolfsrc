@@ -228,7 +228,11 @@ public:
 	// the allocation succeeded, the assignments after it run regardless.
 	CDMPendingNode(uint32 nType) { m_nType = nType; }
 
+#ifdef NOLFSRC_64
+	void* operator new(size_t nSize);
+#else
 	void* operator new(unsigned int nSize);
+#endif
 };
 
 // The bank every node type comes from: a chunked allocator whose free records
@@ -344,7 +348,11 @@ extern CDMPlayingBankQ440 g_PlayingBank;     // 0x004b3f98
 
 // ChangeIntensity is the only function in the class that reaches the bank
 // through `new`, and the shape it gets is AllocPop's, not Alloc's.
+#ifdef NOLFSRC_64
+inline void* CDMPendingNode::operator new(size_t nSize)
+#else
 inline void* CDMPendingNode::operator new(unsigned int nSize)
+#endif
 {
 	return g_PendingBank.AllocPop();
 }

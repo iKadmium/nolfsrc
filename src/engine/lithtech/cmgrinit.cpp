@@ -480,5 +480,7 @@ void CCmgBank113CQ46C::Term()
 //  near.
 // ======================================================================= //
 
+#ifndef NOLFSRC_64
 typedef int SizeCheckConsoleStateQ46C[(sizeof(ConsoleStateQ46C)  == 0x44) ? 1 : -1];
 typedef int SizeCheckSharedTextureQ46C[(sizeof(SharedTextureQ46C) == 0x34) ? 1 : -1];
+#endif

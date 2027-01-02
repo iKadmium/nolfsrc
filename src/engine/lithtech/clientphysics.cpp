@@ -75,7 +75,11 @@ static inline void cp_InitPushState(WMMoveState* pState, void* pContainer,
 	pState->m_pUnknown04 = (CUnknown6A8Obj*)pUnknown04;
 	pState->m_pObj       = pObj;
 	pState->m_nUnknown0C = nPriority;
+#ifdef NOLFSRC_64
+	pState->m_pPushList  = pList;
+#else
 	pState->m_pPushList  = (uint32)pList;
+#endif
 	pState->m_nPushCount = nCount;
 }
 

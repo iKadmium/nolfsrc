@@ -8687,7 +8687,9 @@ BOOL HookWindow()
 	}
 
 	// Get the window procedure
-#ifdef STRICT
+#ifdef NOLFSRC_64
+	g_pfnMainWndProc = (WNDPROC)GetWindowLongPtr(g_hMainWnd,GWLP_WNDPROC);
+#elif defined(STRICT)
 	g_pfnMainWndProc = (WNDPROC)GetWindowLong(g_hMainWnd,GWL_WNDPROC);
 #else
 	g_pfnMainWndProc = (FARPROC)GetWindowLong(g_hMainWnd,GWL_WNDPROC);
@@ -8700,7 +8702,11 @@ BOOL HookWindow()
 	}
 
 	// Replace it with ours
+#ifdef NOLFSRC_64
+	if(!SetWindowLongPtr(g_hMainWnd,GWLP_WNDPROC,(LONG_PTR)HookedWindowProc))
+#else
 	if(!SetWindowLong(g_hMainWnd,GWL_WNDPROC,(LONG)HookedWindowProc))
+#endif
 	{
 		TRACE("HookWindow - ERROR - could not set the window procedure!\n");
 		return FALSE;
@@ -8747,7 +8753,11 @@ void UnhookWindow()
 #endif
 	if(g_pfnMainWndProc && g_hMainWnd)
 	{
+#ifdef NOLFSRC_64
+		SetWindowLongPtr(g_hMainWnd, GWLP_WNDPROC, (LONG_PTR)g_pfnMainWndProc);
+#else
 		SetWindowLong(g_hMainWnd, GWL_WNDPROC, (LONG)g_pfnMainWndProc);
+#endif
 		g_hMainWnd = 0;
 		g_pfnMainWndProc = NULL;
 	}

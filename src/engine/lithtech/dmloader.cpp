@@ -828,7 +828,11 @@ void CDMSearchDirList::Add(const DMGUID& rguidClass, uint16* pwzPath)
 		pDir->m_guidClass = GUID_NULL;
 		pDir->m_guidClass = rguidClass;
 		memset(pDir->m_wzPath, 0, sizeof(pDir->m_wzPath));
+#ifdef NOLFSRC_64
+		wcsncpy((wchar_t*)pDir->m_wzPath, (const wchar_t*)pwzPath, 0x103);
+#else
 		wcsncpy(pDir->m_wzPath, pwzPath, 0x103);
+#endif
 		ListAddHead(pDir);
 		LeaveCriticalSection(&m_CriticalSection);
 		return;
@@ -1163,7 +1167,11 @@ DMHRESULT CDMLoader::SetSearchDirectory(const DMGUID& rguidClass, uint16* pwzPat
 		}
 
 		memset(pDir->m_wzPath, 0, sizeof(pDir->m_wzPath));
+#ifdef NOLFSRC_64
+		wcsncpy((wchar_t*)pDir->m_wzPath, (const wchar_t*)pwzPath, 0x103);
+#else
 		wcsncpy(pDir->m_wzPath, pwzPath, 0x103);
+#endif
 		return DM_S_OK;
 	}
 

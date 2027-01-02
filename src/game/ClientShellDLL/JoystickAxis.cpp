@@ -861,7 +861,9 @@ void CJoystickAxisTurn::SaveToConsole(ILTClient *pClientDE)
 // Constructor
 CJoystickAxisLook::CJoystickAxisLook()
 {
+#ifndef NOLFSRC_64   // it has run already
 	CJoystickAxisBase::CJoystickAxisBase();
+#endif
 
 	// Members
     m_bFixedPosition=LTTRUE;
@@ -998,7 +1000,9 @@ void CJoystickAxisLook::SaveToConsole(ILTClient *pClientDE)
 // Contructor
 CJoystickAxisMove::CJoystickAxisMove()
 {
+#ifndef NOLFSRC_64   // it has run already
 	CJoystickAxisBase::CJoystickAxisBase();
+#endif
 }
 
 // Load from the console

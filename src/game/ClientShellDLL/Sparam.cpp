@@ -40,7 +40,11 @@ BOOL Sparam_Get(char* sDest, const char* sSource, const char* sId)
 	char sRealId[256];
 	wsprintf(sRealId, "[%s:", sId);
 
+#ifdef NOLFSRC_64
+	const char* sStart = strstr(sSource, sRealId);
+#else
 	char* sStart = strstr(sSource, sRealId);
+#endif
 	if (!sStart) return(FALSE);
 
 
@@ -53,7 +57,11 @@ BOOL Sparam_Get(char* sDest, const char* sSource, const char* sId)
 
 	// Find the end of the param...
 
+#ifdef NOLFSRC_64
+	const char* pEnd = strstr(sStart, "]");
+#else
 	char* pEnd = strstr(sStart, "]");
+#endif
 	if (!pEnd) return(FALSE);
 	if (pEnd <= sStart) return(FALSE);
 

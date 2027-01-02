@@ -1020,7 +1020,11 @@ public:
 
 	// 0x0042e8e0's `new`: `push $0x18c; call dalloc` then the constructor
 	// on a non-null result.
+#ifdef NOLFSRC_64
+	void* operator new(size_t nSize) { return dalloc(nSize); }
+#else
 	void* operator new(unsigned int nSize) { return dalloc(nSize); }
+#endif
 
 	uint32         m_nUnknown04;             // 0x04
 	DtxHeaderQ42E  m_Header;                 // 0x08  -> 0xac

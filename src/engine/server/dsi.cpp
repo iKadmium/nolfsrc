@@ -339,7 +339,11 @@ void dsi_OnOutOfMemory();
 // neither API, so it is client-only (name ours).
 extern "C" {
 __declspec(dllimport) void* __stdcall GetProcessHeap();
+#ifdef NOLFSRC_64
+__declspec(dllimport) size_t __stdcall HeapCompact(void* hHeap, unsigned long dwFlags);
+#else
 __declspec(dllimport) unsigned int __stdcall HeapCompact(void* hHeap, unsigned long dwFlags);
+#endif
 }
 
 void dsi_HeapCompact()
