@@ -1125,7 +1125,7 @@ public:
 #endif
 	CBankA44 m_Bank18;                                         // 0x18
 #ifdef NOLFSRC_64
-	uint8 m_pad_3c[0xa4];
+	uint8 m_pad_3c[0xac];
 #else
 	uint8    m_pad_3c[0x98 - 0x3c];
 #endif
