@@ -242,14 +242,14 @@ public:
 	// The fields below 0x1110 are read only by tm_MarkUsedTextures
 	// (0x004200f0); see there.
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1c8];
+	void* m_pad_00[0x240 / 8];
 #else
 	uint8              m_pad_00[0x18c];
 #endif
 	class CWorldBspPairView** m_pWorldBsps;  // 0x18c
 	uint32             m_nWorldBsps;         // 0x190
 #ifdef NOLFSRC_64
-	uint8 m_pad_194[0x324];
+	uint8 m_pad_194[0x424];
 #else
 	uint8              m_pad_194[0x41c - 0x194];
 #endif
@@ -1000,7 +1000,7 @@ public:
 	char       m_ObjectType;                                 // 0x0bc
 	uint8      m_BlockingPriority;                           // 0x0bd
 #ifdef NOLFSRC_64
-	uint8 m_pad_0be[0x116];
+	uint8 m_pad_0be[0x11e];
 #else
 	uint8      m_pad_0be[0x18c - 0xbe];
 #endif
@@ -1015,13 +1015,13 @@ class CClientMgrObjView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x95];
+	uint8 m_pad_000[0xb0];
 #else
 	uint8             m_pad_000[0x6c];
 #endif
 	CObjWorldTreeView m_WorldTree;                           // 0x06c
 #ifdef NOLFSRC_64
-	uint8 m_pad_070[0x60b];
+	uint8 m_pad_070[0x767];
 #else
 	uint8             m_pad_070[0x508 - 0x70];
 #endif

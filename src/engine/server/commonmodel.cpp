@@ -5204,7 +5204,11 @@ public:
 	char*        m_pWorldName;               // 0x1b8  read from the file, one
 	                                         //        allocation, nul-added
 	LTLink       m_Link1bc;                  // 0x1bc
+#ifdef NOLFSRC_64
+	size_t       m_n1c8;                     // 0x1c8
+#else
 	uint32       m_n1c8;                     // 0x1c8
+#endif
 	uint32       m_bLoaded;                  // 0x1cc  = CServerMgr+0x370,
 	                                         //        which servermgr.h calls
 	                                         //        m_pWorldFile: it is a

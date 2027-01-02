@@ -589,14 +589,14 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x128];
+	void* m_pad_0000[0x190 / 8];
 #else
 	uint8            m_pad_0000[0x0f4];
 #endif
 	// The chain 0x00413b40 walks; it follows +0x10 to null.
 	CRecF4*          m_pChainF4;                  // 0x0000f4
 #ifdef NOLFSRC_64
-	uint8 m_pad_00f8[0x578];
+	uint8 m_pad_00f8[0x688];
 #else
 	uint8            m_pad_00f8[0x50c - 0x0f8];
 #endif
@@ -855,6 +855,13 @@ public:
 // own out-of-line Term.  All are 0x14 bytes: vptr, m_pArray, m_nElements,
 // m_CacheSize, m_WantedCache (src/engine/server/collection.h's CMoArray<T>,
 // which cltnew.cpp already pinned field for field at CPacket+0x50).
+#ifdef NOLFSRC_64
+#define MOARRAY_REST void* m_pad_04[3]
+#define OPAQUE_REST(size) void* m_pad_00[(size) / 8]
+#else
+#define MOARRAY_REST uint8 m_pad_04[0x14 - 0x04]
+#define OPAQUE_REST(size) uint8 m_pad_00[size]
+#endif
 #define DECLARE_MOARRAY(cls)                                 \
 	class cls                                                \
 	{                                                        \
@@ -863,7 +870,7 @@ public:
 		void  Term() { SetSize2(0, &g_DefAlloc); }           \
 		int   SetSize2(uint32 nNewSize, LAlloc* pAlloc);     \
 		virtual void _g00();                                 \
-		uint8 m_pad_04[0x14 - 0x04];                         \
+		MOARRAY_REST;                                        \
 	}
 
 DECLARE_MOARRAY(CArray1a8);                                    // Term 0x00414f00
@@ -957,11 +964,19 @@ public:
 	{                                                        \
 	public:                                                  \
 		~cls();                                              \
-		uint8 m_pad_00[size];                                \
+		OPAQUE_REST(size);                                   \
 	}
 
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_DTOR(CSub21c, 0xd8);
+#else
 DECLARE_OPAQUE_DTOR(CSub21c, 0x2a0 - 0x21c);                   // dtor 0x0048c790
+#endif
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_DTOR(CSub2a0, 0x98);
+#else
 DECLARE_OPAQUE_DTOR(CSub2a0, 0x32c - 0x2a0);                   // dtor 0x0043c6e0
+#endif
 
 // 0x1a4: servermgr.h's CServerWorld.  Its constructor is out of line
 // (0x004222f0, which builds every member below -- the collections' vptr
@@ -984,7 +999,7 @@ public:
 	CArray1e4  m_Array1e4;                                     // 0x1e4
 	CArray1f8  m_Array1f8;                                     // 0x1f8
 #ifdef NOLFSRC_64
-	uint8 m_pad_20c[0x28];
+	uint8 m_pad_20c[0x20];
 #else
 	uint8      m_pad_20c[0x21c - 0x20c];
 #endif
@@ -1032,17 +1047,25 @@ public:
 	{                                                        \
 	public:                                                  \
 		cls();                                               \
-		uint8 m_pad_00[size];                                \
+		OPAQUE_REST(size);                                   \
 	}
 
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_CTOR(CSub92c, 0xf0);
+#else
 DECLARE_OPAQUE_CTOR(CSub92c, 0x9f0 - 0x92c);                   // ctor 0x004040e0  (SkyDef)
+#endif
 // The two lists at 0x8dc and 0x8ec.  They ARE ltlink.h's LTList — the same
 // three stores — but the shipped constructor CALLS 0x00410e00 for each
 // instead of expanding it, exactly as clientmgr2.cpp records CClientMgr's
 // own constructor doing for the first of its pair and not the second.  A
 // class with a declared constructor is how that is said here; if the
 // measurement shows VC6 expanding them, the fix is `LTList` in their place.
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_CTOR(CListCall, 0x20);
+#else
 DECLARE_OPAQUE_CTOR(CListCall, 0x10);                          // ctor 0x00410e00
+#endif
 
 // Constructor and destructor both out of line.
 #define DECLARE_OPAQUE_BOTH(cls, size)                       \
@@ -1051,12 +1074,24 @@ DECLARE_OPAQUE_CTOR(CListCall, 0x10);                          // ctor 0x00410e0
 	public:                                                  \
 		cls();                                               \
 		~cls();                                              \
-		uint8 m_pad_00[size];                                \
+		OPAQUE_REST(size);                                   \
 	}
 
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_BOTH(CClassMgrView, 0x158);
+#else
 DECLARE_OPAQUE_BOTH(CClassMgrView, 0x8dc - 0x80c);             // 0x00402810 / 0x00402830
+#endif
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_BOTH(CSubA14, 0x28);
+#else
 DECLARE_OPAQUE_BOTH(CSubA14, 0xa2c - 0xa14);                   // 0x00490f60 / 0x00490fe0
+#endif
+#ifdef NOLFSRC_64
+DECLARE_OPAQUE_BOTH(CThreadView, 0xc0);
+#else
 DECLARE_OPAQUE_BOTH(CThreadView, 0xb2c - 0xac4);               // 0x0047bec0 / 0x004445a0
+#endif
 
 // 0x8fc: constructed out of line, torn down inline like a collection.
 class CSub8fc
@@ -1086,7 +1121,7 @@ public:
 #endif
 	CBankA44 m_Bank18;                                         // 0x18
 #ifdef NOLFSRC_64
-	uint8 m_pad_3c[0xac];
+	uint8 m_pad_3c[0xa4];
 #else
 	uint8    m_pad_3c[0x98 - 0x3c];
 #endif
@@ -1103,7 +1138,11 @@ public:
 	// an ordinary member function, NOT a constructor.
 	void Set(CVec3* pVec);                                     // 0x00410e20
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x3c];
+#else
 	uint8 m_pad_00[0x30];
+#endif
 };
 
 class CForceControlView
@@ -1130,7 +1169,7 @@ public:
 	CGravityView m_Gravity;                                    // 0x00
 	float        m_Unknown30;                                  // 0x30
 #ifdef NOLFSRC_64
-	uint8 m_pad_34[0x48];
+	uint8 m_pad_34[0x50];
 #else
 	uint8        m_pad_34[0x78 - 0x34];
 #endif

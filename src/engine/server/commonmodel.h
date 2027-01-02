@@ -858,7 +858,11 @@ public:
 	//          confirms the member.
 	// Whatever the file manager knew about the file this came out of,
 	// carried over verbatim when the model is loaded (name ours).
+#ifdef NOLFSRC_64
+	size_t     m_FileFlags;                  // 0x01c
+#else
 	uint32     m_FileFlags;                  // 0x01c
+#endif
 	uint32     m_Flags;                      // 0x020  bit 0 = referenced by an object
 	CMoArray<class ModelNode*, NoCache> m_Nodes;           // 0x024
 	CMoArray<ModelPiece*, NoCache>      m_Pieces;          // 0x034
@@ -907,7 +911,11 @@ public:
 	// and deliberately NOT the seven in spritecontrol.cpp and worldmodels.cpp,
 	// where m_nAnims is a sprite's own field and m_Anims is a CWDArray04 on
 	// another class entirely.
+#ifdef NOLFSRC_64
+	size_t     m_Unknown0c0;                 // 0x0c0  zeroed
+#else
 	uint32     m_Unknown0c0;                 // 0x0c0  zeroed
+#endif
 	// 0x0c4 .. 0x0e4 — five pairs of floats, each pair written as one
 	// chained assignment (100, 200 and 50) or as a lone constant (0.25 and
 	// 0.75). Named for their offsets: the constructor is the only

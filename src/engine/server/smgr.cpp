@@ -5505,7 +5505,7 @@ class CModelInstView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x2d8];
+	void* m_pad_00[0x2e0 / 8];
 #else
 	uint8        m_pad_00[0x1dc];
 #endif
@@ -6107,7 +6107,7 @@ public:
 #endif
 	void*   m_pUnknown1b8;                   // 0x1b8  dfree'd
 #ifdef NOLFSRC_64
-	uint8 m_pad_1bc[0x20];
+	uint8 m_pad_1bc[0x28];
 #else
 	uint8   m_pad_1bc[0x1d0 - 0x1bc];
 #endif
@@ -8179,7 +8179,7 @@ class CObjectModelView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x2d8];
+	void* m_pad_00[0x2e0 / 8];
 #else
 	uint8        m_pad_00[0x1dc];
 #endif
@@ -9462,7 +9462,7 @@ public:
 	char*  GetFilename();                    // 0x100250b7 / 0x0045b450
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x2f8];
+	void* m_pad_000[0x300 / 8];
 #else
 	uint8          m_pad_000[0x1f8];
 #endif
@@ -11862,7 +11862,7 @@ class CObjSpriteQ291
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x298];
+	void* m_pad_000[0x2a0 / 8];
 #else
 	uint8  m_pad_000[0x1bc];
 #endif
@@ -11875,7 +11875,7 @@ class CObjModelQ291
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x310];
+	void* m_pad_000[0x318 / 8];
 #else
 	uint8  m_pad_000[0x204];
 #endif
@@ -11888,7 +11888,7 @@ class CObjContainerQ291
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x388];
+	void* m_pad_000[0x390 / 8];
 #else
 	uint8  m_pad_000[0x270];
 #endif

@@ -714,7 +714,11 @@ public:
 	LTBOOL   SendTo(SOCKET hSocket, void* pData, uint32 nLen,
 	                struct sockaddr_in* pTo);
 
+#ifdef NOLFSRC_64
+	size_t             m_QuerySocket;        // 0x064
+#else
 	uint32             m_QuerySocket;        // 0x064
+#endif
 	float              m_QueryEndTime;       // 0x068
 	struct sockaddr_in m_QueryAddr;          // 0x06c
 	uint32             m_bHosting;           // 0x07c
@@ -722,9 +726,17 @@ public:
 	SOCKET             m_Socket;             // 0x090
 	uint32             m_MaxPlayers;         // 0x094
 	char*              m_pSessionName;       // 0x098
+#ifdef NOLFSRC_64
+	size_t             m_ConnTable[2];       // 0x09c
+#else
 	uint32             m_ConnTable[2];       // 0x09c
+#endif
 	uint32             m_bWinsockUp;         // 0x0a4
+#ifdef NOLFSRC_64
+	size_t             m_Service[2];         // 0x0a8
+#else
 	uint32             m_Service[2];         // 0x0a8
+#endif
 };
 
 

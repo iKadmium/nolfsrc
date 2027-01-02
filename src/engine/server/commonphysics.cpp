@@ -789,10 +789,18 @@ public:
 		m_Radius = m_Dims.Mag() + 0.1f;
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x188];
+#else
 	uint8    m_pad_000[0xf0];
+#endif
 	LTVector m_BBoxMin;                                     // 0x0f0
 	LTVector m_BBoxMax;                                     // 0x0fc
+#ifdef NOLFSRC_64
+	uint8 m_pad_108[0xc0];
+#else
 	uint8    m_pad_108[0x18c - 0x108];
+#endif
 	LTVector m_Pos;                                         // 0x18c
 	LTVector m_Dims;                                        // 0x198
 	float    m_Radius;                                      // 0x1a4

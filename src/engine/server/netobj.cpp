@@ -600,7 +600,7 @@ public:
 	uint8          m_Links[0x054 - 0x004];   // 0x004
 #endif
 #ifdef NOLFSRC_64
-	uint8 m_pad_054[0x1d0];
+	uint8 m_pad_054[0x1d8];
 #else
 	uint8          m_pad_054[0x1a8 - 0x054];
 #endif

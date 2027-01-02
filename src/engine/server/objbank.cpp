@@ -189,7 +189,11 @@ public:
 	uint32            m_HiddenPieces;        // 0x204
 	void*             m_pUnknown208;         // 0x208
 	void*             m_pUnknown20c;         // 0x20c
+#ifdef NOLFSRC_64
+	uint8 m_pad_210[0x4c];
+#else
 	uint8             m_pad_210[0x244 - 0x210];
+#endif
 	float             m_f244;                // 0x244  starts at minus one
 };
 
@@ -224,13 +228,29 @@ public:
 #endif
 	void*  m_p1e0;                           // 0x1e0  -> m_Data1a8
 	void*  m_p1e4;                           // 0x1e4  -> pManager + 0x14
+#ifdef NOLFSRC_64
+	size_t m_u1e8;                           // 0x1e8
+#else
 	uint32 m_u1e8;                           // 0x1e8
+#endif
 	uint8  m_u1ec;                           // 0x1ec
 	uint8  m_u1ed;                           // 0x1ed
 	uint8  m_u1ee;                           // 0x1ee
+#ifdef NOLFSRC_64
+	uint8 m_pad_1ef[0x5];
+#else
 	uint8  m_pad_1ef[0x1f0 - 0x1ef];
+#endif
+#ifdef NOLFSRC_64
+	size_t m_u1f0;                           // 0x1f0
+#else
 	uint32 m_u1f0;                           // 0x1f0
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_1f4[0x20];
+#else
 	uint8  m_pad_1f4[0x208 - 0x1f4];
+#endif
 	float  m_f208;                           // 0x208
 	float  m_f20c;                           // 0x20c
 	float  m_f210;                           // 0x210

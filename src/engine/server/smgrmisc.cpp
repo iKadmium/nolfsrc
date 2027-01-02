@@ -106,7 +106,11 @@ public:
 	// and 0x0045f430 CALLS it (0x0045f47d).
 	uint32 GetBytesPerPixel();               // 0x0045f230
 
+#ifdef NOLFSRC_64
+	size_t m_pVTable;                        // 0x00  -> 0x004a1ab4
+#else
 	uint32 m_pVTable;                        // 0x00  -> 0x004a1ab4
+#endif
 	uint32 m_nCode;                          // 0x04
 	uint32 m_Masks[4];                       // 0x08
 	uint32 m_nBits[4];                       // 0x18
@@ -456,11 +460,19 @@ public:
 
 	LTBOOL AppendBody(ServerMessageQ468* pMsg);   // 0x0045c230
 
+#ifdef NOLFSRC_64
+	uint8  m_pad_00[0x58];
+#else
 	uint8  m_pad_00[0x34];
+#endif
 	uint16 m_Unknown34;                      // 0x34  CPacket::m_DataLen
 	uint16 m_MaxDataLen;                     // 0x36
 	uint16 m_Unknown38;                      // 0x38  CPacket::m_Pos
+#ifdef NOLFSRC_64
+	uint8  m_pad_3a[0x32];
+#else
 	uint8  m_pad_3a[0x54 - 0x3a];
+#endif
 	uint8* m_pData;                          // 0x54
 };
 
@@ -789,7 +801,7 @@ public:
 #endif
 	uint32        m_Flags;                   // 0x088
 #ifdef NOLFSRC_64
-	uint8 m_pad_8c[0x144];
+	uint8 m_pad_8c[0x14c];
 #else
 	uint8         m_pad_8c[0x188 - 0x8c];
 #endif
@@ -876,7 +888,7 @@ class CServerMgrIDListQ468
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xcf8];
+	void* m_pad_000[0xd00 / 8];
 #else
 	uint8      m_pad_000[0x8c4];
 #endif

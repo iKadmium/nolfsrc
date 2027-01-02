@@ -266,9 +266,16 @@ public:
 
 	void*  m_pVTable;                        // 0x00
 	void*  m_pUnknown04;                     // 0x04
+#ifdef NOLFSRC_64
+	uint32 m_pUnknown08;                     // 0x08  an array's counts
+	uint32 m_pUnknown0c;                     // 0x0c
+	uint32 m_pUnknown10;                     // 0x10
+	uint32 m_pad_14;
+#else
 	void*  m_pUnknown08;                     // 0x08
 	void*  m_pUnknown0c;                     // 0x0c
 	void*  m_pUnknown10;                     // 0x10
+#endif
 	uint16 m_nChunkSize;                     // 0x14
 	uint16 m_nUnknown16;                     // 0x16
 };
@@ -459,7 +466,7 @@ public:
 	void     UpdateCounters(LTBOOL bForce);                  // 0x00410860
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x6a8];
+	void* m_pad_000[0x820 / 8];
 #else
 	uint8            m_pad_000[0x50c];
 #endif
@@ -493,14 +500,14 @@ public:
 	// clientmgr.h's m_pInput: a table of plain cdecl function pointers.
 	CluInputView*    m_pInput;                       // 0x1508
 #ifdef NOLFSRC_64
-	uint8 m_pad_150c[0x10c];
+	uint8 m_pad_150c[0x110];
 #else
 	uint8            m_pad_150c[0x15a4 - 0x150c];
 #endif
 	// Inside clientmgr3.cpp's CCmgDemoMgr (0x158c) at its +0x18.
 	uint32           m_Unknown15a4;                  // 0x15a4
 #ifdef NOLFSRC_64
-	uint8 m_pad_15a8[0x78];
+	uint8 m_pad_15a8[0x74];
 #else
 	uint8            m_pad_15a8[0x1614 - 0x15a8];
 #endif

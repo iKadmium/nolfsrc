@@ -1126,7 +1126,7 @@ public:
 	LAlloc* GetAlloc() { return m_pAlloc; }
 
 #ifdef NOLFSRC_64
-	uint8 m_pad[0x1e0];
+	void* m_pad[0x1e8 / 8];
 #else
 	uint8   m_pad[0x174];
 #endif

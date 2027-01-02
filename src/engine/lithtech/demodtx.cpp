@@ -133,7 +133,7 @@ class CDemoClientMgrQ42C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x19e8];
+	void* m_pad_0000[0x1b60 / 8];
 #else
 	uint8  m_pad_0000[0x1254];
 #endif
@@ -887,7 +887,7 @@ class CFileMgrHolderQ42C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1d28];
+	void* m_pad_0000[0x1ea0 / 8];
 #else
 	uint8  m_pad_0000[0x1534];
 #endif

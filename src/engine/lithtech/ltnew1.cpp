@@ -111,7 +111,7 @@ public:
 	uint8  m_pad_9c[0xbc - 0x9c];
 	char   m_ObjectType;                     // 0x0bc  OT_*, clientmgr.h's
 #ifdef NOLFSRC_64
-	uint8 m_pad_bd[0x14f];
+	uint8 m_pad_bd[0x157];
 #else
 	uint8  m_pad_bd[0x1c0 - 0xbd];
 #endif
@@ -1265,7 +1265,11 @@ public:
 	uint8  m_pad_04[0x08 - 0x04];
 #endif
 	IDMUnknownQ7* m_pDMSegment;              // 0x008
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x40];
+#else
 	uint8  m_pad_0c[0x4c - 0x0c];
+#endif
 	char*  m_pName;                          // 0x04c
 
 	int SetName(const char* sName);                                 // 0x00441f20
@@ -1368,7 +1372,7 @@ public:
 #endif
 	CDMPendingListQ7 m_PendingList;          // 0x068
 #ifdef NOLFSRC_64
-	uint8 m_pad_70[0x44];
+	uint8 m_pad_70[0x54];
 #else
 	uint8 m_pad_70[0xa0 - 0x70];
 #endif

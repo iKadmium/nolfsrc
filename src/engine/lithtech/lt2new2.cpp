@@ -488,7 +488,7 @@ class CClientMgrRateView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x195c];
+	uint8 m_pad_0000[0x1ad4];
 #else
 	uint8            m_pad_0000[0x11e4];
 #endif
@@ -1425,7 +1425,7 @@ class CClientMgrQ442
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1d28];
+	void* m_pad_0000[0x1ea0 / 8];
 #else
 	uint8 m_pad_0000[0x1534];
 #endif

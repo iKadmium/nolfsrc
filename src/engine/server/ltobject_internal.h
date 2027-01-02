@@ -338,7 +338,11 @@ public:
 	uint8      m_BlockingPriority;           // 0x0bd  Get/SetBlockingPriority;
 	                                         //        also copied into the world-model
 	                                         //        move state
+#ifdef NOLFSRC_64
+	uint8 m_pad_0be[0xe];
+#else
 	uint8      m_pad_0be[0x0c4 - 0x0be];
+#endif
 	LTVector   m_Velocity;                   // 0x0c4
 	LTVector   m_Acceleration;               // 0x0d0
 	float      m_FrictionCoefficient;        // 0x0dc
@@ -413,7 +417,7 @@ class PolyGridObject : public LTObject
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_1b4[0x38];
+	uint8 m_pad_1b4[0x30];
 #else
 	uint8  m_pad_1b4[0x1e4 - 0x1b4];
 #endif

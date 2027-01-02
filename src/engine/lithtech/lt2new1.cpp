@@ -310,7 +310,7 @@ public:
 #endif
 	uint32   m_Flags;                        // 0x088  FLAG_*
 #ifdef NOLFSRC_64
-	uint8 m_pad_8c[0x3c];
+	uint8 m_pad_8c[0x44];
 #else
 	uint8    m_pad_8c[0xc4 - 0x8c];
 #endif
@@ -371,7 +371,7 @@ class CClientMgrPhysicsView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x648];
+	void* m_pad_00[0x7c0 / 8];
 #else
 	uint8             m_pad_00[0x4c4];
 #endif

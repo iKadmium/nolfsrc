@@ -296,7 +296,11 @@ public:
 	uint16           m_nSaveIndex;           // 0x0ba
 	char             m_ObjectType;           // 0x0bc  OT_*
 	uint8            m_BlockingPriority;     // 0x0bd
+#ifdef NOLFSRC_64
+	uint8 m_pad_0be[0xe];
+#else
 	uint8            m_pad_0be[0x0c4 - 0x0be];
+#endif
 	float            m_Velocity[3];          // 0x0c4
 	float            m_Acceleration[3];      // 0x0d0
 	float            m_FrictionCoefficient;  // 0x0dc
@@ -359,7 +363,7 @@ class SavServerMgrQ4S
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0xbc0];
+	void* m_pad_000[0xbc8 / 8];
 #else
 	uint8         m_pad_000[0x804];
 #endif
@@ -829,7 +833,7 @@ class SavModelObjQ4S
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x2a8];
+	void* m_pad_000[0x2b0 / 8];
 #else
 	uint8  m_pad_000[0x1c0];
 #endif

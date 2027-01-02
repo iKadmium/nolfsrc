@@ -230,7 +230,11 @@ public:
 	char*  m_pName;                                             // 0x00
 	void*  m_pFn;                                               // 0x04
 	LTLink m_Link;                                              // 0x08
+#ifdef NOLFSRC_64
+	size_t m_Flags;                                             // 0x14
+#else
 	uint32 m_Flags;                                             // 0x14
+#endif
 };
 
 class CCmgConsoleState
@@ -316,7 +320,7 @@ public:
 	virtual ~CCmgRefCounted();                                  // slot 0
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_04[0x2e4];
+	uint8 m_pad_04[0x2ec];
 #else
 	uint8  m_pad_04[0x208 - 0x04];
 #endif
@@ -490,6 +494,13 @@ public:
 // then `SetSize2(0, &g_DefAlloc)` -- `push $0x4b4e88; push $0x0; call` with
 // `this` in %ecx.  The one virtual stands for the collection's GenList table
 // and is what makes VC6 restore the vptr in the destructor.
+#ifdef NOLFSRC_64
+#define MOARRAY_REST void* m_pad_04[3]
+#define OPAQUE_REST(size) void* m_pad_00[(size) / 8]
+#else
+#define MOARRAY_REST uint8 m_pad_04[0x14 - 0x04]
+#define OPAQUE_REST(size) uint8 m_pad_00[size]
+#endif
 #define DECLARE_MOARRAY(cls)                                 \
 	class cls                                                \
 	{                                                        \
@@ -498,7 +509,7 @@ public:
 		void  Term() { SetSize2(0, &g_DefAlloc); }           \
 		int   SetSize2(uint32 nNewSize, LAlloc* pAlloc);     \
 		virtual void _g00();                                 \
-		uint8 m_pad_04[0x14 - 0x04];                         \
+		MOARRAY_REST;                                        \
 	}
 
 DECLARE_MOARRAY(CArray1d0);                                    // Term 0x00414fa0
@@ -519,12 +530,24 @@ typedef CArray340 CCmgArray19C;                                 // +0x19c
 	{                                                         \
 	public:                                                   \
 		~cls();                                               \
-		uint8 m_pad_00[size];                                 \
+		OPAQUE_REST(size);                                    \
 	}
 
+#ifdef NOLFSRC_64
+DECLARE_CMG_DTOR(CCmgSub78, 0xd8);
+#else
 DECLARE_CMG_DTOR(CCmgSub78,  0xfc - 0x78);                      // dtor 0x0048c790
+#endif
+#ifdef NOLFSRC_64
+DECLARE_CMG_DTOR(CCmgSubFC, 0x98);
+#else
 DECLARE_CMG_DTOR(CCmgSubFC,  0x188 - 0xfc);                     // dtor 0x0043c6e0
+#endif
+#ifdef NOLFSRC_64
+DECLARE_CMG_DTOR(CCmgSub254, 0x38);
+#else
 DECLARE_CMG_DTOR(CCmgSub254, 0x24);                             // dtor 0x004128b0
+#endif
 
 // The members with only a constructor.
 #define DECLARE_CMG_CTOR(cls, size)                           \
@@ -535,8 +558,16 @@ DECLARE_CMG_DTOR(CCmgSub254, 0x24);                             // dtor 0x004128
 		uint8 m_pad_00[size];                                 \
 	}
 
+#ifdef NOLFSRC_64
+DECLARE_CMG_CTOR(CCmgSkyDef, 0x30);
+#else
 DECLARE_CMG_CTOR(CCmgSkyDef,  0x11d0 - 0x11a0);                 // ctor 0x004040e0
+#endif
+#ifdef NOLFSRC_64
+DECLARE_CMG_CTOR(CCmgRateTracker, 0xc);
+#else
 DECLARE_CMG_CTOR(CCmgRateTracker, 0x11f0 - 0x11e4);             // ctor 0x00461d10
+#endif
 DECLARE_CMG_CTOR(CCmgTexMod,  0x14);                            // ctor 0x0045f390
 
 // The ten banks at 0x278..0x3bc, stride 0x24.  Each is torn down INLINE --
@@ -555,7 +586,11 @@ public:
 	uint32 m_StructSize;                           // +0x00
 	uint32 m_Unknown04;                            // +0x04
 	uint32 m_Unknown08;                            // +0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                            // +0x18  intrusive list
 };
 
@@ -1354,7 +1389,11 @@ public:
 	void*         m_aTransitions;                               // 0x0c0
 	char*         m_pUnknownC4;                                 // 0x0c4
 	char*         m_pUnknownC8;                                 // 0x0c8
+#ifdef NOLFSRC_64
+	uint8 m_pad_cc[0x30];
+#else
 	uint8         m_pad_cc[0xfc - 0xcc];
+#endif
 };
 
 // The manager singleton the constructor publishes (0x0043f915).
@@ -1400,23 +1439,43 @@ class CCmgWorld
 public:
 	CCmgWorld();                                                // 0x004222f0
 
+#ifdef NOLFSRC_64
+	size_t           m_Unknown00;                               // 0x000
+#else
 	uint32           m_Unknown00;                               // 0x000
+#endif
 	CCmgArray04      m_Array04;                                 // 0x004
 	CCmgArray18      m_Array18;                                 // 0x018
 	CCmgArray2C      m_Array2c;                                 // 0x02c
 	CCmgArray40      m_Array40;                                 // 0x040
 	CCmgArray54      m_Array54;                                 // 0x054
+#ifdef NOLFSRC_64
+	uint8 m_pad_68[0x8];
+#else
 	uint8            m_pad_68[0x6c - 0x68];
+#endif
 	// clientmgr2.cpp's world tree at +0x6c; Init sets its code source.
 	CCmgWorldTree6C  m_WorldTree;                               // 0x06c
 	CCmgSub78        m_Sub78;                                   // 0x078
 	CCmgSubFC        m_SubFc;                                   // 0x0fc
 	CCmgArray188     m_Array188;                                // 0x188
 	CCmgArray19C     m_Array19c;                                // 0x19c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b0[0x38];
+#else
 	uint8            m_pad_1b0[0x1cc - 0x1b0];
+#endif
 	// Tested by 0x0042c603 before the demo clock starts.  (name ours)
+#ifdef NOLFSRC_64
+	uint32           m_pUnknown1cc;                             // 0x1cc
+#else
 	void*            m_pUnknown1cc;                             // 0x1cc
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_1d0[0x3c];
+#else
 	uint8            m_pad_1d0[0x1ec - 0x1d0];
+#endif
 };
 
 // The object at +0x1ec (clientshell.cpp's CSub390, CServerMgr+0x390): one
@@ -1430,7 +1489,7 @@ public:
 	CCmgSub1EC();                                               // 0x0045a470
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x6c];
+	void* m_pad_00[0xa0 / 8];
 #else
 	uint8            m_pad_00[0x68];
 #endif
@@ -1492,7 +1551,7 @@ public:
 	CCmgWorld        m_World;                                   // 0x0000
 	CCmgSub1EC       m_Sub1ec;                                  // 0x01ec
 #ifdef NOLFSRC_64
-	uint8 m_pad_3e0[0x30];
+	uint8 m_pad_3e0[0x58];
 #else
 	uint8            m_pad_3e0[0x40c - 0x3e0];
 #endif
@@ -3305,7 +3364,7 @@ public:
 #endif
 	uint8  m_ObjectType;                                        // 0xbc
 #ifdef NOLFSRC_64
-	uint8 m_pad_bd[0x197];
+	uint8 m_pad_bd[0x19f];
 #else
 	uint8  m_pad_bd[0x1f0 - 0xbd];
 #endif

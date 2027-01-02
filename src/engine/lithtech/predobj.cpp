@@ -281,7 +281,7 @@ class CClientMgrQ460
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x640];
+	void* m_pad_000[0x7b8 / 8];
 #else
 	uint8             m_pad_000[0x4c0];
 #endif
@@ -365,7 +365,7 @@ public:
 #endif
 	uint32     m_Flags;                                      // 0x088
 #ifdef NOLFSRC_64
-	uint8 m_pad_08c[0x3c];
+	uint8 m_pad_08c[0x44];
 #else
 	uint8      m_pad_08c[0xc4 - 0x8c];
 #endif
@@ -863,7 +863,7 @@ class CPolyGridQ460
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x278];
+	void* m_pad_000[0x280 / 8];
 #else
 	uint8   m_pad_000[0x1a8];
 #endif

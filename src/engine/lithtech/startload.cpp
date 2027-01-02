@@ -441,7 +441,7 @@ class CClientMgrQ2B
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1b8];
+	void* m_pad_0000[0x230 / 8];
 #else
 	uint8            m_pad_0000[0x184];
 #endif
@@ -451,7 +451,7 @@ public:
 	// (0x06c..0x508).  (name ours)
 	ILTStreamQ2B*    m_pWorldStream184;                        // 0x000184
 #ifdef NOLFSRC_64
-	uint8 m_pad_0188[0x318];
+	uint8 m_pad_0188[0x418];
 #else
 	uint8            m_pad_0188[0x40c - 0x188];
 #endif
@@ -514,7 +514,7 @@ public:
 #endif
 	CFileMgrQ2B*     m_pFileMgr;                               // 0x001534
 #ifdef NOLFSRC_64
-	uint8 m_pad_1538[0xa4];
+	uint8 m_pad_1538[0xa8];
 #else
 	uint8            m_pad_1538[0x158c - 0x1538];
 #endif

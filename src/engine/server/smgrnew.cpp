@@ -745,7 +745,11 @@ class CSpriteQ474;
 class CSpriteTrackerQ474
 {
 public:
+#ifdef NOLFSRC_64
+	void* m_pad_00[4];
+#else
 	uint8 m_pad_00[0x14];
+#endif
 };
 
 // 0x00476e80 -- cmodelload.cpp's own cm_LoadSprite.
@@ -757,9 +761,17 @@ void sub_483cc0Q474(CSpriteTrackerQ474* pRec, void* pSprite);
 class CClientModelInstQ474
 {
 public:
+#ifdef NOLFSRC_64
+	void*              m_pad_000[0x280 / 8];
+#else
 	uint8              m_pad_000[0x1a8];
+#endif
 	CSpriteTrackerQ474 m_SpriteTracker;                        // 0x1a8
+#ifdef NOLFSRC_64
+	uint8              m_pad_1bc[0x390 - 0x2a0];
+#else
 	uint8              m_pad_1bc[0x270 - 0x1bc];
+#endif
 	uint16             m_nUnknown270;                          // 0x270
 };
 

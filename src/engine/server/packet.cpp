@@ -145,7 +145,7 @@ class CLinkMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0xc48];
+	void* m_pad_00[0xc50 / 8];
 #else
 	uint8      m_pad_00[0x848];
 #endif
@@ -195,7 +195,7 @@ public:
 #endif
 	InterObjectLink* m_pLink38;              // +0x038
 #ifdef NOLFSRC_64
-	uint8 m_pad_3c[0x1e8];
+	uint8 m_pad_3c[0x1f0];
 #else
 	uint8            m_pad_3c[0x188 - 0x3c];
 #endif
@@ -761,6 +761,6 @@ int bspq_IntersectLineRec(CBspNode* pNode, CBspLineQuery* pQuery,
 #ifdef NOLFSRC_64
 #include <stddef.h>
 static_assert(offsetof(CLinkedObject, m_pLink38) == offsetof(CLinkSound, m_pObjectRef), "one field, two views");
-static_assert(offsetof(CLinkedObject, m_pSData) == 0x250, "where LTObject has it (layout64.cpp)");
+static_assert(offsetof(CLinkedObject, m_pSData) == 0x258, "where LTObject has it (layout64.cpp)");
 static_assert(sizeof(InterObjectLink) == 0x28, "CServerMgr::Init sizes this bank's records");
 #endif

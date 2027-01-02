@@ -462,7 +462,7 @@ class CModel_C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x40];
+	void* m_pad_00[0x48 / 8];
 #else
 	uint8          m_pad_00[0x28];
 #endif
@@ -1115,7 +1115,7 @@ public:
 #endif
 	uint32   m_nMark;                        // 0x058
 #ifdef NOLFSRC_64
-	uint8 m_pad_5c[0x1a8];
+	uint8 m_pad_5c[0x1b0];
 #else
 	uint8    m_pad_5c[0x18c - 0x5c];
 #endif

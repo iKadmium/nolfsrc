@@ -410,7 +410,7 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x820];
+	void* m_pad_000[0x998 / 8];
 #else
 	uint8         m_pad_000[0x61c];
 #endif
@@ -523,13 +523,13 @@ class CRenderCallbackMgr
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x238];
+	void* m_pad_000[0x2f0 / 8];
 #else
 	uint8              m_pad_000[0x1ec];
 #endif
 	CRenderCallbackSub m_Sub1ec;                                // 0x1ec
 #ifdef NOLFSRC_64
-	uint8 m_pad_1f0[0x400];
+	uint8 m_pad_1f0[0x4c0];
 #else
 	uint8              m_pad_1f0[0x4c0 - 0x1f0];
 #endif

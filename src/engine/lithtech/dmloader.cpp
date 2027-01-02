@@ -238,7 +238,12 @@ public:
 	ILTStreamView* m_pStream;                // 0x008
 	CDMFileMgr*    m_pOwner;                 // 0x00c
 	uint32         m_nRefs;                  // 0x010
+#ifdef NOLFSRC_64
+	uint32         m_pad_14;                 // dmextra.cpp's CDMFileRefQ440 starts here
 	uint32         m_nFileType;              // 0x014
+#else
+	uint32         m_nFileType;              // 0x014
+#endif
 	char*          m_pFilename;              // 0x018
 };
 

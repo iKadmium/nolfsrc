@@ -591,7 +591,11 @@ public:
 	LTRESULT Slot04Impl();   // 0x0048b820, the tail-jump target
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_Pad00[0x28];
+#else
 	char   m_Pad00[0x18];    // 0x00
+#endif
 	void*  m_pUnknown18;     // 0x18
 	char   m_Pad1c[0xa0 - 0x1c];
 	uint32 m_UnknownA0;      // 0xa0

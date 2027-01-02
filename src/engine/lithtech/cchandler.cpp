@@ -497,13 +497,13 @@ class CClientMgrQ478
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x94];
+	void* m_pad_0000[0xb0 / 8];
 #else
 	uint8       m_pad_0000[0x6c];
 #endif
 	CWorldTreeQ478 m_WorldTree;              // 0x06c
 #ifdef NOLFSRC_64
-	uint8 m_pad_0070[0x12c];
+	uint8 m_pad_0070[0x188];
 #else
 	uint8       m_pad_0070[0x18c - 0x70];
 #endif
@@ -513,7 +513,7 @@ public:
 	CWorldNodeQ478** m_pWorldNodes;          // 0x18c
 	uint32      m_nWorldNodes;               // 0x190
 #ifdef NOLFSRC_64
-	uint8 m_pad_0194[0x46c];
+	uint8 m_pad_0194[0x56c];
 #else
 	uint8       m_pad_0194[0x4c0 - 0x194];
 #endif
@@ -1394,7 +1394,7 @@ class CWorldDataQ478
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x118];
+	void* m_pad_00[0x108 / 8];
 #else
 	uint8           m_pad_00[0xb0];
 #endif
@@ -2926,7 +2926,11 @@ struct WMMoveStateQ478
 	void*  m_pUnknown04;                     // +0x04
 	void*  m_pObj;                           // +0x08
 	uint32 m_nUnknown0C;                     // +0x0c
+#ifdef NOLFSRC_64
+	size_t m_pPushList;                      // +0x10
+#else
 	uint32 m_pPushList;                      // +0x10
+#endif
 	uint32 m_nPushCount;                     // +0x14
 #ifdef NOLFSRC_64
 	uint8 m_pad_18[0x5c];

@@ -396,14 +396,18 @@ public:
 	virtual void FindObjectsInBox(LTVectorQ440* pMin, LTVectorQ440* pMax,
 	                              WTBoxCallbackQ440 pfnCallback,
 	                              void* pUserData, uint32 nListIndex);
+#ifdef NOLFSRC_64
+	void* m_pad_04[0x598 / 8];
+#else
 	uint8 m_pad_04[0x3a0 - 0x04];
+#endif
 };
 
 class CClientMgrSphereQ440
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x94];
+	void* m_pad_00[0xb0 / 8];
 #else
 	uint8          m_pad_00[0x6c];
 #endif
@@ -1243,7 +1247,7 @@ public:
 	uint32 EnactToSegFlagsQ440(const LTDMEnactTypesQ440 nEnact);         // 0x004422e0
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x168];
+	void* m_pad_000[0x178 / 8];
 #else
 	uint8  m_pad_000[0x0e8];
 #endif

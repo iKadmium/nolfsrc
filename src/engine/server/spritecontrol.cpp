@@ -29,7 +29,7 @@ class SpriteInstance
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x278];
+	void* m_pad_000[0x280 / 8];
 #else
 	uint8       m_pad_000[0x1a8];
 #endif

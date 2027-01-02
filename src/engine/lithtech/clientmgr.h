@@ -165,12 +165,12 @@ class CClientMgr
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x94];
+	void* m_pad_00[0xb0 / 8];
 #else
 	uint8              m_pad_00[0x6c];
 #endif
 #ifdef NOLFSRC_64
-	uint8 m_World[0x60c];
+	uint8 m_World[0x768];
 #else
 	uint8              m_World[0x508 - 0x6c];  // 0x06c  the client's world,
 #endif
@@ -334,7 +334,11 @@ public:
 	uint16   m_nServerID;                    // 0x0b8
 	uint8    m_pad_ba[0xbc - 0xba];
 	char     m_ObjectType;                   // 0x0bc  OT_*, as on the server
+#ifdef NOLFSRC_64
+	uint8 m_pad_bd[0x7];
+#else
 	uint8    m_pad_bd[0xc0 - 0xbd];
+#endif
 	void*    m_pUserData;                    // 0x0c0  the game's, untouched
 	LTVector m_Velocity;                     // 0x0c4
 	LTVector m_Acceleration;                 // 0x0d0
@@ -397,7 +401,7 @@ class CClientLight
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x278];
+	uint8 m_pad_00[0x280];
 #else
 	uint8   m_pad_00[0x1a8];
 #endif
@@ -486,7 +490,7 @@ class CClientParticleSystem
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x278];
+	void* m_pad_00[0x280 / 8];
 #else
 	uint8       m_pad_00[0x1a8];
 #endif
@@ -497,13 +501,21 @@ public:
 	// bytes.
 	CClientParticle m_ParticleTail;             // 0x1a8
 	StructBank* m_pParticleBank;                // 0x1e4
+#ifdef NOLFSRC_64
+	uint8 m_pad_1e8[0x8];
+#else
 	uint8       m_pad_1e8[0x1ec - 0x1e8];
+#endif
 	// The colour the software renderer draws the system with, three bytes
 	// where the interface takes three floats.
 	uint8       m_SoftwareR;                    // 0x1ec
 	uint8       m_SoftwareG;                    // 0x1ed
 	uint8       m_SoftwareB;                    // 0x1ee
+#ifdef NOLFSRC_64
+	uint8 m_pad_1ef[0x4d];
+#else
 	uint8       m_pad_1ef[0x228 - 0x1ef];
+#endif
 	uint32      m_nParticles;                   // 0x228
 	uint8       m_pad_22c[0x248 - 0x22c];
 	LTFLOAT     m_fGravityAccel;                // 0x248

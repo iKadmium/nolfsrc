@@ -1250,7 +1250,11 @@ public:
 #endif
 	// 0x0043fafb `lea ebp,[ebx+0x84]`, the argument to every
 	// Enter/Leave/DeleteCriticalSection in Term.  clientmusic.h agrees.
+#ifdef NOLFSRC_64
+	uint8 m_CriticalSection[0x28];
+#else
 	uint8  m_CriticalSection[0x9c - 0x84];   // 0x084
+#endif
 	int    m_nCurIntensity;                  // 0x09c
 	int    m_nNumIntensities;                // 0x0a0
 	int    m_nInitialIntensity;              // 0x0a4

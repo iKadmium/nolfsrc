@@ -325,13 +325,17 @@ class CClientMgrQ407
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x210];
+	void* m_pad_0000[0x2b0 / 8];
 #else
 	uint8 m_pad_0000[0x1cc];
 #endif
-	void* m_pUnknown1cc;                     // 0x1cc  (tested only)
 #ifdef NOLFSRC_64
-	uint8 m_pad_01d0[0x1ad8];
+	uint32 m_pUnknown1cc;                     // 0x1cc  (tested only)
+#else
+	void* m_pUnknown1cc;                     // 0x1cc  (tested only)
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_01d0[0x1bb4];
 #else
 	uint8 m_pad_01d0[0x150c - 0x1d0];
 #endif
@@ -395,7 +399,7 @@ class CClientMgrQ42D
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1d28];
+	void* m_pad_0000[0x1ea0 / 8];
 #else
 	uint8 m_pad_0000[0x1534];
 #endif
@@ -560,7 +564,7 @@ public:
 	LTRESULT SetupError(LTRESULT dResult, ...);         // 0x0041fc60
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x640];
+	void* m_pad_0000[0x7b8 / 8];
 #else
 	uint8  m_pad_0000[0x4c0];
 #endif
@@ -992,7 +996,11 @@ public:
 	uint32 m_nUnknown04;                     // 0x04  height
 	void*  m_pData;                          // 0x08
 	uint32 m_nUnknown0c;                     // 0x0c  pitch
+#ifdef NOLFSRC_64
+	size_t m_nUnknown10;                     // 0x10  bumpmap data
+#else
 	uint32 m_nUnknown10;                     // 0x10  bumpmap data
+#endif
 	uint32 m_nUnknown14;                     // 0x14  bumpmap pitch
 };
 
@@ -1274,7 +1282,11 @@ TextureData* dtx_Alloc(uint32 bpp, uint32 width, uint32 height, uint32 nMipmaps,
 
 		if (bBumpmap)
 		{
+#ifdef NOLFSRC_64
+			pMip->m_nUnknown10 = (size_t)pOutData;
+#else
 			pMip->m_nUnknown10 = (uint32)pOutData;
+#endif
 			pMip->m_nUnknown14 = curWidth;
 			pOutData += curWidth * curHeight;
 		}
@@ -1584,7 +1596,7 @@ class CClientMgrFrameView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x19ec];
+	uint8 m_pad_00[0x1b64];
 #else
 	uint8  m_pad_00[0x1258];
 #endif
@@ -2047,7 +2059,7 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1948];
+	void* m_pad_00[0x1ac0 / 8];
 #else
 	uint8          m_pad_00[0x11d8];
 #endif
@@ -2092,7 +2104,11 @@ class CQueuedRecord
 public:
 	LTLink m_Link;                           // 0x00  m_pData points at itself
 	uint32 m_nID;                            // 0x0c
+#ifdef NOLFSRC_64
+	size_t m_nUnknown10;                     // 0x10
+#else
 	uint32 m_nUnknown10;                     // 0x10
+#endif
 	uint32 m_nUnknown14;                     // 0x14
 	uint16 m_nFlags;                         // 0x18
 };

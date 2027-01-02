@@ -263,7 +263,7 @@ public:
 	LTLink m_Link;                                             // 0x08
 	LTLink m_CleanupHead;                                      // 0x14
 #ifdef NOLFSRC_64
-	uint8 m_pad_20[0x88];
+	uint8 m_pad_20[0x90];
 #else
 	uint8  m_pad_20[0x80 - 0x20];
 #endif
@@ -431,7 +431,7 @@ class CClientMgrQ474
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x500];
+	void* m_pad_0000[0x678 / 8];
 #else
 	uint8          m_pad_0000[0x0420];
 #endif
@@ -454,7 +454,7 @@ public:
 #endif
 	CFileMgrQ474*  m_pFileMgr;                                 // 0x1534
 #ifdef NOLFSRC_64
-	uint8 m_pad_1538[0xd0];
+	uint8 m_pad_1538[0xd4];
 #else
 	uint8          m_pad_1538[0x15a8 - 0x1538];
 #endif
@@ -557,7 +557,7 @@ class CClientObjectQ474
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x280];
+	void* m_pad_000[0x288 / 8];
 #else
 	uint8         m_pad_000[0x1ac];
 #endif
@@ -1355,7 +1355,7 @@ class CClientModelInstQ474
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x278];
+	void* m_pad_000[0x280 / 8];
 #else
 	uint8              m_pad_000[0x1a8];
 #endif

@@ -567,7 +567,11 @@ public:
 public:
 	CWorldSimpleHeaderQ43C m_Header48;       // +0x48
 	CWorldArray50Q43C      m_Array50;        // +0x50
+#ifdef NOLFSRC_64
+	size_t                 m_n64;            // +0x64
+#else
 	uint32                 m_n64;            // +0x64
+#endif
 	CWorldArray68Q43C      m_Array68;        // +0x68
 	void*                  m_p7c;            // +0x7c
 	CWorldSub108Q43C       m_Sub80;          // +0x80

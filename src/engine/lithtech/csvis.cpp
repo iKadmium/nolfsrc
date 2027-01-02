@@ -239,13 +239,13 @@ class CClientMgrQ414
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x1c0];
+	void* m_pad_000[0x238 / 8];
 #else
 	uint8                 m_pad_000[0x188];
 #endif
 	CWorldRecArrayQ414    m_WorldRecs;                         // 0x188
 #ifdef NOLFSRC_64
-	uint8 m_pad_194[0x320];
+	uint8 m_pad_194[0x420];
 #else
 	uint8                 m_pad_194[0x41c - 0x194];
 #endif
@@ -671,7 +671,7 @@ class ModelQ414
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x34];
+	void* m_pad_00[0x38 / 8];
 #else
 	uint8  m_pad_00[0x20];
 #endif
@@ -685,7 +685,7 @@ class CClientObjectQ414
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x250];
+	void* m_pad_000[0x258 / 8];
 #else
 	uint8      m_pad_000[0x188];
 #endif
@@ -826,7 +826,7 @@ public:
 	virtual void ProcessMessage(void* pMsg);
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_04[0xa8];
+	uint8 m_pad_04[0xa0];
 #else
 	uint8 m_pad_04[0x60 - 0x04];
 #endif
@@ -1091,7 +1091,7 @@ public:
 #endif
 	uint32             m_Flags;                                // 0x088
 #ifdef NOLFSRC_64
-	uint8 m_pad_08c[0x14c];
+	uint8 m_pad_08c[0x154];
 #else
 	uint8              m_pad_08c[0x18c - 0x8c];
 #endif
@@ -1107,13 +1107,14 @@ public:
 	uint32             m_pTexture;                             // 0x1e8
 #endif
 #ifdef NOLFSRC_64
+	uint8 m_pad_1ec[0x8];
 #else
 	uint8              m_pad_1ec[0x1f0 - 0x1ec];
 #endif
 	void*              m_pSprite;                              // 0x1f0
 	CSpriteTrackerQ414 m_SpriteTracker;                        // 0x1f4
 #ifdef NOLFSRC_64
-	uint8 m_pad_208[0x18];
+	uint8 m_pad_208[0x24];
 #else
 	uint8              m_pad_208[0x22c - 0x208];
 #endif
@@ -1248,7 +1249,7 @@ class CMoveObjQ414
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x258];
+	uint8 m_pad_000[0x260];
 #else
 	uint8    m_pad_000[0x18c];
 #endif
@@ -1316,7 +1317,7 @@ class CModelInstQ414
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x298];
+	void* m_pad_000[0x2a0 / 8];
 #else
 	uint8              m_pad_000[0x1b8];
 #endif
@@ -1588,7 +1589,7 @@ public:
 #endif
 	uint32 m_Unknown1a0;                     // 0x1a0  bit 0: sweeping objects
 #ifdef NOLFSRC_64
-	uint8 m_pad_1a4[0xa48];
+	uint8 m_pad_1a4[0xa50];
 #else
 	uint8  m_pad_1a4[0x83c - 0x1a4];
 #endif
@@ -1599,7 +1600,7 @@ class LTObjectQ46A
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1c8];
+	void* m_pad_00[0x1d0 / 8];
 #else
 	uint8  m_pad_00[0x120];
 #endif

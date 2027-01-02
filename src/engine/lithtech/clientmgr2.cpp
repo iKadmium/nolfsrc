@@ -98,13 +98,13 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x95];
+	uint8 m_pad_00[0xb0];
 #else
 	uint8            m_pad_00[0x6c];
 #endif
 	CWorldTreeQ2C    m_World;                     // 0x00006c  (clientmgr.h)
 #ifdef NOLFSRC_64
-	uint8 m_pad_6d[0x173];
+	uint8 m_pad_6d[0x1f7];
 #else
 	uint8            m_pad_6d[0x1c8 - 0x6d];
 #endif
@@ -113,14 +113,14 @@ public:
 	// render DLL, which is the whole of what CreateRenderWorld tests.
 	void*            m_pRenderWorld;              // 0x0001c8
 #ifdef NOLFSRC_64
-	uint8 m_pad_1cc[0x28];
+	uint8 m_pad_1cc[0x40];
 #else
 	uint8            m_pad_1cc[0x1ec - 0x1cc];
 #endif
 	// Passed by address to 0x0045bde0 (identical, the shared object
 	// manager's unlink-and-free) as sub_411bf0's last act.
 #ifdef NOLFSRC_64
-	uint8 m_ObjectMgr1ec[0x2a0];
+	uint8 m_ObjectMgr1ec[0x360];
 #else
 	uint8            m_ObjectMgr1ec[0x40c - 0x1ec]; // 0x0001ec
 #endif
@@ -448,7 +448,7 @@ public:
 	// by sub_411bf0 below (OT_MODEL == 1).
 	char    m_ObjectType;                         // 0x0bc
 #ifdef NOLFSRC_64
-	uint8 m_pad_bd[0x107];
+	uint8 m_pad_bd[0x10f];
 #else
 	uint8   m_pad_bd[0x180 - 0xbd];
 #endif
@@ -1135,10 +1135,14 @@ public:
 	uint8   m_pad_04[0x08 - 0x04];
 #endif
 	LTLink  m_Link;                                 // 0x008
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x10];
+#else
 	uint8   m_pad_14[0x20 - 0x14];
+#endif
 	uint32  m_Flags;                                // 0x020
 #ifdef NOLFSRC_64
-	uint8 m_pad_24[0x2b4];
+	uint8 m_pad_24[0x2b8];
 #else
 	uint8   m_pad_24[0x208 - 0x24];
 #endif
@@ -1292,7 +1296,7 @@ public:
 #endif
 	LTRotation   m_Rotation;                       // 0x09c
 #ifdef NOLFSRC_64
-	uint8 m_pad_ac[0x128];
+	uint8 m_pad_ac[0x130];
 #else
 	uint8        m_pad_ac[0x18c - 0xac];
 #endif
@@ -1989,7 +1993,7 @@ class CArray18C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1c8];
+	void* m_pad_00[0x240 / 8];
 #else
 	uint8   m_pad_00[0x18c];
 #endif
@@ -3069,7 +3073,7 @@ class CFileMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x50];
+	void* m_pad_000[0x48 / 8];
 #else
 	uint8             m_pad_000[0x28];
 #endif

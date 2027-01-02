@@ -264,7 +264,7 @@ class CClientParticleSystemQ45C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x258];
+	void* m_pad_00[0x260 / 8];
 #else
 	uint8               m_pad_00[0x18c];     // 0x000
 #endif
@@ -278,6 +278,7 @@ public:
 	StructBankQ45C*     m_pParticleBank;     // 0x1e4
 	void*               m_pTexture;          // 0x1e8
 #ifdef NOLFSRC_64
+	uint8 m_pad_1ec[0x8];
 #else
 	uint8               m_pad_1ec[0x1f0 - 0x1ec];
 #endif

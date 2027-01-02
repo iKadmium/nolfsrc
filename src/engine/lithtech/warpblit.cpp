@@ -857,7 +857,7 @@ public:
 struct CClientMgrQ40E
 {
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x1e81];
+	uint8 m_pad_00[0x1ff9];
 #else
 	uint8        m_pad_00[0x1618];
 #endif

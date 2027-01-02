@@ -131,7 +131,7 @@ public:
 	char     m_ObjectType;                   // 0x0bc
 	uint8    m_BlockingPriority;             // 0x0bd
 #ifdef NOLFSRC_64
-	uint8 m_pad_be[0x116];
+	uint8 m_pad_be[0x11e];
 #else
 	uint8    m_pad_be[0x18c - 0xbe];
 #endif
@@ -145,12 +145,12 @@ class CClientMgr
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x94];
+	void* m_pad_00[0xb0 / 8];
 #else
 	uint8              m_pad_00[0x6c];
 #endif
 #ifdef NOLFSRC_64
-	uint8 m_World[0x8ec];
+	uint8 m_World[0xa48];
 #else
 	uint8              m_World[0x774 - 0x6c];              // 0x06c
 #endif
@@ -176,7 +176,11 @@ struct WMMoveState
 	CUnknown6A8Obj* m_pUnknown04;            // 0x04
 	HOBJECT         m_pObj;                  // 0x08
 	uint32          m_nUnknown0C;            // 0x0c
+#ifdef NOLFSRC_64
+	size_t          m_pPushList;             // 0x10
+#else
 	uint32          m_pPushList;             // 0x10
+#endif
 	uint32          m_nPushCount;            // 0x14
 #ifdef NOLFSRC_64
 	uint8 m_pad_18[0x5c];
@@ -1052,7 +1056,7 @@ class CClientMgrTexViewQ3
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x500];
+	void* m_pad_00[0x678 / 8];
 #else
 	uint8    m_pad_00[0x420];
 #endif

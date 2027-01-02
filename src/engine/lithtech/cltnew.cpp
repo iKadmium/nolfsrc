@@ -86,7 +86,7 @@ public:
 	uint8  m_pad_ba[0xbc - 0xba];
 	char   m_ObjectType;                     // 0x0bc  OT_*
 #ifdef NOLFSRC_64
-	uint8 m_pad_bd[0x18f];
+	uint8 m_pad_bd[0x197];
 #else
 	uint8  m_pad_bd[0x1fc - 0xbd];
 #endif
@@ -177,7 +177,7 @@ class CClientParticleSystemView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x278];
+	void* m_pad_00[0x280 / 8];
 #else
 	uint8               m_pad_00[0x1a8];
 #endif
@@ -186,7 +186,11 @@ public:
 	// at 0x1e4, which is what proves the node is 0x3c bytes.
 	CClientParticleView m_ParticleTail;      // 0x1a8
 	StructBankView*     m_pParticleBank;     // 0x1e4
+#ifdef NOLFSRC_64
+	uint8 m_pad_1e8[0x58];
+#else
 	uint8               m_pad_1e8[0x228 - 0x1e8];
+#endif
 	uint32              m_nParticles;        // 0x228
 	uint32              m_Unknown22c;        // 0x22c  incremented with it
 	LTVector            m_MinPos;            // 0x230
@@ -341,14 +345,14 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x94];
+	void* m_pad_00[0xb0 / 8];
 #else
 	uint8                  m_pad_00[0x6c];
 #endif
 	// 0x06c -- the world, passed whole to the intersector and to the
 	// physics mover elsewhere; here its vptr answers the point query.
 #ifdef NOLFSRC_64
-	uint8 m_World[0x60c];
+	uint8 m_World[0x768];
 #else
 	uint8                  m_World[0x508 - 0x6c];
 #endif

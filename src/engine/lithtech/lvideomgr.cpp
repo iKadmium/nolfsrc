@@ -320,7 +320,11 @@ class CVideoPolyV;
 class WorldPolyV
 {
 public:
+#ifdef NOLFSRC_64
+	unsigned char m_pad_00[0x30];
+#else
 	unsigned char m_pad_00[0x28];
+#endif
 	CVideoPolyV*  m_pSurface;                // 0x28
 };
 
@@ -340,7 +344,11 @@ public:
 class CWorldModelV
 {
 public:
+#ifdef NOLFSRC_64
+	unsigned char m_pad_00[0x8];
+#else
 	unsigned char m_pad_00[0x04];
+#endif
 	CWorldBspV*   m_pBsp;                    // 0x04
 };
 
@@ -387,12 +395,24 @@ public:
 class CClientMgrVideoViewV
 {
 public:
+#ifdef NOLFSRC_64
+	unsigned char m_pad_000[0x240];
+#else
 	unsigned char  m_pad_000[0x18c];
+#endif
 	CWorldModelV** m_pWorldModels;           // 0x018c
 	uint32         m_nWorldModels;           // 0x0190
+#ifdef NOLFSRC_64
+	unsigned char m_pad_194[0x1c1c];
+#else
 	unsigned char  m_pad_194[0x150c - 0x194];
+#endif
 	void*          m_pConnection;            // 0x150c
+#ifdef NOLFSRC_64
+	unsigned char m_pad_1510[0x178];
+#else
 	unsigned char  m_pad_1510[0x1610 - 0x1510];
+#endif
 	VideoMgrBaseV* m_pVideoMgr;              // 0x1610
 };
 

@@ -312,7 +312,7 @@ class CClientMgrTexView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x2a14];
+	uint8 m_pad_00[0x2b8c];
 #else
 	uint8  m_pad_00[0x21ac];
 #endif

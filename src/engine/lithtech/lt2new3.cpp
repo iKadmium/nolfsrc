@@ -334,9 +334,17 @@ public:
 class RenderStructUnlockView
 {
 public:
+#ifdef NOLFSRC_64
+	void* m_pad_00[0x180 / 8];
+#else
 	uint8 m_pad_00[0xd8];
+#endif
 	void  (*UnlockSurface)(void* pRenderData);             // 0xd8
+#ifdef NOLFSRC_64
+	void* m_pad_dc[3];
+#else
 	uint8 m_pad_dc[0xe8 - 0xdc];
+#endif
 	void  (*UnlockScreen)();                               // 0xe8
 };
 

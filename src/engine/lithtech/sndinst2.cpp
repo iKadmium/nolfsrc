@@ -625,7 +625,7 @@ class CClientMgrQ47C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1d28];
+	void* m_pad_0000[0x1ea0 / 8];
 #else
 	uint8         m_pad_0000[0x1534];
 #endif

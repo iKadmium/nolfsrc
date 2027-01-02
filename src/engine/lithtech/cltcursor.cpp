@@ -807,7 +807,7 @@ class CClientMgrQ41C
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x640];
+	void* m_pad_000[0x7b8 / 8];
 #else
 	uint8             m_pad_000[0x4c0];
 #endif

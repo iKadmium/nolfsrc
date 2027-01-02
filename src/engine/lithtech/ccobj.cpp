@@ -440,7 +440,7 @@ class CObjSpriteQ464
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x298];
+	void* m_pad_000[0x2a0 / 8];
 #else
 	uint8  m_pad_000[0x1bc];
 #endif
@@ -453,7 +453,7 @@ class CObjModelQ464
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x310];
+	void* m_pad_000[0x318 / 8];
 #else
 	uint8  m_pad_000[0x204];
 #endif
@@ -466,7 +466,7 @@ class CObjContainerQ464
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x388];
+	void* m_pad_000[0x390 / 8];
 #else
 	uint8  m_pad_000[0x270];
 #endif

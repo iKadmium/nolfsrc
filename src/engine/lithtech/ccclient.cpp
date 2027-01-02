@@ -139,7 +139,7 @@ public:
 	void     Sub4105c0();                                       // 0x004105c0
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1ce8];
+	void* m_pad_0000[0x1e60 / 8];
 #else
 	uint8            m_pad_0000[0x1508];
 #endif

@@ -172,7 +172,7 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x208];
+	void* m_pad_00[0x2a8 / 8];
 #else
 	uint8            m_pad_00[0x1c8];
 #endif
@@ -180,7 +180,7 @@ public:
 	// +0x7c and given back through +0x80.
 	void*            m_pRenderWorld;              // 0x0001c8
 #ifdef NOLFSRC_64
-	uint8 m_pad_1cc[0x1760];
+	uint8 m_pad_1cc[0x1838];
 #else
 	uint8            m_pad_1cc[0x11f0 - 0x1cc];
 #endif

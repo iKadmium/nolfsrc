@@ -114,7 +114,7 @@ class CClientMgrView
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_0000[0x1a00];
+	void* m_pad_0000[0x1b78 / 8];
 #else
 	uint8        m_pad_0000[0x1268];
 #endif

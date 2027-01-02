@@ -255,7 +255,7 @@ class CClientMgrQ1S
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x640];
+	void* m_pad_000[0x7b8 / 8];
 #else
 	uint8             m_pad_000[0x4c0];
 #endif
@@ -335,7 +335,11 @@ public:
 	uint8      m_pad_08c[0x9c - 0x8c];
 #endif
 	LTRotation m_Rotation;                                   // 0x09c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0ac[0x20];
+#else
 	uint8      m_pad_0ac[0xc4 - 0xac];
+#endif
 	LTVector   m_Velocity;                                   // 0x0c4
 	LTVector   m_Acceleration;                               // 0x0d0
 	float      m_FrictionCoefficient;                        // 0x0dc

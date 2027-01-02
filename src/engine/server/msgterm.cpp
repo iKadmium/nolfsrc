@@ -71,7 +71,11 @@ public:
 	~CTermMessageQ454();                             // 0x00455bc0
 
 	CTermAbstractIOQ454           m_Base;            // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x78];
+#else
 	uint8                         m_pad_08[0x50 - 0x08];
+#endif
 	// +0x50 .. +0x64.  servermsg.h calls this CMsgPacketData and keeps
 	// the four fields on ServerMessage under the names six other TUs
 	// already use; they are m_pArray / m_nElements / m_CacheSize /

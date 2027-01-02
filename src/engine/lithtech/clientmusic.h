@@ -32,7 +32,11 @@
 struct DMGUID { uint32 m_Data[4]; };
 
 // 24 bytes, and only ever passed to the two calls below.
+#ifdef NOLFSRC_64
+struct DMCRITICAL_SECTION { void* m_Data[5]; };
+#else
 struct DMCRITICAL_SECTION { uint8 m_Data[24]; };
+#endif
 
 extern const DMGUID GUID_PerfMasterVolume;
 
@@ -401,7 +405,7 @@ class CDMSegmentDefList
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x10];
+	void* m_pad_00[0x10 / 8];
 #else
 	uint8 m_pad_00[0x08];
 #endif

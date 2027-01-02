@@ -130,8 +130,16 @@ public:
 	uint8    m_pad_ba[0xbc - 0xba];
 	char     m_ObjectType;                   // 0x0bc  OT_*
 	uint8    m_BlockingPriority;             // 0x0bd
+#ifdef NOLFSRC_64
+	uint8 m_pad_be[0x6];
+#else
 	uint8    m_pad_be[0xc0 - 0xbe];
+#endif
+#ifdef NOLFSRC_64
+	size_t   m_Unknownc0;                    // 0x0c0
+#else
 	uint32   m_Unknownc0;                    // 0x0c0
+#endif
 	LTVector m_Velocity;                     // 0x0c4
 	LTVector m_Acceleration;                 // 0x0d0
 	float    m_FrictionCoefficient;          // 0x0dc  starts at five

@@ -1141,7 +1141,7 @@ public:
 
 public:
 #ifdef NOLFSRC_64
-	void* m_pad_00[2];
+	void* m_pad_00[0x10 / 8];
 #else
 	uint8 m_pad_00[0x08];
 #endif
@@ -1869,7 +1869,7 @@ public:
 	class CFileTree**  m_pFileTrees;         // 0x330  fs_AddResources' trees
 	uint32             m_nFileTrees;         // 0x334
 #ifdef NOLFSRC_64
-	uint8 m_pad_338[0x60];
+	uint8 m_pad_338[0x64];
 #else
 	uint8              m_pad_338[0x370 - 0x338];
 #endif
@@ -1879,7 +1879,7 @@ public:
 	void*              m_pWorldFile;          // 0x370  null until a world is started
 #endif
 #ifdef NOLFSRC_64
-	uint8 m_pad_374[0x38];
+	uint8 m_pad_374[0x3c];
 #else
 	uint8              m_pad_374[0x390 - 0x374];
 #endif
@@ -1934,7 +1934,7 @@ public:
 	// constructor its byte identity. Cast rather than member so the layout
 	// above is untouched.
 #ifdef NOLFSRC_64
-	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x830); }   // layout64.cpp checks
+	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x838); }   // layout64.cpp checks
 #else
 	LTList*            ObjectLists()         { return (LTList*)((uint8*)this + 0x5b0); }
 #endif

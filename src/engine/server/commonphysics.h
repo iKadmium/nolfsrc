@@ -106,7 +106,7 @@ public:
 	virtual LTRESULT SetGlobalForce(LTVector* pVec)=0;   // 0x40
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_004[0x998];
+	uint8 m_pad_004[0x9a0];
 #else
 	uint8             m_pad_004[0x668 - 0x004];
 #endif
@@ -299,7 +299,7 @@ public:
 	void UpdateBounds();                     // 0x10024a4c
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_000[0x264];
+	uint8 m_pad_000[0x26c];
 #else
 	uint8    m_pad_000[0x198];
 #endif

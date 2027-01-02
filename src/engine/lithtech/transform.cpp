@@ -510,7 +510,11 @@ class ModelWeightSetK
 {
 public:
 	char    m_Name[0x10];                    // 0x00
+#ifdef NOLFSRC_64
+	size_t  m_nAllocedWeights;               // 0x10
+#else
 	uint32  m_nAllocedWeights;               // 0x10
+#endif
 	float*  m_pWeights;                      // 0x14
 #ifdef NOLFSRC_64
 	uint8 m_pad_18[0x18];
@@ -553,7 +557,7 @@ class ModelK
 {
 public:
 #ifdef NOLFSRC_64
-	uint8 m_pad_00[0x40];
+	void* m_pad_00[0x48 / 8];
 #else
 	uint8             m_pad_00[0x28];
 #endif

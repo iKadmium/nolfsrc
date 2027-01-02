@@ -547,7 +547,7 @@ public:
 	                        ModelQ444* pModel, char* pName);  // 0x00447800
 
 #ifdef NOLFSRC_64
-	uint8 m_pad_004[0x30];
+	uint8 m_pad_004[0x38];
 #else
 	uint8  m_pad_004[0x024 - 0x004];
 #endif

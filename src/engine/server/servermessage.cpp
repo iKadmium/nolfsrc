@@ -1006,17 +1006,33 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	void* m_pad_00[2];
+#else
 	uint8        m_pad_00[0x08];
+#endif
+#ifdef NOLFSRC_64
+	void* m_Write[2];
+#else
 	uint8        m_Write[0x08];                             // 0x08  LMessageImpl
+#endif
 	void*        m_pOwner;                                  // 0x10  m_Write.m_pOwner
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x30];
+#else
 	uint8        m_pad_14[0x34 - 0x14];
+#endif
 	uint16       m_DataLen;                                 // 0x34
 	uint16       m_MaxDataLen;                              // 0x36
 	uint16       m_Pos;                                     // 0x38
 	uint16       m_Unknown3a;                               // 0x3a
 	void*        m_pConnection;                             // 0x3c
 	uint32       m_MsgFlags;                                // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8        m_pad_44[0x50 - 0x44];
+#endif
 	CMsgArrayQ12 m_Data;                                    // 0x50 .. 0x63
 };
 #endif

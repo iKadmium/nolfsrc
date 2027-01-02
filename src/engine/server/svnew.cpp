@@ -503,7 +503,7 @@ public:
 	// ModelAnim+0x20: the model the animation record belongs to.
 	CModelAnimOwnerView* m_pOwnerModel;      // 0x20
 #ifdef NOLFSRC_64
-	uint8  m_pad_024[0x1d0 - 0x38];
+	uint8  m_pad_024[0x1d8 - 0x38];
 #else
 	uint8  m_pad_024[0x168 - 0x24];
 #endif
