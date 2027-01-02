@@ -8689,10 +8689,12 @@ BOOL HookWindow()
 	// Get the window procedure
 #ifdef NOLFSRC_64
 	g_pfnMainWndProc = (WNDPROC)GetWindowLongPtr(g_hMainWnd,GWLP_WNDPROC);
-#elif defined(STRICT)
+#else
+#ifdef STRICT
 	g_pfnMainWndProc = (WNDPROC)GetWindowLong(g_hMainWnd,GWL_WNDPROC);
 #else
 	g_pfnMainWndProc = (FARPROC)GetWindowLong(g_hMainWnd,GWL_WNDPROC);
+#endif
 #endif
 
 	if(!g_pfnMainWndProc)
