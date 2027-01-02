@@ -142,7 +142,11 @@
 class CSurfaceView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8    m_pad_00[0x0c];
+#endif
 	void*    m_pRenderData;                  // 0x00c
 	uint32   m_nWidth;                       // 0x010
 	uint32   m_nHeight;                      // 0x014
@@ -167,11 +171,19 @@ public:
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x208];
+#else
 	uint8            m_pad_00[0x1c8];
+#endif
 	// clientmgr2.cpp: the renderer's per-world object, made through
 	// +0x7c and given back through +0x80.
 	void*            m_pRenderWorld;              // 0x0001c8
+#ifdef NOLFSRC_64
+	uint8 m_pad_1cc[0x1760];
+#else
 	uint8            m_pad_1cc[0x11f0 - 0x1cc];
+#endif
 	CSub11F0         m_Sub11f0;                   // 0x0011f0
 
 	// 0x00410930  (clientmgr.h declares it on CClientMgr)
@@ -185,7 +197,11 @@ class CClientShell
 public:
 	void**           m_pVtable00;                 // 0x000
 	void**           m_pVtable04;                 // 0x004
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0xa0];
+#else
 	uint8            m_pad_08[0x78 - 0x08];
+#endif
 	CClientMgrView*  m_pClientMgr;                // 0x078
 
 	// 0x00414860 / 0x004148a0
@@ -205,9 +221,17 @@ public:
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x80];
+#else
 	uint8  m_pad_00[0x44];
+#endif
 	int    m_bInited;                                            // 0x044  0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0xc4];
+#else
 	uint8  m_pad_48[0xbc - 0x48];
+#endif
 	void   (*FlipScreen)(uint32 dwFlags);                        // 0x0bc  0x004b4414
 };
 extern RenderStruct g_RenderStruct;                                  // 0x004b4358
@@ -227,7 +251,11 @@ extern void  (*g_pRenderDestroyWorld)(void* pRenderWorld);           // 0x004b43
 class RenderStructView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x188];
+#else
 	uint8  m_pad_00[0xdc];
+#endif
 	LTBOOL (*OptimizeSurface)(void* pRenderData, HLTCOLOR hTransColor);  // 0x0dc
 };
 // The pointer itself is cissurf.cpp's RenderStructQ40C* (declared, not

@@ -123,10 +123,18 @@ class ICommonMathQ404;
 class CClientObject
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x140];
+#else
 	uint8    m_pad_00[0xbc];
+#endif
 	char     m_ObjectType;                   // 0x0bc
 	uint8    m_BlockingPriority;             // 0x0bd
+#ifdef NOLFSRC_64
+	uint8 m_pad_be[0x116];
+#else
 	uint8    m_pad_be[0x18c - 0xbe];
+#endif
 	LTVector m_Pos;                          // 0x18c
 };
 typedef CClientObject* HOBJECT;
@@ -136,13 +144,29 @@ typedef CClientObject* HLOCALOBJ;
 class CClientMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x94];
+#else
 	uint8              m_pad_00[0x6c];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_World[0x8ec];
+#else
 	uint8              m_World[0x774 - 0x6c];              // 0x06c
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_SoundMgr[0x8];
+#else
 	uint8              m_SoundMgr[4];                      // 0x774
+#endif
 	// 0x00404c81 `mov 0x21b0(%edi)` is the only CClientMgr field past
 	// m_SoundMgr this file reads, so everything between is padding.
 	// (clientmgr3.cpp names +0x21b0 m_pMusicMgr.)
+#ifdef NOLFSRC_64
+	uint8 m_pad_778[0x2090];
+#else
 	uint8              m_pad_778[0x21b0 - 0x778];
+#endif
 	CCmgMusicMgrQ404*  m_pMusicMgr;                        // 0x21b0
 };
 
@@ -154,7 +178,11 @@ struct WMMoveState
 	uint32          m_nUnknown0C;            // 0x0c
 	uint32          m_pPushList;             // 0x10
 	uint32          m_nPushCount;            // 0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x5c];
+#else
 	uint8           m_pad_18[0x64 - 0x18];
+#endif
 	uint32          m_nUnknown64;            // 0x64
 };
 
@@ -238,7 +266,11 @@ public:
 	LTRESULT GetPointStatus(LTVector* pPoint);                    // slot 15
 	LTRESULT GetPointShade(LTVector* pPoint, LTVector* pColor);   // slot 16
 	LTRESULT GetPolyTextureFlags(uint32 hPoly, uint32* pFlags);    // slot 17
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8       m_pad_00[0x10];
+#endif
 	CClientMgr* m_pClientMgr;                // 0x10
 };
 
@@ -347,21 +379,33 @@ public:
 class CFileTreeQ4055
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8           m_pad_00[0x04];
+#endif
 	IWorldBspQ4055* m_pList;                 // 0x04
 };
 
 class CSurfaceQ4055
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x54];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	uint16 m_nTextureFlags;                  // 0x3c
 };
 
 class WorldPolyQ4055
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8          m_pad_00[0x28];
+#endif
 	CSurfaceQ4055* m_pSurface;               // 0x28
 };
 
@@ -763,7 +807,11 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x680];
+#else
 	uint8                  m_pad_20[0x360 - 0x20];
+#endif
 	LVideoMgrQ404*         m_pVideoMgr;      // 0x360
 	CUnknown3b0Q404*       m_p364;           // 0x364
 	CUnknown3b8Q404*       m_p368;           // 0x368
@@ -777,7 +825,11 @@ public:
 	CUnknown3b0Q404        m_Unknown3b0;     // 0x3b0
 	CUnknown3b8Q404        m_Unknown3b8;     // 0x3b8
 	CClientMgr*            m_pClientMgr;     // 0x3c0
+#ifdef NOLFSRC_64
+	size_t                 m_hVideo;         // 0x3c4
+#else
 	uint32                 m_hVideo;         // 0x3c4
+#endif
 };                                           //      = 0x3c8
 
 // 0x00408510 (name ours) -- __cdecl (CLTClient*), and all it does is store a
@@ -971,7 +1023,11 @@ void ci_OffsetGlobalLightScaleQ404(LTVector* pOffset)
 class SharedTextureQ3
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x56];
+#else
 	uint8  m_pad_00[0x32];
+#endif
 	uint16 m_nRefCount : 15;                 // 0x32
 	uint16 m_bMarked   : 1;                  // 0x32 bit 15
 };
@@ -995,7 +1051,11 @@ struct LTLinkQ3
 class CClientMgrTexViewQ3
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x500];
+#else
 	uint8    m_pad_00[0x420];
+#endif
 	LTLinkQ3 m_ObjectListHead;               // 0x420
 };
 

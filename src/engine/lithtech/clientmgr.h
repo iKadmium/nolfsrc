@@ -47,12 +47,24 @@ public:
 	// dropping its pointer.
 	virtual void Disconnect(int nReason)=0;  // vtable 0x00
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8  m_pad_04[0x18 - 0x04];
+#endif
 	float  m_fGameTime;                      // 0x018  GetGameTime
 	float  m_fFrameTime;                     // 0x01c  GetGameFrameTime
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x1c];
+#else
 	uint8  m_pad_20[0x38 - 0x20];
+#endif
 	uint16 m_nLocalID;                       // 0x038  GetLocalClientID
+#ifdef NOLFSRC_64
+	uint8 m_pad_3a[0x7a];
+#else
 	uint8  m_pad_3a[0x84 - 0x3a];
+#endif
 	int    m_nGameMode;                      // 0x084  GetGameMode
 };
 
@@ -67,12 +79,24 @@ public:
 class CClientInput
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x10];
+#endif
 	void     (*PlayJoystickEffect)(CClientInput* pInput, char* pEffectName,
 	                               float x, float y);                      // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x20];
+#else
 	uint8 m_pad_14[0x24 - 0x14];
+#endif
 	LTBOOL   (*EnableDevice)(CClientInput* pInput, char* strDeviceName);   // 0x24
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0x18];
+#else
 	uint8 m_pad_28[0x34 - 0x28];
+#endif
 	DeviceBinding* (*GetDeviceBindings)(uint32 nDevice);                   // 0x34
 	void     (*FreeDeviceBindings)(DeviceBinding* pBindings);              // 0x38
 	LTBOOL   (*StartDeviceTrack)(CClientInput* pInput, uint32 nDevices,
@@ -140,8 +164,16 @@ public:
 class CClientMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x94];
+#else
 	uint8              m_pad_00[0x6c];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_World[0x60c];
+#else
 	uint8              m_World[0x508 - 0x6c];  // 0x06c  the client's world,
+#endif
 	                                           //        passed whole to the
 	                                           //        intersector and to the
 	                                           //        physics mover
@@ -151,7 +183,11 @@ public:
 	// The same CNetMgr the server has, as a sub-object rather than behind a
 	// pointer: the service-list calls are a thiscall on g_pClientMgr+0x50c.
 	CNetMgr            m_NetMgr;              // 0x50c
+#ifdef NOLFSRC_64
+	uint8 m_pad_610[0x18];
+#else
 	uint8              m_pad_610[0x61c - (0x50c + 0x104)];
+#endif
 	// The game DLL's own interface, called back into from the middle of the
 	// engine's work: ci_PlaySound reports every sound it starts.
 	IClientShell*      m_pClientShell;        // 0x61c
@@ -163,16 +199,32 @@ public:
 	// PauseSounds and ResumeSounds — counted across iltsoundmgr.h, whose
 	// ILTClientSoundMgr continues ILTSoundMgr's vtable. Its own layout is not
 	// known yet, so only the vptr is modelled.
+#ifdef NOLFSRC_64
+	uint8 m_SoundMgr[0xc];
+#else
 	uint8              m_SoundMgr[4];         // 0x774
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_778[0xd08];
+#else
 	uint8              m_pad_778[0xf84 - 0x778];
+#endif
 	// The music manager is another sub-object. NOLF1's ILTDirectMusicMgr does
 	// not share the NOLF2-era iltdirectmusic.h's vtable order, so only the
 	// vptr is modelled here too.
 	uint8              m_MusicMgr[4];         // 0xf84  see CClientMusicMgr
+#ifdef NOLFSRC_64
+	uint8 m_pad_f88[0x27c];
+#else
 	uint8              m_pad_f88[0x11a0 - 0xf88];
+#endif
 	SkyDef             m_SkyDef;              // 0x11a0  forty-eight bytes, copied
 	                                          //         out whole by GetSkyDef
+#ifdef NOLFSRC_64
+	uint8 m_pad_11d0[0x148];
+#else
 	uint8              m_pad_11d0[0x12ac - (0x11a0 + 48)];
+#endif
 	// Two rows of command state - the index that follows leaves room for
 	// exactly two - with the live row selected by that index.
 	char               m_CommandOn[2][MAX_COMMANDS];  // 0x12ac
@@ -260,13 +312,21 @@ extern CSurfaceQ40C g_ScreenSurface;         // 0x004b1620
 class CClientObject
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x110];
+#else
 	uint8    m_pad_00[0x90];
+#endif
 	uint32   m_UserFlags;                    // 0x090
 	uint8    m_ColorR;                       // 0x094  the four colour bytes,
 	uint8    m_ColorG;                       // 0x095  each a 0-255 scaling of
 	uint8    m_ColorB;                       // 0x096  the float the interface
 	uint8    m_ColorA;                       // 0x097  takes
+#ifdef NOLFSRC_64
+	uint8 m_pad_98[0x8];
+#else
 	uint8    m_pad_98[0x9c - 0x98];
+#endif
 	LTRotation m_Rotation;                   // 0x09c  four words, copied out whole
 	LTVector m_Scale;                        // 0x0ac
 	// The server object this one mirrors, or 0xffff for a client-side object.
@@ -278,13 +338,29 @@ public:
 	void*    m_pUserData;                    // 0x0c0  the game's, untouched
 	LTVector m_Velocity;                     // 0x0c4
 	LTVector m_Acceleration;                 // 0x0d0
+#ifdef NOLFSRC_64
+	uint8 m_pad_dc[0x68];
+#else
 	uint8    m_pad_dc[0x120 - 0xdc];
+#endif
 	uint32   m_ChangeFlags;                  // 0x120  same bits the server uses
+#ifdef NOLFSRC_64
+	uint8 m_pad_124[0x7c];
+#else
 	uint8    m_pad_124[0x180 - 0x124];
+#endif
 	uint16   m_ClientFlags;                  // 0x180
+#ifdef NOLFSRC_64
+	uint8 m_pad_182[0xe];
+#else
 	uint8    m_pad_182[0x18c - 0x182];
+#endif
 	LTVector m_Pos;                          // 0x18c
+#ifdef NOLFSRC_64
+	uint8 m_pad_198[0x28];
+#else
 	uint8    m_pad_198[0x1bc - 0x198];
+#endif
 	HPOLY    m_hClipPoly;                    // 0x1bc  ClipSprite's only effect
 };
 
@@ -320,7 +396,11 @@ public:
 class CClientLight
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x278];
+#else
 	uint8   m_pad_00[0x1a8];
+#endif
 	LTFLOAT m_fLightRadius;                  // 0x1a8
 };
 
@@ -405,7 +485,11 @@ public:
 class CClientParticleSystem
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x278];
+#else
 	uint8       m_pad_00[0x1a8];
+#endif
 	// A node embedded in the system itself, handed out as the list's end
 	// marker rather than as a particle of its own. Its own m_pNext, at
 	// 0x1c8, is the head of the list - and the bank pointer that follows it
@@ -437,7 +521,11 @@ public:
 class PanInfo
 {
 public:
+#ifdef NOLFSRC_64
+	size_t  m_nUnknown00;                    // 0x00  (really a pointer)
+#else
 	uint32  m_nUnknown00;                    // 0x00
+#endif
 	LTFLOAT m_xOffset;                       // 0x04
 	LTFLOAT m_zOffset;                       // 0x08
 	LTFLOAT m_xScale;                        // 0x0c
@@ -454,7 +542,11 @@ class CIBlitRequest;
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x78];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	int    m_Width;                          // 0x03c  0x004b4394
 	int    m_Height;                         // 0x040  0x004b4398
 	union
@@ -462,24 +554,48 @@ public:
 	uint32 m_nCanOptimizeSurfaces;           // 0x044
 	int    m_bInited;                        // 0x044  0x004b439c, clientrender.cpp's name
 	};
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0x54];
+#else
 	uint8  m_pad_48[0x84 - 0x48];
+#endif
 	void   (*ClearScreen)(LTRect* pRect, uint32 dwFlags);                // 0x084  0x004b43dc
 	void   (*Start3D)();                                                 // 0x088  0x004b43e0
 	void   (*End3D)();                                                   // 0x08c  0x004b43e4
 	LTBOOL (*IsIn3D)();                                                  // 0x090  0x004b43e8
 	void   (*StartOptimized2D)();                                        // 0x094  0x004b43ec
 	void   (*EndOptimized2D)();                                          // 0x098  0x004b43f0
+#ifdef NOLFSRC_64
+	uint8 m_pad_9c[0x8];
+#else
 	uint8  m_pad_9c[0xa0 - 0x9c];
+#endif
 	LTBOOL (*SetOptimized2DBlend)(LTSurfaceBlend blend);                 // 0x0a0  0x004b43f8
+#ifdef NOLFSRC_64
+	uint8 m_pad_a4[0x8];
+#else
 	uint8  m_pad_a4[0xa8 - 0xa4];
+#endif
 	LTBOOL (*SetOptimized2DColor)(HLTCOLOR hColor);                      // 0x0a8  0x004b4400
+#ifdef NOLFSRC_64
+	uint8 m_pad_ac[0x60];
+#else
 	uint8  m_pad_ac[0xdc - 0xac];
+#endif
 	LTBOOL (*OptimizeSurface)(void* pRenderData, HLTCOLOR hTransColor);  // 0x0dc
 	void   (*UnoptimizeSurface)(void* pRenderData);                      // 0x0e0
+#ifdef NOLFSRC_64
+	uint8 m_pad_e4[0x10];
+#else
 	uint8  m_pad_e4[0xec - 0xe4];
+#endif
 	void   (*BlitToScreen)(CIBlitRequest* pRequest);                     // 0x0ec  0x004b4444
 	LTBOOL (*WarpToScreen)(CIBlitRequest* pRequest);                     // 0x0f0  0x004b4448
+#ifdef NOLFSRC_64
+	uint8 m_pad_f4[0x20];
+#else
 	uint8  m_pad_f4[0x108 - 0xf4];
+#endif
 	PanInfo m_GlobalPanInfo[2];                                          // 0x108  0x004b4460
 };
 
@@ -490,7 +606,11 @@ class RenderStructQ40C : public RenderStruct
 class CSurface
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0xc];
+#endif
 	void*  m_pRenderData;                    // 0x00c  the renderer's, opaque
 	uint32 m_nWidth;                         // 0x010
 	uint32 m_nHeight;                        // 0x014

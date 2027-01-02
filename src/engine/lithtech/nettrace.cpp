@@ -841,9 +841,17 @@ class CMsgWriteQ18
 public:
 	virtual void _v00();
 
+#ifdef NOLFSRC_64
+	size_t                   m_Unknown04;        // +0x04  (really a pointer)
+#else
 	uint32                   m_Unknown04;        // +0x04
+#endif
 	class CServerMessageQ18* m_pOwner;           // +0x08 (+0x10 in the message)
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x30];
+#else
 	uint8                    m_pad_0c[0x2c - 0x0c];
+#endif
 };
 
 class CServerMessageQ18 : public CAbstractIOQ18
@@ -860,7 +868,11 @@ public:
 	uint16                        m_Unknown3a;   // +0x3a
 	void*                         m_pConnection; // +0x3c
 	uint32                        m_MsgFlags;    // +0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8                         m_pad_44[0x50 - 0x44];
+#endif
 	CMoArray<uint8, DefaultCache> m_PacketData;  // +0x50 .. +0x64
 };
 

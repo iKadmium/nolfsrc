@@ -205,7 +205,11 @@ public:
 	// last sweep" mark; the name is by address because nothing here proves
 	// more than that.
 	uint32 m_nUnknown40;                     // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x64];
+#else
 	uint8  m_pad_44[0x88 - 0x44];
+#endif
 	uint32 m_nInstances;                     // 0x88
 	LTLink m_Instances;                      // 0x8c
 	// 0x98 — this sample's place on the manager's list at 0x2a8.  0x00480ae7
@@ -247,7 +251,11 @@ public:
 public:
 	uint32 m_Type;                           // 0x04
 	CSoundDataRef* m_pData;                  // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x8];
+#else
 	uint8  m_pad_0c[0x10 - 0x0c];
+#endif
 	// 0x10 — bit 4 (0x10) is the game-owns-this-handle bit: Term
 	// (0x004800b9) reports a sound that still has it as an unfreed handle,
 	// 0x00481ca0 spares such a sound, and 0x00481cce releases the rest.  Bit 9
@@ -270,7 +278,11 @@ public:
 	// 0x40 — bit 2 (0x04) is "stopped", which is what IsSoundDone reports on;
 	// bit 1 (0x02) is tested by the sort and by CSoundInstance::Hold.
 	uint32 m_StateFlags;                     // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x28];
+#else
 	uint8  m_pad_44[0x58 - 0x44];
+#endif
 	// 0x58 — this sound's own index in the manager's table at 0x324.
 	// ReleaseSound reads it at 0x00480bdc to know which slot to fill in with
 	// the last one, then writes the moved sound's new index back at
@@ -571,12 +583,20 @@ public:
 	Sound3DProviderInternal m_3DProvider;     // 0x13c  (0x118 bytes)
 	uint8  m_nNum3DVoices;                    // 0x254  how many were opened
 	uint8  m_nNum3DVoicesWanted;              // 0x255  how many were asked for
+#ifdef NOLFSRC_64
+	uint8 m_pad_256[0x6];
+#else
 	uint8  m_pad_256[0x258 - 0x256];
+#endif
 	SoundVoice* m_p3DVoices;                  // 0x258
 	LTList m_3DVoiceList;                     // 0x25c  count 0x25c, head 0x260
 	uint8  m_nNumSWVoices;                    // 0x26c
 	uint8  m_nNumSWVoicesWanted;              // 0x26d
+#ifdef NOLFSRC_64
+	uint8 m_pad_26e[0x6];
+#else
 	uint8  m_pad_26e[0x270 - 0x26e];
+#endif
 	SoundVoice* m_pSWVoices;                  // 0x270
 	LTList m_SWVoiceList;                     // 0x274  count 0x274, head 0x278
 	ObjectBankView m_SoundDataBank;           // 0x284  (0x24 bytes)
@@ -612,7 +632,11 @@ public:
 	// Init and Update zero it (0x004810b1), Update bumps it per such sound
 	// (0x00481342).
 	uint8  m_nSoundsPlaying;                  // 0x77c
+#ifdef NOLFSRC_64
+	uint8 m_pad_77d[0x7];
+#else
 	uint8  m_pad_77d[0x780 - 0x77d];
+#endif
 	// 0x780 -- the sound manager's own message (clientmgr3.cpp's
 	// CCmgServerMessage); see CSoundMgrMsgRef above.  Update reaches the
 	// same object as a packet.h CPacket (same m_DataLen/m_Pos/m_Data
@@ -706,7 +730,11 @@ __declspec(dllimport) void   __stdcall AIL_set_3D_orientation(void* hObj,
 // written that way.
 struct CSoundFileRecRef
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	char* m_pFilename;                      // 0x1c
 };
 
@@ -2137,7 +2165,11 @@ public:
 public:
 	uint32         m_Type;                   // 0x04
 	CSoundDataRef* m_pData;                  // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x8];
+#else
 	uint8          m_pad_0c[0x10 - 0x0c];
+#endif
 	uint32         m_Flags10;                // 0x10
 	uint32         m_nTableSlot;             // 0x14
 	uint8          m_pad_18[0x24 - 0x18];
@@ -2149,7 +2181,11 @@ public:
 	void*          m_hSample;                // 0x44
 	void*          m_h3DSample;              // 0x48
 	void*          m_hStream;                // 0x4c
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0xc];
+#else
 	uint8          m_pad_50[0x58 - 0x50];
+#endif
 	uint32         m_nMgrIndex;              // 0x58
 };
 

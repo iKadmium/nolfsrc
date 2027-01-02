@@ -154,7 +154,11 @@ void* k_operator_new(unsigned int n);            // 0x004290b0  operator new
 class ILTClientSoundMgrK
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x128];
+#else
 	uint8 m_pad_00[0x124];
+#endif
 	void* m_pSoundSys;                       // 0x124
 	uint8 m_pad_128[0x130 - 0x128];
 	void* m_hDigDriver;                      // 0x130  (name ours)
@@ -171,11 +175,23 @@ HWND dsi_GetMainWindow();                        // 0x0042e740  clientdsi.cpp
 class TextureDataK
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 	uint32 m_Flags;                          // 0x18   bit 0x40 = TDFLAG_TEXMOD
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c[0xc0];
+#else
 	uint8  m_pad_1c[0xc4 - 0x1c];
+#endif
 	uint32 m_FlagsC4;                        // 0xc4   bit 0x04 (name ours)
+#ifdef NOLFSRC_64
+	uint8 m_pad_c8[0x14];
+#else
 	uint8  m_pad_c8[0xd4 - 0xc8];
+#endif
 	void*  m_pPixels;                        // 0xd4   (name ours; 0x0040258e)
 	uint32 m_nPitch;                         // 0xd8   (name ours; 0x00402588)
 };
@@ -231,7 +247,11 @@ public:
 	LTLinkK       m_Link;                    // 0x10
 	uint32        m_Unknown1c[2];            // 0x1c, 0x20
 	void*         m_pFileRef;                // 0x24
+#ifdef NOLFSRC_64
+	size_t        m_Unknown28;               // 0x28  (really a pointer)
+#else
 	uint32        m_Unknown28;               // 0x28
+#endif
 	uint32        m_Unknown2c;               // 0x2c
 	uint16        m_nFrameCode;              // 0x30
 	uint16        m_nRefCount : 15;          // 0x32
@@ -273,11 +293,19 @@ void tex_FreeTextureDataForK(SharedTextureK* pTexture);
 // this file's three call sites -- against exactly that slot.
 struct RenderStructK
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x78];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	int    m_Width;                          // 0x3c  -> 0x004b4394
 	int    m_Height;                         // 0x40  -> 0x004b4398
 	int    m_bInited;                        // 0x44  -> 0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0xbc];
+#else
 	uint8  m_pad_48[0xb8 - 0x48];
+#endif
 	void*  (*GetHook)(char* pName);          // 0xb8  -> 0x004b4410
 };
 

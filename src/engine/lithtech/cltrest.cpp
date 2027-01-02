@@ -112,7 +112,11 @@ class ILTStream;
 class ConsoleStateView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x90];
+#else
 	uint8 m_pad_00[0x4c];
+#endif
 };
 
 // servermgr.h's LTCommandVar: m_pStringVal at 0x14, m_FloatVal at 0x18 --
@@ -121,7 +125,11 @@ public:
 class LTCommandVarView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x14];
+#endif
 	char*  m_pStringVal;                     // 0x14
 	float  m_FloatVal;                       // 0x18
 };
@@ -203,7 +211,11 @@ public:
 class LAlloc
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_vptr[0x8];
+#else
 	uint8 m_vptr[4];
+#endif
 };
 
 extern LAlloc g_DefAlloc;                    // 0x004b4e88
@@ -249,7 +261,11 @@ public:
 		return SetSize(size);
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_vptr[0x8];
+#else
 	uint8  m_vptr[4];                        // 0x00
+#endif
 	uint8* m_pArray;                         // 0x04
 	uint32 m_nElements;                      // 0x08
 	// collection.h's DefaultCache, as a MEMBER with its own inline
@@ -320,7 +336,11 @@ public:
 	uint16         m_Unknown3a;              // 0x3a
 	uint8          m_pad_3c[0x40 - 0x3c];
 	uint32         m_MsgFlags;               // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x10];
+#else
 	uint8          m_pad_44[0x50 - 0x44];
+#endif
 	CMsgArray      m_Data;                   // 0x50 .. 0x60
 };
 
@@ -390,24 +410,40 @@ public:
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x800];
+#else
 	uint8              m_pad_0000[0x60c];
+#endif
 	// 0x60c = m_NetMgr (0x50c, clientmgr.h) + CNetMgr::m_pMainDriver
 	// (0x100, servermgr.h:1263).  The four query slots call 0x20/0x24/
 	// 0x28/0x2c through it, which is CBaseDriver's query block.
 	CBaseDriverView*   m_pMainDriver;        // 0x60c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0610[0x11e4];
+#else
 	uint8              m_pad_0610[0x1258 - 0x610];
+#endif
 	// The two clocks, read as floats (`flds`) off the GLOBAL g_pClientMgr.
 	// iltcsbase.h declares GetTime then GetFrameTime, so slot 53 (+0x125c)
 	// is the game clock and slot 54 (+0x1258) the frame delta.
 	float              m_FrameTime;          // 0x1258
 	float              m_Time;               // 0x125c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1260[0xc];
+#else
 	uint8              m_pad_1260[0x1268 - 0x1260];
+#endif
 	// The SERVER's console variables, mirrored into the client manager.  A
 	// different object from the client's own (0x004b2f00): the shipped code
 	// reaches it with `add $0x1268,%eax`, an ADD on the loaded manager
 	// pointer, which is `&m_pClientMgr->m_ServerConsoleState`.
 	ConsoleStateView   m_ServerConsoleState; // 0x1268
+#ifdef NOLFSRC_64
+	uint8 m_pad_12b4[0x298];
+#else
 	uint8              m_pad_12b4[0x1534 - (0x1268 + 0x4c)];
+#endif
 	CFileMgrView*      m_pFileMgr;           // 0x1534
 
 	// 0x004113e0 -- __thiscall, no arguments, returns the message container
@@ -446,7 +482,11 @@ extern CClientMgrView* g_pClientMgr;         // 0x004b17e0
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x208];
+#else
 	uint8    m_pad_000[0x130];
+#endif
 	LTVector m_GlobalLightDir;               // 0x130  0x004b4488
 	LTVector m_GlobalLightColor;             // 0x13c  0x004b4494
 	uint32   m_Unknown148;                   // 0x148  0x004b44a0
@@ -489,9 +529,17 @@ public:
 	LTRESULT      GetQueryResults(NetSession*& pListHead);            // slot 108
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x20];
+#else
 	uint8           m_pad_0000[0x10];
+#endif
 	ILTModel*       m_pModelLT;              // 0x010
+#ifdef NOLFSRC_64
+	uint8 m_pad_0014[0x758];
+#else
 	uint8           m_pad_0014[0x3c0 - 0x14];
+#endif
 	CClientMgrView* m_pClientMgr;            // 0x3c0
 };
 

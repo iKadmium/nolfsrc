@@ -804,7 +804,11 @@ struct CSurfaceQ40E
 // cissurf.cpp's RenderStructQ40C, the slots reached here.
 struct RenderStructQ40E
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x178];
+#else
 	uint8   m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);                       // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);                     // 0x0d8
 	LTBOOL (*OptimizeSurface)(void* pRenderData, HLTCOLORQ40E h);   // 0x0dc
@@ -823,7 +827,11 @@ public:
 
 	uint32 m_nBitDepth;                      // 0x04
 	uint32 m_Masks[4];                       // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x24];
+#else
 	uint8  m_pad_18[0x38 - 0x18];
+#endif
 };
 
 // 0x58 bytes, constructor 0x0045f340 (out of line, so declared only).
@@ -848,7 +856,11 @@ public:
 
 struct CClientMgrQ40E
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1e81];
+#else
 	uint8        m_pad_00[0x1618];
+#endif
 	CBlitterQ40E m_Blitter;                  // 0x1618
 };
 

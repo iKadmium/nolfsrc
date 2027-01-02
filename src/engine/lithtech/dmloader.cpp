@@ -87,7 +87,11 @@ typedef long DMHRESULT;
 struct DMGUID { uint32 m_Data[4]; };
 
 // 24 bytes, the size the loader reserves between 0x0c and 0x24.
+#ifdef NOLFSRC_64
+struct DMCRITICAL_SECTION { void* m_Data[5]; };
+#else
 struct DMCRITICAL_SECTION { uint8 m_Data[24]; };
+#endif
 
 struct DMLARGE_INTEGER  { uint32 LowPart; int32 HighPart; };
 struct DMULARGE_INTEGER { uint32 LowPart; int32 HighPart; };

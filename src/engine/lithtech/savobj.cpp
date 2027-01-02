@@ -82,7 +82,11 @@ public:
 class SavClient
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x424];
+#else
 	uint8  m_pad_000[0x3c0];
+#endif
 	uint32 m_ClientFlags;                    // 0x3c0  servermgr.h's name
 	char*  m_pName;                          // 0x3c4  servermgr.h's name
 };
@@ -110,11 +114,19 @@ public:
 	SavLink      m_Links;                    // 0x00
 	void*        m_hIdentifier;              // 0x0c
 	float        m_NextUpdate;               // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0xc];
+#else
 	uint8        m_pad_14[0x1c - 0x14];
+#endif
 	SavClient*   m_pOwningClient;            // 0x1c
 	SavBaseClass* m_pBaseClass;              // 0x20
 	SavClassDef* m_pClass;                   // 0x24
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0x8];
+#else
 	uint8        m_pad_28[0x2c - 0x28];
+#endif
 	CPacket*     m_pSaveData;                // 0x2c  (name ours)
 	void*        m_hFiles[3];                // 0x30  (name ours; see above)
 };
@@ -124,7 +136,11 @@ public:
 class SavWorldBsp
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 	char  m_Name[0xc4 - 0x04];               // 0x04
 };
 
@@ -137,7 +153,11 @@ public:
 class SavObject
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x108];
+#else
 	uint8       m_pad_000[0x088];
+#endif
 	uint32      m_Flags;                     // 0x088
 	uint32      m_Flags2;                    // 0x08c
 	uint32      m_UserFlags;                 // 0x090
@@ -158,9 +178,17 @@ public:
 	float       m_FrictionCoefficient;       // 0x0dc
 	float       m_Mass;                      // 0x0e0
 	float       m_ForceIgnoreLimitSqr;       // 0x0e4
+#ifdef NOLFSRC_64
+	uint8 m_pad_0e8[0x5c];
+#else
 	uint8       m_pad_0e8[0x120 - 0x0e8];
+#endif
 	uint32      m_ChangeFlags;               // 0x120
+#ifdef NOLFSRC_64
+	uint8 m_pad_124[0x84];
+#else
 	uint8       m_pad_124[0x188 - 0x124];
+#endif
 	SavObjData* m_pSData;                    // 0x188
 	float       m_Pos[3];                    // 0x18c
 	float       m_Dims[3];                   // 0x198
@@ -183,16 +211,28 @@ public:
 class SavFileMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x80];
+#else
 	uint8 m_pad_00[0x48];
+#endif
 };
 
 // servermgr.h's ConsoleState, embedded at 0xa74 (saveio.cpp's copy).
 class SavConsoleState
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x78];
+#else
 	uint8 m_pad_00[0x3c];
+#endif
 	void* m_hVarHash;                        // 0x3c  (manager +0xab0)
+#ifdef NOLFSRC_64
+	uint8 m_pad_40[0x10];
+#else
 	uint8 m_pad_40[0x4c - 0x40];
+#endif
 };
 
 // servermgr.h's CServerMgr, at the offsets these two reach. m_SkyObjects is
@@ -201,15 +241,39 @@ public:
 class SavServerMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x4d0];
+#else
 	uint8            m_pad_000[0x390];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_Unknown390[0x8];
+#else
 	uint8            m_Unknown390[4];        // 0x390  the object manager
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_394[0x6e8];
+#else
 	uint8            m_pad_394[0x804 - 0x394];
+#endif
 	void*            m_pClassMgr;            // 0x804
+#ifdef NOLFSRC_64
+	uint8 m_pad_808[0x8];
+#else
 	uint8            m_pad_808[4];
+#endif
 	void*            m_ClassMgrFirst;        // 0x80c
+#ifdef NOLFSRC_64
+	uint8 m_pad_810[0x210];
+#else
 	uint8            m_pad_810[0x95c - 0x810];
+#endif
 	uint16           m_SkyObjects[30];       // 0x95c
+#ifdef NOLFSRC_64
+	uint8 m_pad_998[0xe4];
+#else
 	uint8            m_pad_998[0xa2c - 0x998];
+#endif
 	SavFileMgr       m_FileMgr;              // 0xa2c
 	SavConsoleState  m_ConsoleState;         // 0xa74
 };
@@ -619,7 +683,11 @@ public:
 	void*       m_Unknown28;                 // 0x28
 	CMessageRef m_SaveData;                  // 0x2c
 	void*       m_hFiles[3];                 // 0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0x24];
+#else
 	uint8       m_pad_3c[0x50 - 0x3c];
+#endif
 	uint16      m_ClientChangeFlags;         // 0x50
 	uint16      m_NetFlags;                  // 0x52
 };

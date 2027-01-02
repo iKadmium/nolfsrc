@@ -257,7 +257,11 @@ public:
 	uint32 m_Unknown40;                      // 0x40
 	void*  m_pSampleData;                    // 0x44  sndinst2.cpp
 	uint32 m_Unknown48;                      // 0x48
+#ifdef NOLFSRC_64
+	size_t m_Unknown4c;                      // 0x4c  (really a pointer)
+#else
 	uint32 m_Unknown4c;                      // 0x4c
+#endif
 	// 0x50 — the decompressed shadow of a compressed sample (sndinst2.cpp,
 	// 0x0047cec0 allocates it out of the manager's bank).
 	CSoundDataView* m_pDecompressed;         // 0x50
@@ -266,7 +270,11 @@ public:
 	uint32 m_Unknown5c;                      // 0x5c
 	uint32 m_Unknown60;                      // 0x60
 	// 0x64..0x87 — one `rep stos` of nine dwords (0x0047c672..0x0047c680).
+#ifdef NOLFSRC_64
+	uint8 m_Unknown64[0x30];
+#else
 	uint8  m_Unknown64[0x88 - 0x64];
+#endif
 	// 0x88/0x8c — an LTList, count first: AddInstance at 0x0047d050 is
 	// ltlink.h's dl_AddTail expanded (m_pData stored first, the head's
 	// m_pPrev taken as the insertion point, the count bumped last) and
@@ -360,7 +368,11 @@ extern "C" int __cdecl _stricmp(const char* a, const char* b);
 class CSoundDataBankSI
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	void* m_FreeListHead;                    // 0x1c
 
 	// object_bank.h's Free: the explicit destructor (`push $0; call
@@ -396,9 +408,17 @@ public:
 	                                     uint32* pIndex);          // +0x70
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x2c8];
+#else
 	uint8            m_pad_04[0x284 - 0x04];
+#endif
 	CSoundDataBankSI m_SoundDataBank;        // 0x284
+#ifdef NOLFSRC_64
+	uint8 m_pad_2a4[0x9e8];
+#else
 	uint8            m_pad_2a4[0x7ec - 0x2a4];
+#endif
 	uint32           m_bReverbB;             // 0x7ec  clientsound.h
 
 	// clientsoundmgr.cpp's non-virtual voice members, by its names.
@@ -970,7 +990,11 @@ void tbl_EnsureSize(void* pClientMgr, uint16 nID);
 struct CClientSlotSI
 {
 	uint8  m_nType;                          // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_01[0x7];
+#else
 	uint8  m_pad_01[3];
+#endif
 	void*  m_pData;                          // 0x04
 };
 

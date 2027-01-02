@@ -485,7 +485,11 @@ public:
 
 	CWorldItem18Q43C(uint8 bInit = 0) { Init(bInit); }
 
+#ifdef NOLFSRC_64
+	size_t               m_a;                // +0x00  (really a pointer)
+#else
 	uint32               m_a;                // +0x00
+#endif
 	CWorldItem18Q43C*    m_Sides[2];         // +0x04 +0x08
 	CWorldItem18LinkQ43C m_head;             // +0x0c
 	uint16               m_x;                // +0x14
@@ -644,7 +648,11 @@ public:
 	LTVector m_ve8;                          // +0xe8
 	void*    m_pf4;                          // +0xf4
 	uint16   m_nf8;                          // +0xf8
+#ifdef NOLFSRC_64
+	uint8 m_pad_fa[0x6];
+#else
 	uint8    m_pad_fa[0xfc - 0xfa];
+#endif
 	void*    m_pfc;                          // +0xfc
 	uint32   m_n100;                         // +0x100
 	void*    m_p104;                         // +0x104

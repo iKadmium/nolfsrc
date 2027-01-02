@@ -112,7 +112,11 @@
 class CClientMgrCursorView3
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1618];
+#else
 	uint8      m_pad_00[0x1614];
+#endif
 	ILTCursor* m_pCursor;                                  // 0x1614
 };
 
@@ -172,7 +176,11 @@ LTRESULT CClientCursorProxy3::LoadCursorBitmapResource(const char* pName,
 class CLTMessageView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8  m_pad_00[0x1c];
+#endif
 	uint32 m_MessageID;                                    // 0x1c
 };
 
@@ -201,7 +209,11 @@ public:
 	LTRESULT      ResetModelAnimation(HLOCALOBJ hObj);     // 0x00407730
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8                 m_pad_00[0x10];
+#endif
 	// iltcsbase.h's aggregate pointers sit at +0x08..+0x1c after the vptr
 	// and the four-byte embedded ILTMath: m_pCommonLT, m_pPhysicsLT,
 	// m_pModelLT, m_pTransformLT, m_pLightAnimLT, m_pSoundMgr.  ltnew2.cpp
@@ -209,7 +221,11 @@ public:
 	// +0x10 is m_pModelLT -- and the two slots this body calls, 0x28 and
 	// 0x44, are iltmodel.h's GetMainTracker and ResetAnim.
 	ILTModel*             m_pModelLT;                      // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x758];
+#else
 	uint8                  m_pad_14[0x3c0 - 0x14];
+#endif
 	// A POINTER, not an embedded object: the shipped code is
 	// `mov 0x3c0(%ecx),%ecx`, which loads the member.  An embedded object
 	// would be `lea 0x3c0(%ecx),%ecx`.
@@ -307,7 +323,11 @@ LTRESULT CLTClientView3::ResetModelAnimation(HLOCALOBJ hObj)
 class CSurfaceView3
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x0c];
+#endif
 	void*  m_pRenderData;                                  // 0x0c
 };
 
@@ -429,13 +449,25 @@ public:
 class SUnknown460D80
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8                 m_pad_00[0x28];
+#endif
 	float                 m_fUnknown28;                    // 0x28
 	uint32                m_Unknown2c;                     // 0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_30[0x20];
+#else
 	uint8                 m_pad_30[0x44 - 0x30];
+#endif
 	LTLink                m_Link44;                        // 0x44
 	LTLink                m_Link50;                        // 0x50
+#ifdef NOLFSRC_64
+	uint8 m_pad_5c[0x28];
+#else
 	uint8                 m_pad_5c[0x78 - 0x5c];
+#endif
 	SUnknown460D80Owner*  m_pOwner78;                      // 0x78
 };
 
@@ -820,7 +852,11 @@ public:
 
 public:
 	CUnknownPair48AC m_Pair10;                             // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x58];
+#else
 	uint8           m_pad_18[0x68 - 0x18];
+#endif
 	CUnknown45A350  m_Unknown68;                           // 0x68
 };
 

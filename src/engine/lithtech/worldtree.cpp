@@ -159,7 +159,11 @@ public:
 	CWTVecN48D   m_vBoxMin;                  // 0x18
 	CWTVecN48D   m_vBoxMax;                  // 0x24
 	CWTVecN48D   m_vCenter;                  // 0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_03c[0x14];
+#else
 	uint8        m_pad_03c[0x4c - 0x3c];     // 0x3c
+#endif
 	CWTNodeN48D* m_Children[4];              // 0x4c
 };                                           // 0x5c
 
@@ -192,10 +196,22 @@ public:
 	LTVector              m_vCenter;         // 0x04
 	float                 m_fRadius;         // 0x10
 	WTBoxCallbackN48D     m_pfnCallback;     // 0x14  `call *0x14(%edi)`
+#ifdef NOLFSRC_64
+	size_t                m_n018;            // 0x18  (really a pointer)
+#else
 	uint32                m_n018;            // 0x18
+#endif
 	void*                 m_pUserData;       // 0x1c
+#ifdef NOLFSRC_64
+	size_t                m_n020;            // 0x20  (really a pointer)
+#else
 	uint32                m_n020;            // 0x20
+#endif
+#ifdef NOLFSRC_64
+	size_t                m_n024;            // 0x24  (really a pointer)
+#else
 	uint32                m_n024;            // 0x24
+#endif
 	void*                 m_pfnTest;         // 0x28  defaulted to 0x00463d20
 	LTVector              m_vBoxMin;         // 0x2c
 	LTVector              m_vBoxMax;         // 0x38

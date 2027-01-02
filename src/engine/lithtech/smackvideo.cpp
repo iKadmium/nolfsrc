@@ -74,7 +74,11 @@ public:
 	// points; 0x30 the HINSTANCE Term FreeLibrary's.  The four DrawFrame
 	// calls (+0x20..+0x2c) are ltnew1.cpp's SmackVideoMgrLtn1 names:
 	// _SmackWait@4 / _SmackToBuffer@28 / _SmackDoFrame@4 / _SmackNextFrame@4.
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x38];
+#else
 	uint8 m_pad_04[0x20 - 0x04];
+#endif
 	uint32 (__stdcall *m_pSmackWait)(struct SmackS* pSmack);         // 0x20
 	void   (__stdcall *m_pSmackToBuffer)(struct SmackS* pSmack, uint32 left,
 	                                     uint32 top, uint32 pitch,
@@ -82,7 +86,11 @@ public:
 	                                     uint32 flags);             // 0x24
 	uint32 (__stdcall *m_pSmackDoFrame)(struct SmackS* pSmack);      // 0x28
 	void   (__stdcall *m_pSmackNextFrame)(struct SmackS* pSmack);    // 0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_30[0x8];
+#else
 	uint8 m_pad_30[0x34 - 0x30];
+#endif
 };
 
 
@@ -216,7 +224,11 @@ public:
 	LTLinkS    m_Link;                       // 0x10
 	uint32     m_Unknown1c[2];               // 0x1c, 0x20
 	void*      m_pFileRef;                   // 0x24
+#ifdef NOLFSRC_64
+	size_t     m_Unknown28;                  // 0x28  (really a pointer)
+#else
 	uint32     m_Unknown28;                  // 0x28
+#endif
 	uint32     m_Unknown2c;                  // 0x2c
 	uint16     m_nFrameCode;                 // 0x30
 	uint16     m_nRefCount : 15;             // 0x32
@@ -278,7 +290,11 @@ public:
 	void SetOldTexture(SharedTextureS* pTexture);      // 0x0048a680
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8   m_pad_00[0x20];
+#endif
 	LTLinkS m_Link;                          // 0x20
 };
 
@@ -302,9 +318,17 @@ struct SmackS
 class TextureDataS
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 	uint32 m_Flags;                          // 0x18   bit 0x40 = TDFLAG_TEXMOD
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c[0xc0];
+#else
 	uint8  m_pad_1c[0xc4 - 0x1c];
+#endif
 	uint32 m_FlagsC4;                        // 0xc4   (name ours)
 };
 
@@ -319,11 +343,19 @@ void          rif_BindTextureS(SharedTextureS* pTexture, LTBOOL bChanged);  // 0
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x78];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	int    m_Width;                          // 0x3c  -> 0x004b4394
 	int    m_Height;                         // 0x40  -> 0x004b4398
 	uint32 m_bInited;                        // 0x44  -> 0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0xbc];
+#else
 	uint8  m_pad_48[0xb8 - 0x48];
+#endif
 	void*  (*GetHook)(char* pName);          // 0xb8  -> 0x004b4410
 };
 

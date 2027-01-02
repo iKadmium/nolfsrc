@@ -101,7 +101,11 @@
 class ConsoleStateView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x90];
+#else
 	uint8 m_pad_00[0x4c];
+#endif
 };
 
 // One console variable.  servermgr.h's LTCommandVar has m_pStringVal at
@@ -299,12 +303,24 @@ public:
 class CPhysObjView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x108];
+#else
 	uint8    m_pad_00[0x88];
+#endif
 	uint32   m_Flags;                        // 0x088  FLAG_*
+#ifdef NOLFSRC_64
+	uint8 m_pad_8c[0x3c];
+#else
 	uint8    m_pad_8c[0xc4 - 0x8c];
+#endif
 	LTVector m_Velocity;                     // 0x0c4
 	LTVector m_Acceleration;                 // 0x0d0
+#ifdef NOLFSRC_64
+	uint8 m_pad_dc[0x68];
+#else
 	uint8    m_pad_dc[0x120 - 0xdc];
+#endif
 	uint32   m_ChangeFlags;                  // 0x120  CHANGEFLAG_*
 };
 
@@ -354,7 +370,11 @@ public:
 class CClientMgrPhysicsView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x648];
+#else
 	uint8             m_pad_00[0x4c4];
+#endif
 	CMoveAbstractView m_MoveAbstract;        // 0x4c4
 };
 
@@ -367,7 +387,11 @@ void pm_UpdateMovement(CMoveAbstractView* pMove);
 class CPhysicsLTView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8 m_pad_00[0x0c];
+#endif
 	// 0x0c — clientphysics.h already has this as CClientMgr* m_pClientMgr.
 	CClientMgrPhysicsView* m_pClientMgr;
 
@@ -1012,7 +1036,11 @@ public:
 class CSObjDataView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x38];
+#else
 	uint8           m_pad_00[0x20];
+#endif
 	CBaseClassView* m_pBaseClass;            // 0x20
 };
 
@@ -1156,7 +1184,11 @@ LTRESULT sub_47ac40(CMsgCtxView* pCtx, CMessageView* pMsg)
 class CPacketCtxView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x18];
+#endif
 	float m_fPeak18;                         // 0x18
 	uint8 m_pad_1c[0x24 - 0x1c];
 	float m_fRate24;                         // 0x24
@@ -1255,10 +1287,18 @@ public:
 class CBlobDestView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x120];
+#else
 	uint8  m_pad_00[0x110];
+#endif
 	uint8* m_pData;                          // 0x110
 	uint32 m_nDataLen;                       // 0x114
+#ifdef NOLFSRC_64
+	uint8 m_pad_118[0x2f8];
+#else
 	uint8  m_pad_118[0x3c0 - 0x118];
+#endif
 	uint32 m_Flags3c0;                       // 0x3c0
 };
 

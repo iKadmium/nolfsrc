@@ -250,14 +250,22 @@ public:
 	// cleans and `this` is the sub-object.
 	void SendPacket(CPacket* pMsg, uint32 nConnID, uint32 nFlags);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x60];
+#else
 	uint8           m_pad_000[0x3c];
+#endif
 	// servermgr.h's m_Drivers (CDriverList, a CMoArray<CBaseDriver*>) at
 	// +0x3c: vptr, then m_pArray at +0x40 and m_nElements at +0x44 --
 	// FindDriver's two reads (0x00459b13, 0x00459b05).  Spelled as the
 	// three words rather than the template so this TU does not
 	// instantiate a second CMoArray.
 	CDriverListQ11  m_Drivers;                               // +0x03c
+#ifdef NOLFSRC_64
+	uint8 m_pad_048[0xe0];
+#else
 	uint8           m_pad_048[0x100 - 0x48];
+#endif
 	CBaseDriverQ2B* m_pMainDriver;                           // +0x100 (0x60c)
 };
 
@@ -273,7 +281,11 @@ public:
 	                       uint32 nMaxBytes);                            // 0x0042c130
 	void     Stop();                                                     // 0x0042c2a0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x98];
+#else
 	uint8 m_pad_00[0x1610 - 0x158c];
+#endif
 };
 
 
@@ -428,40 +440,84 @@ public:
 class CClientMgrQ2B
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1b8];
+#else
 	uint8            m_pad_0000[0x184];
+#endif
 	// 0x00414085 stores the world stream here and 0x0041408b reads it back
 	// one instruction later, through the SAME base register -- so it is a
 	// member and not a local.  It falls inside clientmgr.h's m_World
 	// (0x06c..0x508).  (name ours)
 	ILTStreamQ2B*    m_pWorldStream184;                        // 0x000184
+#ifdef NOLFSRC_64
+	uint8 m_pad_0188[0x318];
+#else
 	uint8            m_pad_0188[0x40c - 0x188];
+#endif
 	// clientmgr2.cpp's m_Records40c: eleven sixteen-byte records.  Both
 	// CClientShell::ResetRecords (0x00413cf0) and DoLoadWorld's tail loop
 	// (0x00414163) walk them with a `add 0x10` stride and a
 	// `cmp 0xb0` bound, so the count and the width are proven twice.  They
 	// are LTLists: 0x00414370 takes each one's address as an LTList*.
+#ifdef NOLFSRC_64
+	uint8 m_Lists40c[0x160];
+#else
 	uint8            m_Lists40c[0xb0];                         // 0x00040c
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_04bc[0x70];
+#else
 	uint8            m_pad_04bc[0x50c - 0x4bc];
+#endif
 	CNetMgrQ2B       m_NetMgr;                                 // 0x00050c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0610[0x18];
+#else
 	uint8            m_pad_0610[0x61c - 0x610];
+#endif
 	IClientShellQ2B* m_pClientShell;                           // 0x00061c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0620[0x1120];
+#else
 	uint8            m_pad_0620[0x11d8 - 0x620];
+#endif
 	// clientmgr2.cpp: "zeroed by the ctor", read by 0x004746aa and by
 	// cm_GetUnknown11d8 (0x00414920).  DoLoadWorld copies it into the world
 	// load request.
+#ifdef NOLFSRC_64
+	size_t           m_Unknown11d8;                            // 0x0011d8  (really a pointer)
+#else
 	uint32           m_Unknown11d8;                            // 0x0011d8
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_11dc[0xa0];
+#else
 	uint8            m_pad_11dc[0x125c - 0x11dc];
+#endif
 	// A FLOAT.  lt2new3.cpp's note settles it from the other side --
 	// CLTClient::GetTime (0x00407b40) is `mov 0x4b17e0,%eax ; flds
 	// 0x125c(%eax)` -- and the decoded mangled
 	// name for 0x004750f0 (`...@@QAEKPADKM@Z`) makes StartGame's third
 	// DoStartWorld argument a float too, which agrees.
 	float            m_fTime125c;                              // 0x00125c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1260[0x2fc];
+#else
 	uint8            m_pad_1260[0x150c - 0x1260];
+#endif
 	CClientShellQ2B* m_pClientShell2;                          // 0x00150c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8            m_pad_1510[0x1534 - 0x1510];
+#endif
 	CFileMgrQ2B*     m_pFileMgr;                               // 0x001534
+#ifdef NOLFSRC_64
+	uint8 m_pad_1538[0xa4];
+#else
 	uint8            m_pad_1538[0x158c - 0x1538];
+#endif
 	CDemoMgrQ2B      m_DemoMgr;                                // 0x00158c
 
 	// ---- the two entry points this file defines -------------------------
@@ -520,7 +576,11 @@ public:
 	// so no vtable is emitted in this object.
 	virtual void Disconnect(int nReason);                      // vtable 0x00
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_0004[0x14];
+#else
 	uint8            m_pad_0004[0x14 - 0x04];
+#endif
 	// clientshell.cpp's m_Unknown14 / m_Unknown18 / m_Unknown1c, and
 	// clientmgr.h's CClientConnection names the middle two: +0x18 is what
 	// GetGameTime hands out and +0x1c what GetGameFrameTime hands out.
@@ -534,7 +594,11 @@ public:
 	// 0x3d088889 stored as an immediate, which is 1.0f/30.0f correctly
 	// rounded -- a float assigned a constant, so no FPU.
 	float            m_fUnknown24;                             // 0x024
+#ifdef NOLFSRC_64
+	uint8 m_pad_0028[0x10];
+#else
 	uint8            m_pad_0028[0x34 - 0x28];
+#endif
 	// clientmgr2.cpp: the third argument of every send through the
 	// manager's CNetMgr.  StartGame reads it at 0x00410324.
 	uint32           m_nConnID;                                // 0x034
@@ -543,19 +607,31 @@ public:
 	// choose inheriting the server's world over loading the file.
 	LTBOOL           m_bLocal;                                 // 0x03c
 	CServerMgrQ2B*   m_pServerMgr;                             // 0x040
+#ifdef NOLFSRC_64
+	uint8 m_pad_0044[0x48];
+#else
 	uint8            m_pad_0044[0x70 - 0x44];
+#endif
 	// The world file record currently loaded.  DoLoadWorld compares the
 	// lookup against it to decide whether the world CHANGED, and stores the
 	// new one as its last act but one.  (name ours)
 	CluFileRecQ2B*   m_pWorldFileRec;                          // 0x070
+#ifdef NOLFSRC_64
+	uint8 m_pad_0074[0x8];
+#else
 	uint8            m_pad_0074[0x78 - 0x74];
+#endif
 	CClientMgrQ2B*   m_pClientMgr;                             // 0x078
 	LTBOOL           m_bWorldLoaded;                           // 0x07c
 	uint8            m_pad_0080[0x84 - 0x80];
 	// clientmgr.h's CClientConnection::m_nGameMode, which GetGameMode hands
 	// out; StartGame seeds it from StartGameRequest::m_Type.
 	int              m_nGameMode;                              // 0x084
+#ifdef NOLFSRC_64
+	uint8 m_pad_0088[0x14];
+#else
 	uint8            m_pad_0088[0x90 - 0x88];
+#endif
 
 	// ---- the entry point this file defines ------------------------------
 	LTRESULT DoLoadWorld(CPacket* pMsg, int nUnused);          // 0x00413d30
@@ -1352,7 +1428,11 @@ public:
 	LMessageImplQ11() { m_pVtbl = g_LMessageImplVtblQ11; }
 
 	void** m_pVtbl;                                          // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x40];
+#else
 	uint8  m_pad_04[0x2c - 0x04];
+#endif
 };
 
 // packet.h's CPacketData (CMoArray<uint8>) as its constructor is shipped
@@ -1409,7 +1489,11 @@ public:
 	uint16                        m_Unknown3a;               // +0x3a
 	void*                         m_pConnection;             // +0x3c
 	uint32                        m_MsgFlags;                // +0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8                         m_pad_44[0x50 - 0x44];     // +0x44 LTLink
+#endif
 	CPacketDataQ11                m_PacketData;              // +0x50
 };
 
@@ -1417,7 +1501,11 @@ class CNetSentPacketQ11
 {
 public:
 	uint32           m_Unknown00;                            // +0x00
+#ifdef NOLFSRC_64
+	size_t           m_Unknown04;                            // +0x04  (really a pointer)
+#else
 	uint32           m_Unknown04;                            // +0x04
+#endif
 	uint32           m_Unknown08;                            // +0x08
 	ServerMessageQ11 m_Packet;                               // +0x0c
 };
@@ -1429,7 +1517,11 @@ public:
 	uint32 m_StructSize;                                     // +0x00
 	uint32 m_Unknown04;                                      // +0x04
 	uint32 m_nGrowCount;                                     // +0x08  sb_Grow's count
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                                      // +0x18
 };
 

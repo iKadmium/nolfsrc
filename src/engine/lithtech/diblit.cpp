@@ -167,7 +167,11 @@ struct InputDeviceQ438
 	GUID                   m_Guid;           // 0x070
 	uint32                 m_dwDevType;      // 0x080
 	CDeviceObjectListQ438  m_Objects;        // 0x084
+#ifdef NOLFSRC_64
+	uint8 m_pad_090[0x4d8];
+#else
 	uint8                  m_pad_090[0x304 - 0x090];
+#endif
 };
 
 
@@ -1139,7 +1143,11 @@ LTBOOL cis_ClipWarpDestBottomQ438(int nUnused1Q438, int nUnused2Q438,
 class CSurfaceQ438
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8    m_pad_00[0x0c];
+#endif
 	void*    m_pRenderData;                     // 0x00c
 	uint32   m_nWidth;                          // 0x010
 	uint32   m_nHeight;                         // 0x014
@@ -1153,10 +1161,18 @@ public:
 class RenderStructWarpQ438
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x178];
+#else
 	uint8   m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);                       // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);                     // 0x0d8
+#ifdef NOLFSRC_64
+	uint8 m_pad_dc[0x10];
+#else
 	uint8   m_pad_dc[0xe4 - 0xdc];
+#endif
 	LTBOOL (*LockScreen)(int nLeft, int nTop, int nRight, int nBottom,
 	                     void** ppPixels, uint32* pPitch);          // 0x0e4
 	void   (*UnlockScreen)();                                       // 0x0e8
@@ -1686,7 +1702,11 @@ class PFormatQ438
 public:
 	void*  m_pVtable;                        // 0x00
 	uint32 m_nBitDepth;                      // 0x04  2 == 16-bit, 3 == 32-bit
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x34];
+#else
 	uint8  m_pad_08[0x38 - 0x08];
+#endif
 };
 
 extern PFormatQ438 g_ScreenFormatQ438;                 // 0x004b1758

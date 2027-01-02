@@ -175,7 +175,11 @@ public:
 	// walks them with `mov (%edi),%edi`); +4 is presumably the back link the
 	// shared list helpers keep, but nothing in this class reads it.
 	CDMSegment* m_pNext;                     // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	void*  m_pDMSegment;                     // 0x008
 	char   m_szName[0x4c - 0x0c];            // 0x00c
 	char*  m_pName;                          // 0x04c  used instead when set
@@ -193,7 +197,11 @@ class CDMPlayingNode
 {
 public:
 	CDMPlayingNode* m_pNext;                 // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	IDirectMusicSegmentState* m_pSegState;   // 0x008
 	CDMSegment* m_pSegment;                  // 0x00c
 };
@@ -240,7 +248,11 @@ public:
 class CDMBank
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x10];
+#endif
 	void*  m_pFree;                          // 0x010
 
 	void* PopOutOfLineQ440();                // 0x00442920
@@ -388,7 +400,11 @@ public:
 class CDMSegmentDefList
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8 m_pad_00[0x08];
+#endif
 
 	CDMSegment* FindByName(const char* pName);                      // 0x00441fe0
 	// 0x00442180: stop and release every segment in the list, through
@@ -588,7 +604,11 @@ public:
 	virtual int  FileGetChar();                                     // 0x00492830
 	virtual int  FileEOF();                                         // 0x00492840
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x48];
+#else
 	uint8 m_pad_04[0x2c - 0x04];
+#endif
 };
 
 // The reader InitLevel actually constructs: the base constructor is called and

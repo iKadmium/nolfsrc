@@ -206,7 +206,11 @@ public:
 class CLTClientQ1S
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8           m_pad_00[0x0c];
+#endif
 	ILTPhysicsQ1S*  m_pPhysicsLT;                            // 0x0c
 };
 
@@ -250,11 +254,23 @@ public:
 class CClientMgrQ1S
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x640];
+#else
 	uint8             m_pad_000[0x4c0];
+#endif
 	CLTClientQ1S*     m_pClientDE;                           // 0x4c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c4[0x1d8];
+#else
 	uint8             m_pad_4c4[0x61c - 0x4c4];
+#endif
 	IClientShellQ1S*  m_pClientShell;                        // 0x61c
+#ifdef NOLFSRC_64
+	uint8 m_pad_620[0x11c8];
+#else
 	uint8             m_pad_620[0x125c - 0x620];
+#endif
 	float             m_Time;                                // 0x125c
 };
 
@@ -274,14 +290,26 @@ public:
 class CClientShellQ1S
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2c];
+#else
 	uint8            m_pad_000[0x24];
+#endif
 	float            m_fPredictScale24;                      // 0x024 (unused here)
 	float            m_fTime28;                              // 0x028
 	float            m_fLastTime2c;                          // 0x02c
+#ifdef NOLFSRC_64
+	uint8 m_pad_030[0x20];
+#else
 	uint8            m_pad_030[0x44 - 0x30];
+#endif
 	LTLink           m_PosPredictList;                       // 0x044
 	LTLink           m_RotPredictList;                       // 0x050
+#ifdef NOLFSRC_64
+	uint8 m_pad_05c[0x28];
+#else
 	uint8            m_pad_05c[0x78 - 0x5c];
+#endif
 	CClientMgrQ1S*   m_pClientMgr;                           // 0x078
 };
 
@@ -295,15 +323,27 @@ public:
 class LTObjectQ1S
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x108];
+#else
 	uint8      m_pad_000[0x88];
+#endif
 	uint32     m_Flags;                                      // 0x088
+#ifdef NOLFSRC_64
+	uint8 m_pad_08c[0x14];
+#else
 	uint8      m_pad_08c[0x9c - 0x8c];
+#endif
 	LTRotation m_Rotation;                                   // 0x09c
 	uint8      m_pad_0ac[0xc4 - 0xac];
 	LTVector   m_Velocity;                                   // 0x0c4
 	LTVector   m_Acceleration;                               // 0x0d0
 	float      m_FrictionCoefficient;                        // 0x0dc
+#ifdef NOLFSRC_64
+	uint8 m_pad_0e0[0x64];
+#else
 	uint8      m_pad_0e0[0x120 - 0xe0];
+#endif
 	uint32     m_ChangeFlags;                                // 0x120
 	float      m_fPosPredictTime;                            // 0x124
 	float      m_fPredictStamp;                              // 0x128
@@ -315,7 +355,11 @@ public:
 	LTRotation m_PredictRot;                                 // 0x160
 	LTLink     m_RotPredictLink;                             // 0x170
 	HLOCALOBJ  m_hPredictLines;                              // 0x17c
+#ifdef NOLFSRC_64
+	uint8 m_pad_180[0x10];
+#else
 	uint8      m_pad_180[0x18c - 0x180];
+#endif
 	LTVector   m_Pos;                                        // 0x18c
 };
 

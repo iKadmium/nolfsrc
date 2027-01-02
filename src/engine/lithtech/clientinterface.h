@@ -41,7 +41,11 @@ class CLTClient
 public:
 	// The first 0x20 bytes are not function pointers; nothing in the setter
 	// touches them.
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8 m_pad_00[0x20];
+#endif
 
 	LTRESULT (*StartGame)(StartGameRequest *pRequest);                        // 0x020  -> 0x00408b60
 	LTRESULT (*GetGameMode)(int *mode);                                       // 0x024  -> 0x00408b80

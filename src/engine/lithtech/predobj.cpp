@@ -231,7 +231,11 @@ public:
 public:
 	// The flat table.  Only the one entry this file calls is declared; it is
 	// cdecl (the caller does the `add $0x4,%esp`) and it is not virtual.
+#ifdef NOLFSRC_64
+	uint8 m_pad_004[0x4a0];
+#else
 	uint8     m_pad_004[0x254 - 0x004];
+#endif
 	HLOCALOBJ (*CreateObject)(ObjectCreateStruct* pStruct);  // 0x254
 };
 
@@ -276,9 +280,17 @@ public:
 class CClientMgrQ460
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x640];
+#else
 	uint8             m_pad_000[0x4c0];
+#endif
 	ICltQ460*         m_pClientDE;                           // 0x4c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c4[0x1d8];
+#else
 	uint8             m_pad_4c4[0x61c - 0x4c4];
+#endif
 	IClientShellQ460* m_pClientShell;                        // 0x61c
 };
 
@@ -293,13 +305,25 @@ public:
 class CClientShellQ460
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2c];
+#else
 	uint8            m_pad_000[0x24];
+#endif
 	float            m_fPredictScale24;                      // 0x024
 	float            m_fTime28;                              // 0x028
+#ifdef NOLFSRC_64
+	uint8 m_pad_02c[0x24];
+#else
 	uint8            m_pad_02c[0x44 - 0x2c];
+#endif
 	LTLink           m_PosPredictList;                       // 0x044
 	LTLink           m_RotPredictList;                       // 0x050
+#ifdef NOLFSRC_64
+	uint8 m_pad_05c[0x28];
+#else
 	uint8            m_pad_05c[0x78 - 0x5c];
+#endif
 	CClientMgrQ460*  m_pClientMgr;                           // 0x078
 };
 
@@ -334,16 +358,32 @@ public:
 class LTObjectQ460
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x108];
+#else
 	uint8      m_pad_000[0x88];
+#endif
 	uint32     m_Flags;                                      // 0x088
+#ifdef NOLFSRC_64
+	uint8 m_pad_08c[0x3c];
+#else
 	uint8      m_pad_08c[0xc4 - 0x8c];
+#endif
 	LTVector   m_Velocity;                                   // 0x0c4
 	LTVector   m_Acceleration;                               // 0x0d0
 	float      m_FrictionCoefficient;                        // 0x0dc
+#ifdef NOLFSRC_64
+	uint8 m_pad_0e0[0x1c];
+#else
 	uint8      m_pad_0e0[0xf0 - 0xe0];
+#endif
 	LTVector   m_BBoxMin;                                    // 0x0f0
 	LTVector   m_BBoxMax;                                    // 0x0fc
+#ifdef NOLFSRC_64
+	uint8 m_pad_108[0x30];
+#else
 	uint8      m_pad_108[0x120 - 0x108];
+#endif
 	uint32     m_ChangeFlags;                                // 0x120
 	float      m_fPosPredictTime;                            // 0x124
 	float      m_fPredictStamp;                              // 0x128
@@ -355,7 +395,11 @@ public:
 	LTRotation m_PredictRot;                                 // 0x160
 	LTLink     m_RotPredictLink;                             // 0x170
 	HLOCALOBJ  m_hPredictLines;                              // 0x17c
+#ifdef NOLFSRC_64
+	uint8 m_pad_180[0x10];
+#else
 	uint8      m_pad_180[0x18c - 0x180];
+#endif
 	LTVector   m_Pos;                                        // 0x18c
 	LTVector   m_Dims;                                       // 0x198
 	float      m_Radius;                                     // 0x1a4
@@ -818,13 +862,25 @@ LTVector sub_4619a0Q460(LTObjectQ460* pObj, SPredictRecQ460* pRec,
 class CPolyGridQ460
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x278];
+#else
 	uint8   m_pad_000[0x1a8];
+#endif
 	char*   m_pData;                                         // 0x1a8
 	uint16* m_pIndices;                                      // 0x1ac
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b0[0x30];
+#else
 	uint8   m_pad_1b0[0x1dc - 0x1b0];
+#endif
 	uint32  m_nTris;                                         // 0x1dc
 	uint32  m_nIndices;                                      // 0x1e0
+#ifdef NOLFSRC_64
+	uint8 m_pad_1e4[0x18];
+#else
 	uint8   m_pad_1e4[0x1f0 - 0x1e4];
+#endif
 	uint32  m_Width;                                         // 0x1f0
 	uint32  m_Height;                                        // 0x1f4
 };

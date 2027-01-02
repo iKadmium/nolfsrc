@@ -216,7 +216,11 @@ public:
 class CSpriteTrackerQ45C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8             m_pad_00[0x08];        // 0x00
+#endif
 	CSpriteFrameQ45C* m_pFrame08;            // 0x08
 	uint8             m_pad_0c[0x08];        // 0x0c  (was missing: the
 	                                         // record IS 0x14, and without
@@ -248,20 +252,35 @@ class StructBankQ45C
 public:
 	uint8  m_pad_00[0x08];                   // 0x00
 	uint32 m_nGrowCount;                     // 0x08  (0x0045c8f4, passed to sb_Grow)
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];            // 0x0c
+#endif
 	void*  m_pFreeList;                      // 0x18
 };
 
 class CClientParticleSystemQ45C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x258];
+#else
 	uint8               m_pad_00[0x18c];     // 0x000
+#endif
 	LTVector            m_Pos;               // 0x18c
+#ifdef NOLFSRC_64
+	uint8 m_pad_198[0x14];
+#else
 	uint8               m_pad_198[0x1a8 - 0x198];
+#endif
 	CClientParticleQ45C m_ParticleTail;      // 0x1a8  (m_pNext at 0x1c8)
 	StructBankQ45C*     m_pParticleBank;     // 0x1e4
 	void*               m_pTexture;          // 0x1e8
+#ifdef NOLFSRC_64
+#else
 	uint8               m_pad_1ec[0x1f0 - 0x1ec];
+#endif
 	void*               m_pSprite;           // 0x1f0
 	CSpriteTrackerQ45C  m_SpriteTracker;     // 0x1f4  (ends at 0x208)
 	LTVector            m_Center;            // 0x208
@@ -856,7 +875,11 @@ public:
 	int IsSame(FMFormatQ45C* pOther);        // 0x0045f1e0
 
 public:
+#ifdef NOLFSRC_64
+	size_t m_pVTable;                        // 0x00  (really a pointer)
+#else
 	uint32 m_pVTable;                        // 0x00
+#endif
 	uint32 m_nCode;                          // 0x04
 	uint32 m_Masks[NUM_COLORPLANES];         // 0x08
 	uint32 m_nBits[NUM_COLORPLANES];         // 0x18

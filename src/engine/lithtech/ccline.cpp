@@ -164,7 +164,11 @@ class CcnTextLine
 public:
 	CcnTextLine* m_pPrev;                    // 0x000
 	CcnTextLine* m_pNext;                    // 0x004
+#ifdef NOLFSRC_64
+	uint8 m_Rest[0x108];
+#else
 	uint8        m_Rest[0x10c - 0x008];      // 0x008  colour + 0x100 of text
+#endif
 };
 
 
@@ -197,7 +201,11 @@ public:
 	void   Add(char* pText);                           // 0x0041c110
 	LTBOOL SetSize(int nSize);                         // 0x0041c180
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8 m_pad_04[0x18 - 0x04];
+#endif
 };
 
 // clientconsole.cpp's CConsoleLine, 0x130 bytes, at CConsole+0x10.  The one
@@ -264,15 +272,31 @@ public:
 	CcnLine      m_Line;                     // 0x010 .. 0x140
 	uint8        m_pad_140[0x148 - 0x140];
 	char         m_szSaved[0x100];           // 0x148  SetMode's snapshot
+#ifdef NOLFSRC_64
+	uint8 m_pad_248[0x38];
+#else
 	uint8        m_pad_248[0x26c - 0x248];
+#endif
 	LTRect       m_rcConsole;                // 0x26c
+#ifdef NOLFSRC_64
+	uint8 m_pad_27c[0x28];
+#else
 	uint8        m_pad_27c[0x2a0 - 0x27c];
+#endif
 	uint16       m_nFontHeight;              // 0x2a0
+#ifdef NOLFSRC_64
+	uint8 m_pad_2a2[0x106];
+#else
 	uint8        m_pad_2a2[0x3a4 - 0x2a2];
+#endif
 	void*        m_hSurface;                 // 0x3a4
 	float        m_fAlpha;                   // 0x3a8
 	LTRESULT     m_nOptimized;               // 0x3ac
+#ifdef NOLFSRC_64
+	uint8 m_pad_3b0[0x18];
+#else
 	uint8        m_pad_3b0[0x3bc - 0x3b0];
+#endif
 	int          m_nNumLines;                // 0x3bc
 	CcnTextLine* m_pLines;                   // 0x3c0
 	int          m_nNumVisible;              // 0x3c4

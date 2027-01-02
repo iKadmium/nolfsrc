@@ -903,7 +903,11 @@ class CSoundDataL10
 public:
 	CSoundDataL10();                         // 0x0047c630
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xe8];
+#else
 	uint8 m_pad_00[0xa4];
+#endif
 };
 
 // The base sound instance, vtable 0x004a3448 (clientsoundinst.cpp's
@@ -914,7 +918,11 @@ public:
 	CSoundInstanceL10();                     // 0x0047d310
 	virtual ~CSoundInstanceL10();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0xe0];
+#else
 	uint8 m_pad_04[0xb8 - 0x04];
+#endif
 };
 
 // m_Type == 0, the in-head sound (vtable 0x004a3698). Its constructor is

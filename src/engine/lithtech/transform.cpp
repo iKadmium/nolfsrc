@@ -472,16 +472,28 @@ public:
 class AnimNode
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8        m_pad_00[0x0c];
+#endif
 	CModelXform* m_pXforms;                  // 0x0c
 };
 
 class ModelAnimK
 {
 public:
+#ifdef NOLFSRC_64
+	size_t     m_nAllocedNodes;              // 0x00  (really a pointer)
+#else
 	uint32     m_nAllocedNodes;              // 0x00
+#endif
 	AnimNode** m_pAnimNodes;                 // 0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x20];
+#else
 	uint8      m_pad_08[0x20 - 0x08];
+#endif
 };
 
 // commonmodel.h's AnimInfo, plus the LTVector at +0x14 this module uses.
@@ -500,49 +512,85 @@ public:
 	char    m_Name[0x10];                    // 0x00
 	uint32  m_nAllocedWeights;               // 0x10
 	float*  m_pWeights;                      // 0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x18];
+#else
 	uint8   m_pad_18[0x28 - 0x18];
+#endif
 };
 
 class ModelNodeK
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8    m_pad_00[0x04];
+#endif
 	LTVector m_vOffset;                      // 0x04  read when m_Flags&2
 	// 0x10 -- the node's own index, uint16.  Every walker widens it with
 	// `xor %exx,%exx` before `mov 0x10(..),%xx` (0x00489ae5, 0x0048a471,
 	// 0x0048a498), so it is a uint16 field read as a uint32 value.
 	uint16   m_iNode;                        // 0x10
 	uint16   m_Flags;                        // 0x12  bit 1 tested at 0x0048a357
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x10];
+#else
 	uint8    m_pad_14[0x1c - 0x14];
+#endif
 	ModelNodeK** m_pChildren;                // 0x1c
 	uint32   m_nChildren;                    // 0x20
 	uint8    m_pad_24[0x28 - 0x24];
 	uint32   m_iParent;                      // 0x28  0xffffffff at the root
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x94];
+#else
 	uint8    m_pad_2c[0xb4 - 0x2c];
+#endif
 };
 
 class ModelK
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8             m_pad_00[0x28];
+#endif
 	// 0x028 -- indexed by node index at 0x0048a33a and at 0x00489b58, which
 	// then reads the node's parent out of +0x28 of the node.  In
 	// commonmodel.h this is the array pointer of the collection at 0x24.
 	ModelNodeK**      m_pNodes;              // 0x028
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x28];
+#else
 	uint8             m_pad_2c[0x48 - 0x2c];
+#endif
 	// 0x048 -- indexed by AnimTimeRef::m_iWeightSet at 0x00489c06.  The
 	// array pointer of commonmodel.h's collection at 0x44.
 	ModelWeightSetK** m_pWeightSets;         // 0x048
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c[0x38];
+#else
 	uint8             m_pad_4c[0x74 - 0x4c];
+#endif
 	// 0x074 -- the destination transform table.  0x00489bae copies it into
 	// the builder's own +0xe8, and 0x0048a2e9 indexes it `shl $6` = 64 bytes
 	// a node, i.e. one LTMatrix each.
 	LTMatrix*         m_pTransforms;         // 0x074
+#ifdef NOLFSRC_64
+	uint8 m_pad_78[0x118];
+#else
 	uint8             m_pad_78[0x168 - 0x78];
+#endif
 	// 0x168 -- m_AnimArray's array pointer; every use indexes it `shl $5`,
 	// which is commonmodel.h's 0x20-byte AnimInfo.
 	AnimInfoK*        m_pAnims;              // 0x168
+#ifdef NOLFSRC_64
+	uint8 m_pad_16c[0x1e8];
+#else
 	uint8             m_pad_16c[0x2c0 - 0x16c];
+#endif
 	// 0x2c0 -- the root node.  0x00489ad7 reads its +0x10 as a uint16 and
 	// hands that to the walker as the node to start from.
 	ModelNodeK*       m_pRootNode;           // 0x2c0

@@ -136,7 +136,11 @@ public:
 	void*          m_pBankOwner;             // 0x04
 	TextureDataQ428* m_pEngineData;          // 0x08
 	void*          m_pRenderData;            // 0x0c
+#ifdef NOLFSRC_64
+	uint8 m_pad_10[0x38];
+#else
 	uint8          m_pad_10[0x34 - 0x10];
+#endif
 };
 
 // 0x00462900 -- clientmgr2.cpp / clientrender.cpp name it and WARN it is
@@ -177,17 +181,33 @@ public:
 	LTRESULT InitTexture();                                    // 0x0048b000
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x38];
+#else
 	uint8                    m_pad_04[0x20 - 0x04];
+#endif
 	// 0x020 -- released at 0x0048b170 and again the target of the SECOND
 	// block's clear at 0x0048b183.  Bink's twin has the same field at +0x20.
 	IDirectDrawSurfaceQ428*  m_pSurface;                       // 0x020
+#ifdef NOLFSRC_64
+	uint8 m_pad_24[0x8];
+#else
 	uint8                    m_pad_24[0x28 - 0x24];
+#endif
 	// 0x028 -- a second surface Bink does NOT have; released at 0x0048b180.
 	IDirectDrawSurfaceQ428*  m_pSurface2;                      // 0x028
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x40];
+#else
 	uint8                    m_pad_2c[0x64 - 0x2c];
+#endif
 	TextureDataQ428*         m_pTextureData;                   // 0x064
 	SharedTextureQ428        m_Texture;                        // 0x068
+#ifdef NOLFSRC_64
+	uint8 m_pad_9c[0x4];
+#else
 	uint8                    m_pad_9c[0xa0 - 0x9c];
+#endif
 	// 0x0a0 -- Init()'s third argument (bTexture); 0 = on-screen.
 	uint32                   m_nMode;                          // 0x0a0
 };
@@ -537,8 +557,16 @@ public:
 
 public:
 	ILTClientQ428* m_pClientDE;                  // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_Array04[0x20];
+#else
 	uint8          m_Array04[0x18 - 0x04];       // 0x04  CMoArray, vptr 0x004a2190
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_Array18[0x20];
+#else
 	uint8          m_Array18[0x2c - 0x18];       // 0x18  CMoArray, vptr 0x004a2160, stride 0x1c
+#endif
 	uint32         m_Unknown2c;                  // 0x2c  zeroed by 0x00429d30
 	uint32         m_Unknown30;                  // 0x30
 	uint32         m_Unknown34;                  // 0x34

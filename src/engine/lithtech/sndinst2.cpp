@@ -68,7 +68,11 @@ public:
 	// (0x0047c702) points it back at the sample and Free (0x0047c7da)
 	// clears it (name ours).
 	class CSoundDataQ47C* m_pSoundData;      // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8  m_pad_04[0x10 - 0x04];
+#endif
 	void*  m_pUnknown10;                     // 0x10
 	uint8  m_pad_14[0x1c - 0x14];
 	char*  m_pName1c;                        // 0x1c
@@ -196,14 +200,26 @@ inline void* operator new(size_t size, DummyThingForConstructorQ47C* pThing,
 class CSoundMgrQ47C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x140];
+#else
 	uint8          m_pad_000[0x130];
+#endif
 	// 0x130 — AIL_open_stream's first argument (0x0047de5d).  Miles calls it
 	// the DIG_DRIVER; clientsound.h stops at 0x124 and 0x13c and does not
 	// reach this one, so the offset is recorded here rather than guessed.
 	void*          m_pDigDriver;             // 0x130
+#ifdef NOLFSRC_64
+	uint8 m_pad_134[0x188];
+#else
 	uint8          m_pad_134[0x284 - 0x134];
+#endif
 	ObjectBankQ47C m_SoundDataBank;          // 0x284  clientsoundmgr.cpp
+#ifdef NOLFSRC_64
+	uint8 m_pad_2a8[0x9d8];
+#else
 	uint8          m_pad_2a8[0x7e4 - 0x2a8];
+#endif
 	// 0x7e4 — clientsoundmgr.cpp's m_bConvert16To8 (INITSOUNDINFOFLAG_
 	// CONVERT16TO8); CSoundData::Load halves 16-bit PCM when it is set
 	// (0x0047cbed).
@@ -608,7 +624,11 @@ class CFileMgrQ47C;
 class CClientMgrQ47C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1d28];
+#else
 	uint8         m_pad_0000[0x1534];
+#endif
 	CFileMgrQ47C* m_pFileMgr;                // 0x1534
 };
 extern CClientMgrQ47C* g_pClientMgrQ47C;     // 0x004b17e0

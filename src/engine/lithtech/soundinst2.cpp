@@ -111,7 +111,11 @@ public:
 	virtual LTRESULT GetReverbProperties(ReverbProperties* pReverb)=0;  // +0x2c
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x728];
+#else
 	uint8     m_pad_04[0x728 - 0x04];
+#endif
 	// 0x728 — the Miles H3DPOBJECT the listener is, handed straight to
 	// AIL_3D_orientation at 0x0047e89a.
 	void*     m_h3DListener;                 // 0x728
@@ -134,7 +138,11 @@ public:
 	// 0x778 — a scale applied to each component of the velocity the 3D
 	// Update hands Miles (0x0047f315..0x0047f35a).  (name ours)
 	float     m_fVelocityScale;              // 0x778
+#ifdef NOLFSRC_64
+	uint8 m_pad_77c[0x70];
+#else
 	uint8     m_pad_77c[0x7e8 - 0x77c];
+#endif
 	// 0x7e8 — null until whatever supplies reverb is up; 0x0047e7f7 refuses
 	// to set a sample's reverb without it.
 	void*     m_pReverb;                     // 0x7e8
@@ -159,14 +167,22 @@ public:
 class CClientObjRefJ
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc8];
+#else
 	uint8             m_pad_00[0x88];
+#endif
 	CClientLocalObjJ* m_pObject;             // 0x88
 };
 
 class CClientMgrJ
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1cf0];
+#else
 	uint8            m_pad_00[0x150c];
+#endif
 	// 0x150c — the client-local object PLAYSOUND_CLIENTLOCAL follows.
 	CClientObjRefJ*  m_pLocalObjRef;         // 0x150c
 };
@@ -298,7 +314,11 @@ public:
 	// at 0x54, so without this every field from here on sat four bytes low
 	// -- which is why all three Init overrides wrote the radii to 0x70/0x74
 	// instead of 0x74/0x78. A layout error, not a codegen one.
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0x8];
+#else
 	uint8      m_pad_50[0x54 - 0x50];
+#endif
 	uint16     m_nUnknown54;                 // 0x54
 	uint8      m_pad_56[0x58 - 0x56];
 	uint32     m_nUnknown58;                 // 0x58

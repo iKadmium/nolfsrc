@@ -132,11 +132,19 @@ void ModernApplyCommandToggles(uint8* pActions);         // M-P5-19, clientconso
 class CDemoClientMgrQ42C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x19e8];
+#else
 	uint8  m_pad_0000[0x1254];
+#endif
 	float  m_fPrevTime;                      // +0x1254
 	uint32 m_n1258;                          // +0x1258
 	float  m_fCurTime;                       // +0x125c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1260[0x94];
+#else
 	uint8  m_pad_1260[0x12ac - 0x1260];
+#endif
 	// Two 255-byte action-state buffers, double-buffered by the +0x14ac
 	// index (GatherInput below reads them as [2][255]: 0x0042c46f's
 	// `shl $8; sub` is the *255).
@@ -151,7 +159,11 @@ public:
 	uint8  m_pad_14f8[0x14fc - 0x14f8];
 	float  m_fAxisOffsets[3];                // +0x14fc  (GatherInput)
 	class InputMgrQC5* m_pInputMgr;          // +0x1508
+#ifdef NOLFSRC_64
+	uint8 m_pad_150c[0x14];
+#else
 	uint8  m_pad_150c[0x151c - 0x150c];
+#endif
 	uint32 m_n151c;                          // +0x151c
 	uint32 m_n1520;                          // +0x1520  nonzero: do not read
 };
@@ -435,7 +447,11 @@ void CDemoMgrQ42C::Stop()
 class InputMgrQC5
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8 m_pad_00[0x14];
+#endif
 	void  (*m_ReadInput)(InputMgrQC5* pMgr, uint8* pActions,
 	                     float* pAxisOffsets);                    // +0x14
 };
@@ -870,7 +886,11 @@ ILTStream* sub_4048c0Q42C(void* pFileMgr, CClientFileRefQ42C* pRef);
 class CFileMgrHolderQ42C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1d28];
+#else
 	uint8  m_pad_0000[0x1534];
+#endif
 	void*  m_pFileMgr;                       // +0x1534
 };
 

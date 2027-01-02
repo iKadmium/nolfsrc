@@ -349,7 +349,11 @@ class CAnimInfoView
 {
 public:
 	CModelAnimView* m_pAnim;                 // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x20];
+#else
 	uint8           m_pad_04[0x20 - 0x04];   // AnimInfo is 0x20 bytes
+#endif
 };
 
 class CModelAnimsView
@@ -483,9 +487,17 @@ public:
 class CClientMgrRateView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x195c];
+#else
 	uint8            m_pad_0000[0x11e4];
+#endif
 	CRateTrackerView m_FrameRate;            // 0x11e4
+#ifdef NOLFSRC_64
+	uint8 m_pad_11f0[0x84];
+#else
 	uint8            m_pad_11f0[0x1258 - 0x11f0];
+#endif
 	float            m_FrameTime;            // 0x1258
 
 	void CountFrame();                       // 0x0041fe30 (name ours)
@@ -543,14 +555,22 @@ void CClientMgrRateView::CountFrame()
 class CRenderStructFreeView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x168];
+#else
 	uint8 m_pad_00[0xcc];
+#endif
 	void  (*FreeSurfaceData)(void* pRenderData);   // 0x0cc
 };
 
 class CSurfaceRenderView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8 m_pad_00[0x0c];
+#endif
 	void* m_pRenderData;                     // 0x00c
 };
 
@@ -655,11 +675,23 @@ public:
 			m_pMessage->Release();
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8            m_pad_00[0x2c];
+#endif
 	IReleasableView* m_pMessage;             // 0x2c
+#ifdef NOLFSRC_64
+	size_t           m_n30;                  // 0x30  (really a pointer)
+#else
 	uint32           m_n30;                  // 0x30
+#endif
 	uint32           m_n34[2];               // 0x34
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0x30];
+#else
 	uint8            m_pad_3c[0x54 - 0x3c];
+#endif
 };
 
 // servermgr.h's StructBank, the fields Allocate/Free reach.
@@ -669,7 +701,11 @@ public:
 	uint32 m_StructSize;                     // +0x00
 	uint32 m_Unknown04;                      // +0x04
 	uint32 m_Unknown08;                      // +0x08  sb_Grow's count
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // +0x18
 };
 
@@ -704,9 +740,17 @@ public:
 	void* Allocate();                        // 0x00414db0
 	void  Free(void* pObj);                  // 0x00414df0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8           m_pad_00[0x04];          // 0x00  the vptr
+#endif
 	CStructBankView m_Bank;                  // 0x04 .. 0x20
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x8];
+#else
 	uint8           m_pad_20[0x24 - 0x20];
+#endif
 };
 
 // 0x00414df0, 33 bytes.
@@ -781,7 +825,11 @@ class CFileMgrView;                                       // opaque here
 class CFileRecView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x10];
+#endif
 	void* m_pTree;                           // 0x10
 	uint8 m_pad_14[0x1c - 0x14];
 	char* m_pName;                           // 0x1c
@@ -905,7 +953,11 @@ public:
 class CObjBaseVisitView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x88];
+#else
 	uint8  m_pad_00[0x44];
+#endif
 	CObjVisitLinkView m_Visit44;             // 0x44 .. 0x53
 };
 
@@ -1083,7 +1135,11 @@ public:
 
 	uint32 m_nBitDepth;                      // 0x04
 	uint32 m_Masks[4];                       // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x24];
+#else
 	uint8  m_pad_18[0x38 - 0x18];            // 0x18
+#endif
 };
 
 class CPFormatQuadView
@@ -1368,7 +1424,11 @@ public:
 class CClientMgrQ442
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1d28];
+#else
 	uint8 m_pad_0000[0x1534];
+#endif
 	void* m_pFileMgr;                        // 0x1534
 };
 
@@ -1497,7 +1557,11 @@ int CDMControlFileMgr::FileEOF()
 class CSurfaceQ40CA
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x0c];
+#endif
 	void*  m_pRenderData;                    // 0x00c
 	int    m_nWidth;                         // 0x010  compared SIGNED
 	int    m_nHeight;                        // 0x014  (jge/jl) with LTRect's
@@ -1507,7 +1571,11 @@ public:
 class RenderStructQ40CA
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x178];
+#else
 	uint8  m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);                       // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);                     // 0x0d8
 };

@@ -154,7 +154,11 @@ class CClassMgrQ440
 public:
 	CClassInfo* FindClassQ440(const char* pName);   // 0x00402910
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8  m_pad_00[0x24];
+#endif
 	void*  m_hClassHash;                     // +0x24 (CServerMgr+0x830)
 };
 
@@ -212,7 +216,11 @@ typedef void* HLOCALOBJ;
 class CClientObjectQ440
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa8];
+#else
 	uint8  m_pad_00[0x54];
+#endif
 	// 0x0040a3d4.  A 32-bit non-zero here means the object is skipped.
 	// Nothing else in the image pins its meaning, so it keeps its offset
 	// for a name.
@@ -394,7 +402,11 @@ public:
 class CClientMgrSphereQ440
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x94];
+#else
 	uint8          m_pad_00[0x6c];
+#endif
 	CWorldTreeQ440 m_WorldTree;              // 0x06c
 	LTListQ440     m_ObjectLists[11];        // 0x40c
 };
@@ -518,7 +530,11 @@ public:
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x1d8];
+#else
 	uint8       m_pad_000[0x108];
+#endif
 	PanInfoQ440 m_GlobalPanInfo[2];          // 0x108  0x004b4460
 };
 
@@ -611,7 +627,11 @@ class CcnTextLineQ440
 public:
 	CcnTextLineQ440* m_pPrev;                // 0x000
 	CcnTextLineQ440* m_pNext;                // 0x004
+#ifdef NOLFSRC_64
+	uint8 m_Rest[0x108];
+#else
 	uint8            m_Rest[0x10c - 0x008];  // 0x008
+#endif
 };
 
 // ccline.cpp's CcnHistory, only the entry this body calls.
@@ -619,7 +639,11 @@ class CcnHistoryQ440
 {
 public:
 	LTBOOL SetSize(int nSize);               // 0x0041c180
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 };
 
 // ccline.cpp's CcnLine, only the entry this body calls.  0x0041bb80 is
@@ -655,15 +679,43 @@ public:
 	uint32           m_Unknown004;           // 0x004
 	uint8            m_pad_008[0x010 - 0x008];
 	CcnLineQ440      m_Line;                 // 0x010
+#ifdef NOLFSRC_64
+	uint8 m_pad_140[0x138];
+#else
 	uint8            m_pad_140[0x268 - 0x140];
+#endif
+#ifdef NOLFSRC_64
+	size_t           m_Unknown268;           // 0x268  (really a pointer)
+#else
 	uint32           m_Unknown268;           // 0x268
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_26c[0x30];
+#else
 	uint8            m_pad_26c[0x29c - 0x26c];
+#endif
 	void*            m_pUnknown29c;          // 0x29c
+#ifdef NOLFSRC_64
+	uint8 m_pad_2a0[0x108];
+#else
 	uint8            m_pad_2a0[0x3a4 - 0x2a0];
+#endif
 	void*            m_hSurface;             // 0x3a4
+#ifdef NOLFSRC_64
+	uint8 m_pad_3a8[0x10];
+#else
 	uint8            m_pad_3a8[0x3b4 - 0x3a8];
+#endif
+#ifdef NOLFSRC_64
+	size_t           m_Unknown3b4;           // 0x3b4  (really a pointer)
+#else
 	uint32           m_Unknown3b4;           // 0x3b4
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_3b8[0x8];
+#else
 	uint8            m_pad_3b8[0x3bc - 0x3b8];
+#endif
 	int              m_nNumLines;            // 0x3bc
 	CcnTextLineQ440* m_pLines;               // 0x3c0
 	uint8            m_pad_3c4[0x3cc - 0x3c4];
@@ -915,7 +967,11 @@ public:
 	~CDMPlayingNodeQ440() {}
 
 	CDMPlayingNodeQ440*             m_pNext;      // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8                           m_pad_04[4];  // 0x004
+#endif
 	IDirectMusicSegmentStateQ440*   m_pSegState;  // 0x008
 	CDMSegmentQ440*                 m_pSegment;   // 0x00c
 };
@@ -1186,7 +1242,11 @@ public:
 
 	uint32 EnactToSegFlagsQ440(const LTDMEnactTypesQ440 nEnact);         // 0x004422e0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x168];
+#else
 	uint8  m_pad_000[0x0e8];
+#endif
 	LTBOOL m_bReverbOn;                      // 0x0e8
 	DMUS_WAVES_REVERB_PARAMS_Q440 m_ReverbParams;  // 0x0ec .. 0x0fb
 };

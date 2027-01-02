@@ -254,10 +254,22 @@ struct WTFindInfoN48C
 	LTVector          m_vCenter;             // +0x04  (not read here)
 	float             m_fRadius;             // +0x10  (not read here)
 	WTBoxCallbackN48C m_pfnCallback;         // +0x14  `call *0x14(%esi)`
+#ifdef NOLFSRC_64
+	size_t            m_n018;                // +0x18  (really a pointer)
+#else
 	uint32            m_n018;                // +0x18
+#endif
 	void*             m_pUserData;           // +0x1c  `mov 0x1c(%esi),%edx`
+#ifdef NOLFSRC_64
+	size_t            m_n020;                // +0x20  (really a pointer)
+#else
 	uint32            m_n020;                // +0x20
+#endif
+#ifdef NOLFSRC_64
+	size_t            m_n024;                // +0x24  (really a pointer)
+#else
 	uint32            m_n024;                // +0x24
+#endif
 	WTNodeTestN48C    m_pfnNodeTest;         // +0x28  `call *0x28(%esi)`
 	LTVector          m_vBoxMin;             // +0x2c
 	LTVector          m_vBoxMax;             // +0x38

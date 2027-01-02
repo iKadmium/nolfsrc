@@ -116,7 +116,11 @@
 class CSurfaceQ488
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x0c];
+#endif
 	void*  m_pRenderData;                        // 0x00c
 	int    m_nWidth;                             // 0x010
 	int    m_nHeight;                            // 0x014
@@ -128,10 +132,18 @@ public:
 class RenderStructQ488
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x178];
+#else
 	uint8   m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);                       // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);                     // 0x0d8
+#ifdef NOLFSRC_64
+	uint8 m_pad_dc[0x10];
+#else
 	uint8   m_pad_dc[0xe4 - 0xdc];
+#endif
 	LTBOOL (*LockScreen)(int nLeft, int nTop, int nRight, int nBottom,
 	                     void** ppPixels, uint32* pPitch);          // 0x0e4
 	void   (*UnlockScreen)();                                       // 0x0e8
@@ -144,21 +156,33 @@ class CFontQ488;
 class CLTClientQ488
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x278];
+#else
 	uint8 m_pad_000[0x13c];
+#endif
 	CFontQ488* (*CreateFont)(char* pFontName, int width, int height,
 	                         LTBOOL bItalic, LTBOOL bUnderline,
 	                         LTBOOL bBold);                            // 0x13c
 	void       (*DeleteFont)(CFontQ488* hFont);                        // 0x140
 	LTRESULT   (*SetFontExtraSpace)(CFontQ488* hFont, int pixels);     // 0x144
 	LTRESULT   (*GetFontExtraSpace)(CFontQ488* hFont, int& pixels);    // 0x148
+#ifdef NOLFSRC_64
+	uint8 m_pad_14c[0x48];
+#else
 	uint8 m_pad_14c[0x170 - 0x14c];
+#endif
 	CSurfaceQ488* (*CreateSurfaceFromString)(CFontQ488* hFont,
 	                                         HSTRING hString,
 	                                         HLTCOLOR hForeColor,
 	                                         HLTCOLOR hBackColor,
 	                                         int extraPixelsX,
 	                                         int extraPixelsY);        // 0x170
+#ifdef NOLFSRC_64
+	uint8 m_pad_174[0x30];
+#else
 	uint8 m_pad_174[0x18c - 0x174];
+#endif
 	void (*GetStringDimensions)(CFontQ488* hFont, HSTRING hString,
 	                            int* sizeX, int* sizeY);               // 0x18c
 	void (*DrawStringToSurface)(CSurfaceQ488* hDest, CFontQ488* hFont,
@@ -1282,7 +1306,11 @@ public:
 	LTRESULT Init();                                        // 0x00401850
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x98];
+#else
 	uint8 m_pad_04[0x54 - 0x04];
+#endif
 };
 
 class SmackVideoInstQ488;
@@ -1343,9 +1371,17 @@ public:
 	LTListQ488         m_Bindings;                          // 0x10 count, 0x14 head
 	void*              m_pSmack;                            // 0x18
 	SmackVideoMgrQ488* m_pMgr;                              // 0x1c
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x58];
+#else
 	uint8              m_pad_20[0x64 - 0x20];
+#endif
 	void*              m_pTextureData;                      // 0x64
+#ifdef NOLFSRC_64
+	uint8 m_pad_68[0x58];
+#else
 	uint8              m_pad_68[0x9c - 0x68];               // 0x68 SharedTexture
+#endif
 	uint32             m_nFlags;                            // 0x9c
 	uint32             m_nMode;                             // 0xa0
 };
@@ -1492,7 +1528,11 @@ SmackVideoMgrQ488::~SmackVideoMgrQ488()
 class ILTClientSoundMgrQ488
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x128];
+#else
 	uint8 m_pad_00[0x124];
+#endif
 	void* m_pSoundSys;                       // 0x124
 	uint8 m_pad_128[0x130 - 0x128];
 	void* m_hDigDriver;                      // 0x130  (name ours)
@@ -1572,9 +1612,17 @@ public:
 
 public:
 	CVideoPolyQ488*     m_pPoly;             // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8               m_pad_04[0x10 - 0x04];
+#endif
 	SharedTextureQ488*  m_pOldTexture;       // 0x10
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x30];
+#else
 	uint8               m_pad_14[0x2c - 0x14];
+#endif
 };
 
 void SmackVideoInstQ488::Term()

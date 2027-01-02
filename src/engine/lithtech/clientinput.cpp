@@ -430,7 +430,11 @@ public:
 	float          m_fHighOffset;            // 0x128
 	float          m_fRangeScalePreCenterOffset;  // 0x12c
 	float          m_fCenter;                // 0x130
+#ifdef NOLFSRC_64
+	size_t         m_Unknown134;             // 0x134  (really a pointer)
+#else
 	uint32         m_Unknown134;             // 0x134
+#endif
 	SInputBinding* m_pBindings;              // 0x138
 	float          m_fRangeMin;              // 0x13c
 	float          m_fRangeMax;              // 0x140

@@ -3292,7 +3292,11 @@ LTRESULT ci_GetLobbyLaunchInfo(char* sDriver, void** ppLobbyLaunchData)
 class CSurfaceQ19
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0xc];
+#endif
 	void*  m_pRenderData;                    // 0x00c
 	uint32 m_nWidth;                         // 0x010
 	uint32 m_nHeight;                        // 0x014
@@ -3303,7 +3307,11 @@ public:
 class RenderStructQ19
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x178];
+#else
 	uint8  m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);    // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);  // 0x0d8
 };

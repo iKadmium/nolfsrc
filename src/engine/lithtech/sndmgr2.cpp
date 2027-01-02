@@ -169,9 +169,17 @@ struct SoundVoiceQ480
 struct CSoundFileRecQ480
 {
 	class CSoundDataQ480* m_pSoundData;      // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x24];
+#else
 	uint8  m_pad_04[0x18 - 0x04];
+#endif
 	uint8  m_nFlag;                          // 0x18
+#ifdef NOLFSRC_64
+	uint8 m_pad_19[0xb];
+#else
 	uint8  m_pad_19[0x20 - 0x19];
+#endif
 };                                           // 0x20
 
 
@@ -202,13 +210,21 @@ public:
 	virtual LTBOOL Load();
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x40];
+#else
 	uint8  m_pad_04[0x40 - 0x04];
+#endif
 	// 0x40 -- the "wanted since the last sweep" mark.  0x00480a7d sets it
 	// when the manager hands back a sample that is already loaded (this
 	// file), 0x00481c60 clears it for every sample and 0x00481ca0 refuses to
 	// free a sample whose mark is set.  Name by address; clientsoundmgr.cpp's.
 	uint32 m_nUnknown40;                     // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x84];
+#else
 	uint8  m_pad_44[0x98 - 0x44];
+#endif
 	// 0x98 -- this sample's place on the manager's list at 0x2a8.
 	// 0x00480ae7 ties it on with dl_AddTail and 0x00480b34 takes it off.
 	LTLink m_MgrLink;                        // 0x98
@@ -243,7 +259,11 @@ public:
 public:
 	uint32 m_Type;                           // 0x04
 	CSoundDataQ480* m_pData;                 // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x8];
+#else
 	uint8  m_pad_0c[0x10 - 0x0c];
+#endif
 	// 0x10 -- bit 4 (0x10) is the game-owns-this-handle bit
 	// (clientsoundmgr.cpp).  ReleaseSoundHandle below is the function that
 	// CLEARS it, which is what the SDK header says ReleaseSoundHandle means.
@@ -308,12 +328,24 @@ public:
 	uint8  m_pad_04[0x124 - 0x04];
 	void*  m_pSoundSys;                       // 0x124
 	uint32 m_Unknown128;                      // 0x128
+#ifdef NOLFSRC_64
+	uint8 m_pad_12c[0x14c];
+#else
 	uint8  m_pad_12c[0x25c - 0x12c];
+#endif
 	LTList m_3DVoiceList;                     // 0x25c  count 0x25c, head 0x260
+#ifdef NOLFSRC_64
+	uint8 m_pad_26c[0x30];
+#else
 	uint8  m_pad_26c[0x284 - 0x26c];
+#endif
 	ObjectBankQ480 m_SoundDataBank;           // 0x284  (0x24 bytes)
 	LTList m_SoundDataList;                   // 0x2a8  count 0x2a8, head 0x2ac
+#ifdef NOLFSRC_64
+	uint8 m_pad_2b8[0x8b8];
+#else
 	uint8  m_pad_2b8[0x72c - 0x2b8];
+#endif
 
 	// ---- the listener block ---------------------------------------------
 	//

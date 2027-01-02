@@ -102,9 +102,17 @@ class LAInfo;
 class LightAnim
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8    m_pad_00[0x28];
+#endif
 	uint32   m_nFrames;                      // 0x28
+#ifdef NOLFSRC_64
+	uint8 m_pad_2c[0x3c];
+#else
 	uint8    m_pad_2c[0x60 - 0x2c];
+#endif
 };
 
 // 0x00435230 -- serverlightanim.cpp's la_GetInfo, __cdecl (pAnim, pInfo).
@@ -116,7 +124,11 @@ void la_GetInfo(LightAnim* pAnim, LAInfo* pInfo);
 class CClientMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8       m_pad_00[0x08];
+#endif
 	LightAnim*  m_pLightAnims;               // 0x08
 	uint32      m_nLightAnims;               // 0x0c
 	// 0x00425580, thiscall (entry): tell the renderer an entry changed.
@@ -367,11 +379,19 @@ public:
 		return nLeft;
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x50];
+#else
 	uint8   m_pad_04[0x34 - 0x04];
+#endif
 	uint16  m_DataLen;                       // 0x34
 	uint16  m_MaxDataLen;                    // 0x36
 	uint16  m_Pos;                           // 0x38
+#ifdef NOLFSRC_64
+	uint8 m_pad_3a[0x32];
+#else
 	uint8   m_pad_3a[0x54 - 0x3a];
+#endif
 	uint8*  m_pData;                         // 0x54
 };
 
@@ -710,7 +730,11 @@ public:
 
 public:
 	CNode*     m_pNext;        // 0x00  stepped by `mov (%esi),%esi`
+#ifdef NOLFSRC_64
+	size_t     m_Unknown04;    // 0x04  (really a pointer)
+#else
 	uint32     m_Unknown04;    // 0x04
+#endif
 	CNodeText  m_Value;        // 0x08  the token text, atoi'd/atof'd below
 	CNodeList  m_Children;     // 0x0c  head returned bare by 0x00491a90
 	CNodeList  m_Sections;     // 0x18

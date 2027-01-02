@@ -89,14 +89,22 @@ class CClientMgr;
 // reads a `char*` out of +0x14 of exactly this record, and so does ours.
 struct LTCommandVar
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x14];
+#endif
 	char*  m_pStringVal;                     // 0x14
 };
 
 // Opaque; only its ADDRESS inside the manager is ever taken.
 struct ConsoleState
 {
+#ifdef NOLFSRC_64
+	uint8 m_Opaque[0x8];
+#else
 	uint8 m_Opaque[4];
+#endif
 };
 
 // 0x0041b3e0, __cdecl.  Two arguments; the state first.
@@ -105,7 +113,11 @@ extern LTCommandVar* cc_FindConsoleVar(ConsoleState* pState, char* pName);
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1a00];
+#else
 	uint8        m_pad_0000[0x1268];
+#endif
 	// The SERVER's console state, mirrored into the client manager -- this
 	// is the copy GetServerConVarValue* reads, and it is a different
 	// object from the client's own (0x004b2f00, a file-scope global).
@@ -120,7 +132,11 @@ public:
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x220];
+#else
 	uint8  m_pad_000[0x148];
+#endif
 	uint32 m_Unknown148;                      // 0x148  0x004b44a0
 };
 extern RenderStruct g_RenderStruct;           // 0x004b4358
@@ -584,7 +600,11 @@ public:
 public:
 	CUnknown4789A0Entry m_First;              // 0x00
 	CUnknown4789A0Entry m_Rest[2];            // 0x0c, 0x18
+#ifdef NOLFSRC_64
+	size_t              m_nCount;             // 0x24
+#else
 	uint32              m_nCount;             // 0x24
+#endif
 };
 
 // WHAT PINS IT
@@ -716,7 +736,11 @@ class CUnknown48CCE0BaseA
 {
 public:
 	void* m_pUnknown04;                       // 0x04 in the derived object
+#ifdef NOLFSRC_64
+	uint32 m_pUnknown08;                      // 0x08  a count
+#else
 	void* m_pUnknown08;                       // 0x08
+#endif
 };
 
 // The second base: 0x5c bytes, a default constructor at 0x0048c780 (it
@@ -728,7 +752,11 @@ public:
 	CUnknown48CCE0BaseB();                    // 0x0048c780
 	void Term();                              // 0x0048c930
 
+#ifdef NOLFSRC_64
+	uint8 m_Storage[0x88];
+#else
 	uint8 m_Storage[0x68 - 0x0c];
+#endif
 };
 
 class CUnknown48CCE0 : public CUnknown48CCE0BaseA, public CUnknown48CCE0BaseB
@@ -835,10 +863,18 @@ class CUnknown41D040
 public:
 	void GetTextRect(LTRect* pRect);          // 0x0041d040
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x278];
+#else
 	uint8                 m_pad_000[0x268];
+#endif
 	CUnknown41D040Screen* m_pScreen;          // 0x268
 	LTRect                m_rcConsole;        // 0x26c
+#ifdef NOLFSRC_64
+	uint8 m_pad_27c[0x2a];
+#else
 	uint8                 m_pad_27c[0x2a2 - 0x27c];
+#endif
 	uint16                m_nLineHeight;      // 0x2a2
 };
 

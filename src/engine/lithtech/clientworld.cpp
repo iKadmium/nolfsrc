@@ -762,7 +762,11 @@ void CObj4a2078View::Forward34(void* pA, void* pB)
 class CFnTable178View
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2f0];
+#else
 	uint8 m_pad_000[0x178];
+#endif
 	void  (*m_pfnFree0178)(void* hHandle);   // +0x178
 };
 
@@ -876,7 +880,11 @@ public:
 class CClientMgr61cView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x820];
+#else
 	uint8               m_pad_000[0x61c];
+#endif
 	CClientHost61cView* m_p61c;              // +0x61c
 };
 
@@ -895,10 +903,22 @@ public:
 public:
 	uint8              m_pad_000[0x04];
 	uint32             m_n004;               // +0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_008[0x8];
+#else
 	uint8              m_pad_008[0x0c - 0x08];
+#endif
 	CClientMgr61cView* m_pClientMgr;         // +0x0c
+#ifdef NOLFSRC_64
+	size_t             m_n010;               // +0x10  (really a pointer)
+#else
 	uint32             m_n010;               // +0x10
+#endif
+#ifdef NOLFSRC_64
+	size_t             m_n014;               // +0x14  (really a pointer)
+#else
 	uint32             m_n014;               // +0x14
+#endif
 	uint32             m_nMode018;           // +0x18
 };
 
@@ -1003,7 +1023,11 @@ public:
 
 public:
 	CLockedItemView*  m_pNext;               // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_004[0x8];
+#else
 	uint8             m_pad_004[0x08 - 0x04];
+#endif
 	void*             m_pData;               // +0x08
 	CLockedOwnerView* m_pOwner;              // +0x0c
 	uint32            m_nRefs;               // +0x10
@@ -1024,7 +1048,11 @@ public:
 public:
 	CRITICAL_SECTION m_CS;                   // +0x00  (0x18 bytes)
 	CLockedItemView* m_pItems;               // +0x18
+#ifdef NOLFSRC_64
+	uint8 m_pad_01c[0x28];
+#else
 	uint8            m_pad_01c[0x30 - 0x1c];
+#endif
 	uint32           m_nLimit;               // +0x30
 };
 

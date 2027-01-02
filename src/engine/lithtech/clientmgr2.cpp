@@ -81,35 +81,67 @@ class CNetMgrQ2C
 public:
 	LTRESULT SendTo(void* pMsg, uint32 nConnID, uint32 nFlags);     // 0x00456360
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xe8];
+#else
 	uint8            m_pad_00[0xb4];
+#endif
 	class CClientShell* m_pClientShell;           // 0x0b4
+#ifdef NOLFSRC_64
+	uint8 m_pad_b8[0x70];
+#else
 	uint8            m_pad_b8[0x104 - 0xb8];
+#endif
 };
 
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x95];
+#else
 	uint8            m_pad_00[0x6c];
+#endif
 	CWorldTreeQ2C    m_World;                     // 0x00006c  (clientmgr.h)
+#ifdef NOLFSRC_64
+	uint8 m_pad_6d[0x173];
+#else
 	uint8            m_pad_6d[0x1c8 - 0x6d];
+#endif
 	// The renderer's per-world object.  Made by the render-DLL entry at
 	// 0x004b43d4 and given back through 0x004b43d8; null while there is no
 	// render DLL, which is the whole of what CreateRenderWorld tests.
 	void*            m_pRenderWorld;              // 0x0001c8
+#ifdef NOLFSRC_64
+	uint8 m_pad_1cc[0x28];
+#else
 	uint8            m_pad_1cc[0x1ec - 0x1cc];
+#endif
 	// Passed by address to 0x0045bde0 (identical, the shared object
 	// manager's unlink-and-free) as sub_411bf0's last act.
+#ifdef NOLFSRC_64
+	uint8 m_ObjectMgr1ec[0x2a0];
+#else
 	uint8            m_ObjectMgr1ec[0x40c - 0x1ec]; // 0x0001ec
+#endif
 	// Eleven sixteen-byte records.  Nothing here reads inside one — the
 	// bound is the shipped `cmp $0xb0,%esi` against a `add $0x10` stride,
 	// so the count and the width are proven and the contents are not.
+#ifdef NOLFSRC_64
+	uint8 m_Records40c[0x160];
+#else
 	uint8            m_Records40c[0xb0];          // 0x00040c
+#endif
 	// The message object helper clientmgr3.cpp news up for this field
 	// (0x00415560 is its constructor); 0x00411440 hands it to a packet.
 	class CClientMsgObjectHelper* m_pObjectHelper; // 0x0004bc
 	// Reached only as `m_pUnknown4c0->m_Unknown0c` by one vtable slot.
 	class CUnknown4C0* m_pUnknown4c0;             // 0x0004c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c4[0x50];
+#else
 	uint8            m_pad_4c4[0x504 - 0x4c4];
+#endif
 	// CClientMgr::Init zeroes this and slot 1 of the 0x508 object hands out
 	// its ADDRESS; slot 2 (0x00415760) dereferences it and writes +0x18 and
 	// +0x10 through it, so it is a POINTER to ltbasedefs.h's CollisionInfo
@@ -124,12 +156,24 @@ public:
 	// took this TU from 13 matched to 19.
 	class CClientCSBase* m_pCSBase;               // 0x000508
 	CNetMgrQ2C       m_NetMgr;                    // 0x00050c
+#ifdef NOLFSRC_64
+	uint8 m_pad_610[0x18];
+#else
 	uint8            m_pad_610[0x61c - 0x610];
+#endif
 	IClientShell*    m_pClientShell;              // 0x00061c  (clientmgr.h)
+#ifdef NOLFSRC_64
+	uint8 m_pad_620[0xe68];
+#else
 	uint8            m_pad_620[0xf84 - 0x620];
+#endif
 	// The music DLL's interface struct and the DLL name, both filled by
 	// InitMusic (0x00410380) and handed to music_Init (wmrotate.cpp).
+#ifdef NOLFSRC_64
+	uint8 m_MusicStruct[0x84];
+#else
 	uint8            m_MusicStruct[0xff4 - 0xf84]; // 0x000f84
+#endif
 	char             m_szMusicDLL[0x100];         // 0x000ff4
 	// The loaded models: a bare LTLink head, each Model on it by the link
 	// at its own +0x08 (FreeUnusedModels, 0x004114a0).
@@ -140,27 +184,47 @@ public:
 	// LTList::LTList() (see the note at the foot of this file).
 	LTList           m_List1100;                  // 0x001100
 	LTList           m_List1110;                  // 0x001110
+#ifdef NOLFSRC_64
+	uint8 m_pad_1120[0x60];
+#else
 	uint8            m_pad_1120[0x1160 - 0x1120];
+#endif
 	// Fifteen dwords set to -1 both by CClientMgr::Term (0x00410f42) and by
 	// the connection teardown below, with the same `rep stos` count.
 	int32            m_Handles1160[15];           // 0x001160
 	uint8            m_pad_119c[0x11d8 - 0x119c];
+#ifdef NOLFSRC_64
+	size_t           m_Unknown11d8;               // 0x0011d8  zeroed by the ctor  (really a pointer)
+#else
 	uint32           m_Unknown11d8;               // 0x0011d8  zeroed by the ctor
+#endif
 	// The server-id -> object table sub_411a70 fills: eight-byte records,
 	// a used byte at +0 and the object at +4 (0x00411b10 / 0x00411b27).
 	class CObjMapEntryQ5* m_pObjMap11dc;          // 0x0011dc
+#ifdef NOLFSRC_64
+	uint8 m_pad_11e0[0x94];
+#else
 	uint8            m_pad_11e0[0x1258 - 0x11e0];
+#endif
 	// The frame's elapsed time in seconds; csvis.cpp's walks turn it into
 	// milliseconds with `* 1000.0f` (0x004a1afc) and __ftol.
 	float            m_fFrameTime;                // 0x001258
 	uint8            m_pad_125c[0x1264 - 0x125c];
 	// A plain chain, not an LTList: the walk below follows +0x04 to null.
 	class CChain1264* m_pChain1264;               // 0x001264
+#ifdef NOLFSRC_64
+	uint8 m_Sub1268[0x300];
+#else
 	uint8            m_Sub1268[0x1518 - 0x1268];  // 0x001268  passed by address
+#endif
 	// Set to 1 at the end of CClientMgr::Init and the only gate on the
 	// console file being run.
 	LTBOOL           m_bConsoleReady;             // 0x001518
+#ifdef NOLFSRC_64
+	uint8 m_pad_151c[0xd10];
+#else
 	uint8            m_pad_151c[0x21ac - 0x151c];
+#endif
 	// A 16-bit counter that skips 0xffff: see NextFrameCode (0x00411450).
 	uint16           m_nFrameCode;                // 0x0021ac
 
@@ -211,7 +275,11 @@ class CDemoMgrQ2C
 public:
 	void     Stop();                                                     // 0x0042c2a0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x98];
+#else
 	uint8 m_pad_00[0x1610 - 0x158c];
+#endif
 };
 
 class CClientMgrTail
@@ -240,19 +308,35 @@ public:
 	void**           m_pVtable00;                 // 0x000  &0x004a1d18
 	void**           m_pVtable04;                 // 0x004  &0x004a1d40
 	uint8            m_pad_08[0x30 - 0x08];
+#ifdef NOLFSRC_64
+	size_t           m_Unknown30;                 // 0x030  set, never read here  (really a pointer)
+#else
 	uint32           m_Unknown30;                 // 0x030  set, never read here
+#endif
 	// The third argument of every send through the manager's CNetMgr, and
 	// the only thing 0x00413cd0 varies.
 	uint32           m_nConnID;                   // 0x034
+#ifdef NOLFSRC_64
+	uint8 m_pad_38[0x54];
+#else
 	uint8            m_pad_38[0x6c - 0x38];
+#endif
 	// Forced to 0xffff immediately before the teardown at 0x00414900.
 	uint16           m_Unknown6c;                 // 0x06c
+#ifdef NOLFSRC_64
+	uint8 m_pad_6e[0x16];
+#else
 	uint8            m_pad_6e[0x78 - 0x6e];
+#endif
 	CClientMgrView*  m_pClientMgr;                // 0x078
 	// DoLoadWorld's last act is to set this to 1, and UnloadWorld's first
 	// is to test it and clear it, so it is the "a world is up" flag.
 	LTBOOL           m_bWorldLoaded;              // 0x07c
+#ifdef NOLFSRC_64
+	uint8 m_pad_80[0x14];
+#else
 	uint8            m_pad_80[0x8c - 0x80];
+#endif
 	void*            m_pUnknown8c;                // 0x08c
 
 	// 0x00413310
@@ -335,7 +419,11 @@ public:
 class CSurfaceView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8           m_pad_00[0x04];
+#endif
 	CSurfaceView*   m_pNext;                      // 0x04
 	void*           m_pSysMem;                    // 0x08
 	void*           m_pRenderData;                // 0x0c  (clientmgr.h)
@@ -349,13 +437,21 @@ public:
 class CClientObjIDView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x13c];
+#else
 	uint8   m_pad_00[0xb8];
+#endif
 	uint16  m_nServerID;                          // 0x0b8
 	uint8   m_pad_ba[0xbc - 0xba];
 	// ltbasedefs.h's OT_ type; movsbl at 0x0045bdea, so signed.  Read only
 	// by sub_411bf0 below (OT_MODEL == 1).
 	char    m_ObjectType;                         // 0x0bc
+#ifdef NOLFSRC_64
+	uint8 m_pad_bd[0x107];
+#else
 	uint8   m_pad_bd[0x180 - 0xbd];
+#endif
 	// Bit 0 gates IClientShell::OnObjectRemove in sub_411bf0 (0x00411c15).
 	uint32  m_ClientFlags180;                     // 0x180
 };
@@ -423,16 +519,36 @@ class RenderStruct;
 extern RenderStruct g_RenderStruct;               // 0x004b4358  (clientrender.cpp)
 struct RenderStructViewQ2C
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x80];
+#else
 	uint8   m_pad_000[0x44];
+#endif
 	int     m_bInited;                                       // 0x044  0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_048[0x44];
+#else
 	uint8   m_pad_048[0x7c - 0x48];
+#endif
 	void*   (*CreateWorld)(RenderWorldRequest* pRequest);    // 0x07c  0x004b43d4
 	void    (*DestroyWorld)(void* pRenderWorld);             // 0x080  0x004b43d8
+#ifdef NOLFSRC_64
+	uint8 m_pad_084[0x58];
+#else
 	uint8   m_pad_084[0xb0 - 0x84];
+#endif
 	LTBOOL  (*RenderScene)(SceneDescQ5* pScene);             // 0x0b0  0x004b4408
+#ifdef NOLFSRC_64
+	uint8 m_pad_0b4[0x88];
+#else
 	uint8   m_pad_0b4[0xf8 - 0xb4];
+#endif
 	void    (*ReadConsoleVars)();                            // 0x0f8  0x004b4450
+#ifdef NOLFSRC_64
+	uint8 m_pad_0fc[0x5c];
+#else
 	uint8   m_pad_0fc[0x14c - 0xfc];
+#endif
 	uint32  m_dwDirtyFlags;                                  // 0x14c  0x004b44a4
 };
 #define g_RenderStructQ2C (*(RenderStructViewQ2C*)&g_RenderStruct)
@@ -773,7 +889,11 @@ public:
 	void ProcessMessage(CThreadMessageView* pMsg);                  // 0x004156a0
 	void LoadModel(void* pFileRec);                                 // 0x004156d0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xa8];
+#else
 	uint8            m_pad_00[0x60];              // vptr + LThread
+#endif
 	CClientMgrView*  m_pClientMgr;                // 0x60
 };
 
@@ -846,7 +966,11 @@ class CClientMsgImplQ411
 public:
 	void*                   m_pVtable;                              // 0x00
 	CClientMsgObjectHelper* m_pObjectHelper;                        // 0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x2c];
+#else
 	uint8                   m_pad_08[0x20 - 0x08];
+#endif
 
 	void SetObjectHelper(CClientMsgObjectHelper* p) { m_pObjectHelper = p; }
 };
@@ -858,9 +982,17 @@ public:
 	virtual uint32  AddRef();                                       // slot 1
 	virtual uint32  Release();                                      // slot 2
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8                   m_pad_04[0x08 - 0x04];
+#endif
 	CClientMsgImplQ411      m_Message;                              // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_28[0x18];
+#else
 	uint8                   m_pad_28[0x40 - 0x28];
+#endif
 	uint32                  m_Flags;                                // 0x40
 };
 
@@ -997,11 +1129,19 @@ class CModelQ411
 public:
 	virtual ~CModelQ411();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8   m_pad_04[0x08 - 0x04];
+#endif
 	LTLink  m_Link;                                 // 0x008
 	uint8   m_pad_14[0x20 - 0x14];
 	uint32  m_Flags;                                // 0x020
+#ifdef NOLFSRC_64
+	uint8 m_pad_24[0x2b4];
+#else
 	uint8   m_pad_24[0x208 - 0x24];
+#endif
 	uint32  m_RefCount;                             // 0x208
 };
 
@@ -1010,7 +1150,11 @@ class CModelObjQ411
 public:
 	uint8       m_pad_000[0xb8];
 	uint16      m_nServerID;                        // 0x0b8
+#ifdef NOLFSRC_64
+	uint8 m_pad_0ba[0x126];
+#else
 	uint8       m_pad_0ba[0x1dc - 0xba];
+#endif
 	CModelQ411* m_pModel;                           // 0x1dc
 };
 
@@ -1141,11 +1285,23 @@ struct SceneDescQ5
 class CCameraQ5
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x120];
+#else
 	uint8        m_pad_00[0x9c];
+#endif
 	LTRotation   m_Rotation;                       // 0x09c
+#ifdef NOLFSRC_64
+	uint8 m_pad_ac[0x128];
+#else
 	uint8        m_pad_ac[0x18c - 0xac];
+#endif
 	LTVector     m_Pos;                            // 0x18c
+#ifdef NOLFSRC_64
+	uint8 m_pad_198[0x14];
+#else
 	uint8        m_pad_198[0x1a8 - 0x198];
+#endif
 	LTRect       m_Rect;                           // 0x1a8
 	float        m_xFov, m_yFov;                   // 0x1b8
 	LTBOOL       m_bFullScreen;                    // 0x1c0
@@ -1191,7 +1347,11 @@ public:
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x78];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	int    m_Width;                            // 0x03c
 	int    m_Height;                           // 0x040
 };
@@ -1361,14 +1521,22 @@ class CObjMapEntryQ5
 {
 public:
 	uint8             m_bUsed;                     // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_01[0x7];
+#else
 	uint8             m_pad_01[3];
+#endif
 	CClientObjIDView* m_pObj;                      // 0x04
 };
 
 class CClientCreateRequestQ5
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8               m_pad_00[0x24];            // the three file refs
+#endif
 	ObjectCreateStruct* m_pStruct;                 // 0x24
 };
 
@@ -1820,7 +1988,11 @@ void CClientShell::sub_4143f0()
 class CArray18C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c8];
+#else
 	uint8   m_pad_00[0x18c];
+#endif
 	void**  m_ppItems;                            // 0x18c
 	uint32  m_nItems;                             // 0x190
 };
@@ -1868,7 +2040,11 @@ public:
 	uint32 m_Flags;                          // 0x38
 	uint8  m_pad_3c[0x3e - 0x3c];
 	uint16 m_iTexture;                       // 0x3e
+#ifdef NOLFSRC_64
+	uint8 m_pad_40[0xc];
+#else
 	uint8  m_pad_40[0x48 - 0x40];
+#endif
 };
 
 class CWtWorldView
@@ -2266,7 +2442,11 @@ typedef void (*AnimKeyCallbackFn)(CAnimTrackerView* pTracker, CAnimKeyFrameView*
 class CAnimTrackerView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8             m_pad_00[0x04];
+#endif
 	CAnimTrackerView* m_pNext;               // 0x04
 	class CKeyObjectView* m_pObject;         // 0x08
 	AnimKeyCallbackFn m_KeyCallback;         // 0x0c
@@ -2539,7 +2719,11 @@ LTBOOL surface_RestoreAll()
 class CSurfaceRenderView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xe0];
+#else
 	uint8   m_pad_00[0xd4];
+#endif
 	void*  (*LockSurface)(void* pRenderData);                       // 0x0d4
 	void   (*UnlockSurface)(void* pRenderData);                     // 0x0d8
 };
@@ -2649,7 +2833,11 @@ LTBOOL r_UnpublishRenderStruct()
 class LTCommandVarQ40F
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x14];
+#endif
 	char*  m_pStringVal;                     // 0x14
 };
 
@@ -2880,11 +3068,23 @@ struct CFmNetFileRecView
 class CFileMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x50];
+#else
 	uint8             m_pad_000[0x28];
+#endif
 	CFmStructBankView m_FileRecBank;         // 0x028  (CluFileRecBank::m_Bank)
+#ifdef NOLFSRC_64
+	uint8 m_pad_044[0x18];
+#else
 	uint8             m_pad_044[0x4c - 0x44];
+#endif
 	CFmStructBankView m_NetFileRecBank;      // 0x04c  (CluNetFileRecBank::m_Bank)
+#ifdef NOLFSRC_64
+	uint8 m_pad_068[0x10];
+#else
 	uint8             m_pad_068[0x6c - 0x68];
+#endif
 	void*             m_pCacheTree;          // 0x06c
 	LTLink            m_ByID[100];           // 0x070
 	LTLink            m_ByName[200];         // 0x520

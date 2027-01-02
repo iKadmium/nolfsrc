@@ -176,7 +176,11 @@ struct CluQueueDesc
 	void  (*m_pfn0c)();
 	void  (*m_pfn10)();
 	void*  m_pNetMgr;
+#ifdef NOLFSRC_64
+	size_t    m_nUnknown18;
+#else
 	int    m_nUnknown18;
+#endif
 };
 
 void* clu_sub_42f740(CluQueueDesc* pDesc);                   // 0x0042f740
@@ -189,7 +193,11 @@ void  clu_sub_42f7d0(void* pQueue, void* pUser);             // 0x0042f7d0
 // 0x00420cd0 closes one; 0x00420d30 answers the type word a tree opens with
 // (1 for a plain directory) or 1 when there is no tree; 0x00420d50 fills a
 // 0x110-byte find record for one name inside one tree.
+#ifdef NOLFSRC_64
+struct CluFileInfo { void* m_Data[0x118 / 8]; };
+#else
 struct CluFileInfo { uint8 m_Data[0x110]; };
+#endif
 
 int  clu_fs_OpenTree(char* pName, void** ppTree);            // 0x00420b70
 void clu_fs_CloseTree(void* pTree);                          // 0x00420cd0
@@ -211,7 +219,11 @@ public:
 	uint32 m_StructSize;                     // +0x00
 	uint32 m_Unknown04;                      // +0x04
 	uint32 m_GrowCount;                      // +0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // +0x18
 };
 
@@ -409,9 +421,17 @@ public:
 // would have gone through `mov (%eax),%ecx` first.
 struct CluMusicMgrView
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x60];
+#else
 	uint8 m_pad_00[0x44];
+#endif
 	void (*m_pfnUnknown44)(int);             // 0x44
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0x28];
+#else
 	uint8 m_pad_48[0x5c - 0x48];
+#endif
 	void* m_pUnknown5c;                      // 0x5c
 };
 
@@ -419,7 +439,11 @@ struct CluMusicMgrView
 // the one entry ClearInput calls: `call *0x1c(%eax)` with nothing pushed.
 struct CluInputView
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x38];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	void (*m_pfnClearInput)();               // 0x1c
 };
 
@@ -434,20 +458,52 @@ public:
 	// clientmgr3.cpp's CCmgClientMgr::UpdateCounters.  __thiscall.
 	void     UpdateCounters(LTBOOL bForce);                  // 0x00410860
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x6a8];
+#else
 	uint8            m_pad_000[0x50c];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_NetMgr[0x178];
+#else
 	uint8            m_NetMgr[0x61c - 0x50c];        // 0x50c
+#endif
 	CluClientShell*  m_pClientShell;                 // 0x61c
+#ifdef NOLFSRC_64
+	uint8 m_pad_620[0x158];
+#else
 	uint8            m_pad_620[0x774 - 0x620];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_SoundMgr[0x128];
+#else
 	uint8            m_SoundMgr[0x898 - 0x774];      // 0x774
+#endif
 	void*            m_pUnknown898;                  // 0x898
+#ifdef NOLFSRC_64
+	uint8 m_pad_89c[0xe90];
+#else
 	uint8            m_pad_89c[0x11d0 - 0x89c];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_Version[0x3a8];
+#else
 	uint8            m_Version[0x1508 - 0x11d0];     // 0x11d0
+#endif
 	// clientmgr.h's m_pInput: a table of plain cdecl function pointers.
 	CluInputView*    m_pInput;                       // 0x1508
+#ifdef NOLFSRC_64
+	uint8 m_pad_150c[0x10c];
+#else
 	uint8            m_pad_150c[0x15a4 - 0x150c];
+#endif
 	// Inside clientmgr3.cpp's CCmgDemoMgr (0x158c) at its +0x18.
 	uint32           m_Unknown15a4;                  // 0x15a4
+#ifdef NOLFSRC_64
+	uint8 m_pad_15a8[0x78];
+#else
 	uint8            m_pad_15a8[0x1614 - 0x15a8];
+#endif
 	CluUnknown1614*  m_pUnknown1614;                 // 0x1614
 };
 
@@ -632,7 +688,11 @@ struct CluRenderStructView
 {
 	uint8 m_pad_00[0x44];
 	int   m_bInited;                                         // +0x44  0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0xb8];
+#else
 	uint8 m_pad_48[0xf4 - 0x48];
+#endif
 	void (*m_pfnMakeScreenShot)(char* pFilename);            // +0xf4  0x004b444c
 };
 extern char  g_szScreenshotName[];           // 0x004a9f18
@@ -1848,7 +1908,11 @@ struct CluTreeNode
 // The 0x20-byte record, hashed by path into m_ByName.
 struct CluFileRec
 {
+#ifdef NOLFSRC_64
+	size_t m_nUnknown00;                     // 0x00  cleared, never written  (really a pointer)
+#else
 	uint32 m_nUnknown00;                     // 0x00  cleared, never written
+#endif
 	LTLink m_Link;                           // 0x04  m_pData points at the record
 	void*  m_pTree;                          // 0x10
 	uint16 m_nUnknown14;                     // 0x14  set to 0xffff at birth

@@ -154,7 +154,11 @@ void con_Sub41b870(int nValue);                                  // 0x0041b870
 class ConsoleStateView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x90];
+#else
 	uint8  m_pad_00[0x4c];
+#endif
 };
 
 // The record it hands back.  Only +0x14 is read in this run, and
@@ -163,7 +167,11 @@ public:
 class LTCommandVarView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x14];
+#endif
 	char*  m_pStringVal;                     // 0x14
 };
 
@@ -187,7 +195,11 @@ extern ConsoleState g_ClientConsoleState;                        // 0x004b2f00
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x80];
+#else
 	uint8  m_pad_00[0x44];
+#endif
 	int    m_bInited;                        // 0x044  0x004b439c
 };
 extern RenderStruct g_RenderStruct;          // 0x004b4358
@@ -268,23 +280,43 @@ struct CPolyVertQ407
 
 struct CPolyQ407
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x4c];
+#else
 	uint8         m_pad_00[0x40];
+#endif
 	uint16        m_iNextPoly;               // 0x40  0xffff ends the chain
+#ifdef NOLFSRC_64
+	uint8 m_pad_42[0x12];
+#else
 	uint8         m_pad_42[0x50 - 0x42];
+#endif
 	uint16        m_nVerts;                  // 0x50
+#ifdef NOLFSRC_64
+	uint8 m_pad_52[0x6];
+#else
 	uint8         m_pad_52[0x54 - 0x52];
+#endif
 	CPolyVertQ407 m_Verts[1];                // 0x54
 };
 
 struct CWorldBspQ407
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xe8];
+#else
 	uint8       m_pad_00[0xa0];
+#endif
 	CPolyQ407** m_Polies;                    // 0xa0
 };
 
 struct CSurfaceQ407
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x58];
+#else
 	uint8  m_pad_00[0x40];
+#endif
 	uint16 m_iFirstPoly;                     // 0x40  0xffff: no polies
 };
 
@@ -292,9 +324,17 @@ struct CSurfaceQ407
 class CClientMgrQ407
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x210];
+#else
 	uint8 m_pad_0000[0x1cc];
+#endif
 	void* m_pUnknown1cc;                     // 0x1cc  (tested only)
+#ifdef NOLFSRC_64
+	uint8 m_pad_01d0[0x1ad8];
+#else
 	uint8 m_pad_01d0[0x150c - 0x1d0];
+#endif
 	void* m_pConnection;                     // 0x150c (clientmgr.h's name)
 };
 
@@ -354,7 +394,11 @@ class CClientMgrQ42D;
 class CClientMgrQ42D
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1d28];
+#else
 	uint8 m_pad_0000[0x1534];
+#endif
 	void* m_pFileMgr;                        // 0x1534
 };
 
@@ -422,7 +466,11 @@ struct CFileIdentQ42E
 // tree at +0x10 is read here.
 struct CFileRecQ42E
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8 m_pad_00[0x10];
+#endif
 	void* m_pTree;                           // 0x10
 };
 
@@ -511,9 +559,17 @@ public:
 	// why `this` is pushed LAST.
 	LTRESULT SetupError(LTRESULT dResult, ...);         // 0x0041fc60
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x640];
+#else
 	uint8  m_pad_0000[0x4c0];
+#endif
 	void*  m_p4c0;                           // 0x4c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_04c4[0x1c0];
+#else
 	uint8  m_pad_04c4[0x610 - 0x4c4];
+#endif
 	void*  m_hResModule;                     // 0x610
 	void*  m_hLocResModule;                  // 0x614
 	void*  m_pShellModule;                   // 0x618
@@ -1527,7 +1583,11 @@ extern "C" int  sub_42f4d0(SurfaceData* pSurfaceData, void* pData);  // 0x0042f4
 class CClientMgrFrameView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x19ec];
+#else
 	uint8  m_pad_00[0x1258];
+#endif
 	float  m_FrameTime;                      // 0x1258
 };
 
@@ -1975,14 +2035,22 @@ class CClientMgrView;
 class CList11d8Node
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8          m_pad_00[0x0c];
+#endif
 	CList11d8Node* m_pNext;                  // 0x0c
 };
 
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1948];
+#else
 	uint8          m_pad_00[0x11d8];
+#endif
 	CList11d8Node* m_pList11d8;              // 0x11d8
 };
 
@@ -2032,12 +2100,20 @@ public:
 class CRecordQueueView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x60];
+#else
 	uint8  m_pad_00[0x3c];
+#endif
 	LTLink m_Head;                           // 0x3c
 	uint32 m_nUnknown48;                     // 0x48
 	uint32 m_nUnknown4c;                     // 0x4c
 	uint32 m_nUnknown50;                     // 0x50
+#ifdef NOLFSRC_64
+	uint8 m_pad_54[0x4c];
+#else
 	uint8  m_pad_54[0x80 - 0x54];
+#endif
 	uint32 m_nUnknown80;                     // 0x80
 };
 
@@ -2110,7 +2186,11 @@ public:
 	uint16     m_nUnknown04;                 // 0x04
 	uint16     m_nUnknown06;                 // 0x06
 	CHookFuncs m_Funcs;                      // 0x08 .. 0x23
+#ifdef NOLFSRC_64
+	size_t     m_nUnknown24;                 // 0x24
+#else
 	uint32     m_nUnknown24;                 // 0x24
+#endif
 };
 
 // Defined here, next to the log's file handle (0x004b3318, zeroed .bss):

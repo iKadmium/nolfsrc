@@ -176,7 +176,11 @@ class CFileRecQ474
 {
 public:
 	void*  m_pData;                           // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x25];
+#else
 	uint8  m_pad_04[0x19 - 0x04];
+#endif
 	uint8  m_Flags19;                         // 0x19  bit 0
 	uint8  m_pad_1a[0x1c - 0x1a];
 	char*  m_pName;                           // 0x1c
@@ -251,28 +255,52 @@ public:
 	// +0x08, and +0x10 (which commonmodel.h already names "the model's own
 	// address, stored by the constructor") is that link's m_pData.  So
 	// +0x08..+0x13 is one LTLink and +0x14 is the keyed-list head.
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	LTLink m_Link;                                             // 0x08
 	LTLink m_CleanupHead;                                      // 0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_20[0x88];
+#else
 	uint8  m_pad_20[0x80 - 0x20];
+#endif
 	// The model's property text, handed to the command parser at
 	// 0x0047774c.
 	void*  m_pProps;                                           // 0x80
+#ifdef NOLFSRC_64
+	uint8 m_pad_84[0x50];
+#else
 	uint8  m_pad_84[0xc0 - 0x84];
+#endif
 	// Written at 0x00477787 from the "FadeSpriteTex" property.
 	void*  m_pFadeSpriteTex;                                   // 0xc0
+#ifdef NOLFSRC_64
+	uint8 m_pad_c4[0xb8];
+#else
 	uint8  m_pad_c4[0x16c - 0xc4];
+#endif
 	// The node count every tracker's two indices are range-checked against
 	// (0x00477913, 0x0047797a).
 	uint32 m_nNodes;                                           // 0x16c
+#ifdef NOLFSRC_64
+	uint8 m_pad_170[0x110];
+#else
 	uint8  m_pad_170[0x208 - 0x170];
+#endif
 	// Bumped at 0x004779db and dropped at 0x004778c6 / 0x00477b6e.
 	uint32 m_nCacheCount;                                      // 0x208
 	// sizeof(Model) is 0x2c4, read straight off the allocation size this
 	// class is built with: `push $0x2c4` at 0x0047744b feeds operator new at
 	// 0x00477480.  Nothing in this run reaches past m_nCacheCount, so the
 	// remaining 0xb8 bytes are unnamed rather than guessed.
+#ifdef NOLFSRC_64
+	uint8 m_pad_20c[0xd8];
+#else
 	uint8  m_pad_20c[0x2c4 - 0x20c];
+#endif
 };
 
 // 0x0043c500 / 0x0043c580 -- make a link round a pointer, and put it on a
@@ -380,7 +408,11 @@ class CLoadLookupQ474
 public:
 	LTBOOL IsPending(CFileRecQ474* pRec);                      // 0x0047bef0
 
+#ifdef NOLFSRC_64
+	uint8 m_Opaque[0x8];
+#else
 	uint8 m_Opaque[0x15ac - 0x15a8];
+#endif
 };
 
 class CLoadQueueQ474
@@ -398,18 +430,34 @@ public:
 class CClientMgrQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x500];
+#else
 	uint8          m_pad_0000[0x0420];
+#endif
 	// The object list walked at 0x004777d0 and 0x0047783b: a head at +0x420
 	// with the cursor starting from +0x424.
 	LTLink         m_ObjectList;                               // 0x0420
+#ifdef NOLFSRC_64
+	uint8 m_pad_042c[0x1300];
+#else
 	uint8          m_pad_042c[0x10f4 - 0x042c];
+#endif
 	// The list a freshly registered model is threaded onto (0x00477790).
 	LTLink         m_ModelList;                                // 0x10f4
 	uint32         m_nSpriteCount;                             // 0x1100  ++ at 0x004776af
 	LTLink         m_SpriteList;                               // 0x1104
+#ifdef NOLFSRC_64
+	uint8 m_pad_1110[0x4d8];
+#else
 	uint8          m_pad_1110[0x1534 - 0x1110];
+#endif
 	CFileMgrQ474*  m_pFileMgr;                                 // 0x1534
+#ifdef NOLFSRC_64
+	uint8 m_pad_1538[0xd0];
+#else
 	uint8          m_pad_1538[0x15a8 - 0x1538];
+#endif
 	// The pending-model-load queue: +0x15a8 answers whether this file is
 	// already queued (0x0047705a) and +0x15ac takes a new request
 	// (0x0047708f).
@@ -508,9 +556,17 @@ void cm_OnModelGoneQ474(CClientMgrQ474* pMgr, class CClientObjectQ474* pObject);
 class CClientObjectQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x280];
+#else
 	uint8         m_pad_000[0x1ac];
+#endif
 	CFileRecQ474* m_pPendingFileRec;                           // 0x1ac
+#ifdef NOLFSRC_64
+	uint8 m_pad_1b0[0x30];
+#else
 	uint8         m_pad_1b0[0x1dc - 0x1b0];
+#endif
 	ModelQ474*    m_pModel;                                    // 0x1dc
 };
 
@@ -1221,7 +1277,11 @@ public:
 	LTAnimTrackerQ474* GetNext() { return (LTAnimTrackerQ474*)m_Link.m_pNext; }
 
 	LTLink           m_Link;                                   // 0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8            m_pad_0c[0x18 - 0x0c];
+#endif
 	uint16           m_Flags;                                  // 0x18
 	uint16           m_InterpolationMS;                        // 0x1a
 	ModelQ474*       m_pModel;                                 // 0x1c  m_TimeRef.m_pModel
@@ -1242,14 +1302,22 @@ void at_InitQ474(LTAnimTrackerQ474* pTracker, ModelQ474* pModel, uint32 iAnim);
 class CTexRefQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	char* m_pName;                                             // 0x1c
 };
 
 class CSpriteDataQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8        m_pad_00[0x24];
+#endif
 	CTexRefQ474* m_pTexRef;                                    // 0x24
 };
 
@@ -1262,7 +1330,11 @@ public:
 class CSpriteTrackerQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8             m_pad_00[0x08];
+#endif
 	CSpriteFrameQ474* m_pFrame08;                              // 0x08
 	uint8             m_pad_0c[0x14 - 0x0c];
 };
@@ -1282,16 +1354,28 @@ LTRESULT cm_InitSkinQ474(CClientMgrQ474* pMgr, CFileIdentQ474* pIdent,
 class CClientModelInstQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x278];
+#else
 	uint8              m_pad_000[0x1a8];
+#endif
 	void*              m_pWorldModel;                          // 0x1a8
 	CFileRecQ474*      m_pPendingFileRec;                      // 0x1ac
 	uint8              m_pad_1b0[0x1b8 - 0x1b0];
 	void*              m_pSkins[2];                            // 0x1b8
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c0[0x20];
+#else
 	uint8              m_pad_1c0[0x1dc - 0x1c0];
+#endif
 	ModelQ474*         m_pModel;                               // 0x1dc
 	uint8              m_pad_1e0[0x1f8 - 0x1e0];
 	LTAnimTrackerQ474* m_pTrackerList;                         // 0x1f8
+#ifdef NOLFSRC_64
+	uint8 m_pad_1fc[0x10];
+#else
 	uint8              m_pad_1fc[0x208 - 0x1fc];
+#endif
 	void*              m_pSprites[2];                          // 0x208
 	// 0x00477af4 forms the index as `iSkin * 20`, and 0x00477b11 reads
 	// +0x218 of the same record, so these are 20-byte records starting at
@@ -1620,7 +1704,11 @@ LTRESULT cm_WorldModelExtraInitQ474(CClientMgrQ474* pMgr,
 class CClientHookObjQ474
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x140];
+#else
 	uint8 m_pad_000[0xbc];
+#endif
 	char  m_ObjectType;                                        // 0xbc
 };
 

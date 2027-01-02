@@ -93,10 +93,18 @@
 class CConClientInput
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8  m_pad_00[0x0c];
+#endif
 	// 0x0041e090's one call: handed the table, answer ignored.
 	void   (*ListDevices)(CConClientInput* pInput);                     // 0x0c
+#ifdef NOLFSRC_64
+	uint8 m_pad_10[0x20];
+#else
 	uint8  m_pad_10[0x20 - 0x10];
+#endif
 	LTBOOL (*AddAction)(CConClientInput* pInput, char* pActionName,
 	                    int nActionCode);                                // 0x20
 	LTBOOL (*EnableDevice)(CConClientInput* pInput, char* strDeviceName); // 0x24
@@ -130,7 +138,11 @@ public:
 	LTRESULT StartGame(StartGameRequest* pRequest);             // 0x0040fd90
 	void     Sub4105c0();                                       // 0x004105c0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1ce8];
+#else
 	uint8            m_pad_0000[0x1508];
+#endif
 	CConClientInput* m_pInput;               // 0x1508
 	CConConnection*  m_pConnection;          // 0x150c
 };
@@ -243,7 +255,11 @@ class CConWindow
 public:
 	void SetNameList(CConNameList* pList);             // 0x0041cba0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x400];
+#else
 	uint8       m_pad_000[0x3cc];
+#endif
 	CConHistory m_History;                             // 0x3cc  0x004b2ec4
 };
 
@@ -499,9 +515,17 @@ void cc_AddAction(int argc, char** argv)
 // +0xb4 is 0x004b440c, +0x104 is 0x004b445c.  (view name ours)
 struct CConRenderStruct
 {
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0xb8];
+#else
 	uint8 m_pad_000[0xb4];
+#endif
 	void  (*RenderCommand)(int argc, char** argv);              // 0xb4
+#ifdef NOLFSRC_64
+	uint8 m_pad_0b8[0x58];
+#else
 	uint8 m_pad_0b8[0x104 - 0xb8];
+#endif
 	void* m_pEnvMapTexture;                                     // 0x104
 };
 

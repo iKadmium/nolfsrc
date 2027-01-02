@@ -121,17 +121,33 @@ public:
 class ClientQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x120];
+#else
 	uint8               m_pad_000[0x110];
+#endif
 	void*               m_pClientData;                  // 0x110  net_Free'd
 	uint8               m_pad_114[0x134 - 0x114];
 	ClientPacketSetQ464 m_PacketSets[2][2];             // 0x134
+#ifdef NOLFSRC_64
+	uint8 m_pad_164[0x48];
+#else
 	uint8               m_pad_164[0x18c - 0x164];
+#endif
 	void*               m_pXferState;                   // 0x18c  CClientFilesView*
 	CObjInfo*           m_pObjInfos;                    // 0x190
 	ClientIDList        m_IDLists[2];                   // 0x194  0x198 / 0x1a0
+#ifdef NOLFSRC_64
+	uint8 m_pad_1a4[0x228];
+#else
 	uint8               m_pad_1a4[0x3c4 - 0x1a4];
+#endif
 	char*               m_pName;                        // 0x3c4
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c8[0x8];
+#else
 	uint8               m_pad_3c8[0x3cc - 0x3c8];
+#endif
 	LTList              m_List3CC;                      // 0x3cc  head 0x3d0
 	void*               m_hSoundHash;                   // 0x3dc
 };
@@ -423,7 +439,11 @@ public:
 class CObjSpriteQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x298];
+#else
 	uint8  m_pad_000[0x1bc];
+#endif
 	uint32 m_Unknown1bc;                     // 0x1bc
 };
 
@@ -432,7 +452,11 @@ public:
 class CObjModelQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x310];
+#else
 	uint8  m_pad_000[0x204];
+#endif
 	uint32 m_Unknown204;                     // 0x204
 };
 
@@ -441,7 +465,11 @@ public:
 class CObjContainerQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x388];
+#else
 	uint8  m_pad_000[0x270];
+#endif
 	uint16 m_ContainerCode;                  // 0x270
 };
 
@@ -452,10 +480,18 @@ public:
 class CSObjDataQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x50];
+#else
 	uint8          m_pad_000[0x2c];
+#endif
 	ServerMessage* m_pSFXMessage;            // +0x2c
 	void*          m_pModelFile;             // +0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_034[0x30];
+#else
 	uint8          m_pad_034[0x4c - 0x34];
+#endif
 	uint32         m_Unknown4c;              // +0x4c
 	uint16         m_ClientChangeFlags;      // +0x50
 	uint16         m_NetFlags;               // +0x52
@@ -466,7 +502,11 @@ public:
 class CFileIDRecQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc];
+#else
 	uint8  m_pad_00[0x08];
+#endif
 	uint16 m_nID;                            // +0x08
 };
 
@@ -813,7 +853,11 @@ void xfer_TermQ464(void* pState)
 class CClientAttachQ464
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x188];
+#else
 	uint8  m_pad_00[0x164];
+#endif
 	LTLink m_AttachLink;                                // +0x164
 };
 

@@ -114,7 +114,11 @@
 class FMFormatQ460
 {
 public:
+#ifdef NOLFSRC_64
+	size_t m_pVTable;                        // 0x00  (really a pointer)
+#else
 	uint32 m_pVTable;                        // 0x00
+#endif
 	uint32 m_nCode;                          // 0x04
 	uint32 m_Masks[NUM_COLORPLANES];         // 0x08
 	uint32 m_nBits[NUM_COLORPLANES];         // 0x18

@@ -281,8 +281,13 @@ public:
 	float  m_f1d0;                           // 0x1d0
 	float  m_f1d4;                           // 0x1d4  starts at one
 	float  m_f1d8;                           // 0x1d8  starts at one
+#ifdef NOLFSRC_64
+	uint32 m_pUnknown1dc;                    // 0x1dc  counts: the triangles
+	uint32 m_pUnknown1e0;                    // 0x1e0  and the indices (predobj.cpp)
+#else
 	void*  m_pUnknown1dc;                    // 0x1dc
 	void*  m_pUnknown1e0;                    // 0x1e0
+#endif
 	LTLink m_Link1e4;                        // 0x1e4  a tied-off head
 	uint32 m_Unknown1f0;                     // 0x1f0
 	uint32 m_Unknown1f4;                     // 0x1f4

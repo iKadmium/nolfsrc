@@ -138,10 +138,18 @@ struct StructBankQ46C
 class ConsoleStateQ46C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x28];                   // 0x00  m_pSavers .. m_CommandHead, m_pPrint
+#endif
 	void* (*m_pAlloc)(uint32 nSize);         // 0x28  <- 0x0041158e, dalloc
 	void  (*m_pFree)(void* pMem);            // 0x2c  <- 0x00411598, dfree
+#ifdef NOLFSRC_64
+	uint8 m_pad_30[0x28];
+#else
 	uint8  m_pad_30[0x44 - 0x30];            // 0x30  m_pOnCreate .. m_hStringHash
+#endif
 };
 
 
@@ -160,22 +168,38 @@ public:
 class CClientShellQ46C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8  m_pad_00[0x34];                   // 0x00
+#endif
 	uint32 m_nConnID;                        // 0x34  <- 0x00411572
 };
 
 class CClientMgrQ46C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1a00];
+#else
 	uint8            m_pad_0000[0x1268];
+#endif
 	ConsoleStateQ46C m_ConsoleState;         // 0x1268
 	uint8            m_pad_12ac[0x14f0 - 0x12ac];
 	// 0x0041155a's last store.  Nothing else in this run reads it; the
 	// name is ours, from the address.
 	uint32           m_Unknown14f0;          // 0x14f0
+#ifdef NOLFSRC_64
+	uint8 m_pad_14f4[0x20];
+#else
 	uint8            m_pad_14f4[0x150c - 0x14f4];
+#endif
 	CClientShellQ46C* m_pClientShell2;       // 0x150c  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8            m_pad_1510[0x1534 - 0x1510];
+#endif
 	void*            m_pFileMgr;             // 0x1534  (clientmgr2.cpp)
 };
 
@@ -367,7 +391,11 @@ public:
 	LTLinkQ46C        m_Link;                // 0x10  +0x10/+0x14 untouched
 	uint32            m_Unknown1c[2];        // 0x1c, 0x20
 	void*             m_pFileRef;            // 0x24
+#ifdef NOLFSRC_64
+	size_t            m_Unknown28;           // 0x28  (really a pointer)
+#else
 	uint32            m_Unknown28;           // 0x28
+#endif
 	uint32            m_Unknown2c;           // 0x2c  untouched
 	uint16            m_nFrameCode;          // 0x30
 	uint16            m_nRefCount : 15;      // 0x32

@@ -65,7 +65,11 @@
 // --------------------------------------------------------------------- //
 
 struct DMGUID { uint32 m_Data[4]; };                 // clientmusic.h
+#ifdef NOLFSRC_64
+struct DMCRITICAL_SECTION { void* m_Data[5]; };
+#else
 struct DMCRITICAL_SECTION { uint8 m_Data[24]; };     // clientmusic.h
+#endif
 
 // clientmusic.h.
 extern const DMGUID GUID_PerfMasterVolume;
@@ -740,9 +744,17 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x4c];
+#endif
 	uint8* m_pOwned4c;                       // 0x4c
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0x8];
+#else
 	uint8  m_pad_50[0x54 - 0x50];
+#endif
 };
 
 class CPooled50Q440
@@ -764,7 +776,11 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x4c];
+#endif
 	uint8* m_pOwned4c;                       // 0x4c
 };
 
@@ -1004,7 +1020,11 @@ public:
 	// `new CDMMemStream` at 0x00443eb9 asks for 0x28 bytes, four more than
 	// dmloader.cpp's layout accounts for (it runs out at 0x24).  The extra
 	// word is carried here rather than guessed at; what it is is unsettled.
+#ifdef NOLFSRC_64
+	uint8 m_padQ440[0x38];
+#else
 	uint8 m_padQ440[0x28 - 0x04];
+#endif
 };
 
 // (new here) the wide string the three name checks compare against, a four-
@@ -1223,7 +1243,11 @@ public:
 	CDMBandList       m_BandList;            // 0x050
 	CDMStyleDefListQ440 m_StyleDefs;         // 0x058  (clientmusic.h: m_Unknown58List)
 	CDMUnknown60List  m_DLSBankList;         // 0x060  (clientmusic.h: m_Unknown60List)
+#ifdef NOLFSRC_64
+	uint8 m_pad_068[0x38];
+#else
 	uint8  m_pad_068[0x84 - 0x68];           // 0x068
+#endif
 	// 0x0043fafb `lea ebp,[ebx+0x84]`, the argument to every
 	// Enter/Leave/DeleteCriticalSection in Term.  clientmusic.h agrees.
 	uint8  m_CriticalSection[0x9c - 0x84];   // 0x084

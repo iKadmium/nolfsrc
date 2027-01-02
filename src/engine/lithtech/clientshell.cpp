@@ -96,7 +96,11 @@ public:
 	uint32 m_StructSize;                           // +0x00
 	uint32 m_Unknown04;                            // +0x04
 	uint32 m_Unknown08;                            // +0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                            // +0x18  intrusive list
 };
 
@@ -129,7 +133,11 @@ void  con_PrintF(uint32 nColour, int nLevel, char* pFormat);
 class LTCommandVarView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x18];
+#endif
 	float m_FloatVal;                              // 0x18
 };
 LTCommandVarView* con_FindVar(void* pState, char* pName);      // 0x0041b3e0
@@ -277,9 +285,17 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x4c];
+#endif
 	uint8* m_pOwned4c;                             // 0x4c
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0x8];
+#else
 	uint8  m_pad_50[0x54 - 0x50];
+#endif
 };
 
 // 0x50 bytes, the same owned pointer at the same offset.
@@ -301,7 +317,11 @@ public:
 		}
 	}
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x4c];
+#endif
 	uint8* m_pOwned4c;                             // 0x4c
 };
 
@@ -378,15 +398,27 @@ public:
 	LTBOOL SendToConnection(class ILTMessageView* pMsg, uint32 nConnID,
 	                        uint32 nFlags);                     // 0x00456360
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8  m_pad_00[0x30];
+#endif
 	// 0x53c absolute in CClientMgr -- Term runs one extra teardown step
 	// only while this is above zero (`cmp %edi,0x53c(%ecx); jbe`, so the
 	// test is unsigned and the source is `> 0`).
 	uint32 m_Unknown30;                                         // +0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_34[0xc];
+#else
 	uint8  m_pad_34[0x3c - 0x34];
+#endif
 	// servermgr.h's CNetMgr::m_Drivers: CMoArray<CBaseDriver*>.
 	CMoArray<class CDriverView*> m_Drivers;                     // +0x3c
+#ifdef NOLFSRC_64
+	uint8 m_pad_50[0x68];
+#else
 	uint8  m_pad_50[0xb4 - 0x50];
+#endif
 
 	void   ForgetDriver(class CDriverView* pDriver)
 	{
@@ -399,8 +431,16 @@ public:
 	// 0x5c0 absolute: the back pointer clientmgr2.cpp's CClientShell::Init
 	// fills in and Term clears.
 	CClientShell* m_pShell;                                     // +0xb4
+#ifdef NOLFSRC_64
+	uint8 m_pad_b8[0x54];
+#else
 	uint8  m_pad_b8[0xf0 - 0xb8];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_Unknownf0[0x14];
+#else
 	uint8  m_Unknownf0[0x100 - 0xf0];                           // +0xf0
+#endif
 	// servermgr.h's m_pMainDriver.
 	class CDriverView* m_pMainDriver;                           // +0x100
 };
@@ -501,7 +541,11 @@ public:
 	virtual void AddRef()=0;                                    // 0x04
 	virtual void Release()=0;                                   // 0x08
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x88];
+#else
 	uint8  m_pad_04[0x54 - 0x04];
+#endif
 	uint8* m_pData;                                             // 0x54
 
 	// __thiscall, one dword, callee-cleaned.                    0x0045c350
@@ -544,32 +588,64 @@ CMsgRef msg_StartWrite(uint32 nMaxSize, uint32 nSize);
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x128];
+#else
 	uint8            m_pad_0000[0x0f4];
+#endif
 	// The chain 0x00413b40 walks; it follows +0x10 to null.
 	CRecF4*          m_pChainF4;                  // 0x0000f4
+#ifdef NOLFSRC_64
+	uint8 m_pad_00f8[0x578];
+#else
 	uint8            m_pad_00f8[0x50c - 0x0f8];
+#endif
 	CNetMgrView      m_NetMgr;                    // 0x00050c  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_0610[0x18];
+#else
 	uint8            m_pad_0610[0x61c - 0x610];
+#endif
 	IClientShellView* m_pClientShell;             // 0x00061c  (clientmgr.h)
 	// clientrender.cpp: the 0x12c-byte string SetupError formats into.
 	char             m_ErrorString[0x12c];        // 0x000620
+#ifdef NOLFSRC_64
+	uint8 m_pad_074c[0xf1c];
+#else
 	uint8            m_pad_074c[0x1120 - 0x74c];
+#endif
 	// Reached only by sb_Free's inline expansion in CClientShell::Term:
 	// `add $0x1120,%ecx` and then the bank's +0x18 free list.
 	StructBankView   m_Bank1120;                  // 0x001120
+#ifdef NOLFSRC_64
+	uint8 m_pad_113c[0x158];
+#else
 	uint8            m_pad_113c[0x125c - 0x113c];
+#endif
 	// The second argument of both CNetMgr updates in this run.
 	uint32           m_Unknown125c;               // 0x00125c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1260[0x2fc];
+#else
 	uint8            m_pad_1260[0x150c - 0x1260];
+#endif
 	CClientShell*    m_pClientShell2;             // 0x00150c  (clientmgr.h:
 	                                              //            m_pConnection)
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8            m_pad_1510[0x1534 - 0x1510];
+#endif
 	// The file manager every unhandled server packet goes to (cchandler.cpp,
 	// clientdsi.cpp and clientwin.cpp all reach it here).
 	void*            m_pFileMgr;                  // 0x001534
 	// Handed to the server manager by address, with the count that follows
 	// it: `add $0x1538,%eax` and `mov 0x1588(%eax),%ecx` in StartupLocal.
+#ifdef NOLFSRC_64
+	uint8 m_Resources1538[0xa0];
+#else
 	uint8            m_Resources1538[0x1588 - 0x1538];   // 0x001538
+#endif
 	uint32           m_nResources1588;            // 0x001588
 
 	// A varargs member is __cdecl, which is why the shipped call pushes
@@ -644,7 +720,11 @@ public:
 	// 0x000 is the vptr (&0x004a1d18), which the virtuals above supply.
 	// Sixteen bytes the constructor fills with a ramp; nothing else in the
 	// run reads them.  (name ours)
+#ifdef NOLFSRC_64
+	uint8 m_Ramp[0x14];
+#else
 	uint8            m_Ramp[0x10];                // 0x004
+#endif
 	float            m_Unknown14;                 // 0x014  previous 0x018
 	float            m_Unknown18;                 // 0x018
 	float            m_Unknown1c;                 // 0x01c  0x018 - 0x014
@@ -662,14 +742,30 @@ public:
 	LTBOOL           m_bOnServer;                 // 0x05c  1 on connect (_v04)
 	uint8            m_pad_0060[0x6c - 0x60];
 	uint16           m_Unknown6c;                 // 0x06c  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_006e[0x6];
+#else
 	uint8            m_pad_006e[0x70 - 0x6e];
+#endif
+#ifdef NOLFSRC_64
+	size_t           m_Unknown70;                 // 0x070  (really a pointer)
+#else
 	uint32           m_Unknown70;                 // 0x070
+#endif
 	uint32           m_Unknown74;                 // 0x074
 	CClientMgrView*  m_pClientMgr;                // 0x078  (clientmgr2.cpp)
 	LTBOOL           m_bWorldLoaded;              // 0x07c  (clientmgr2.cpp)
 	uint32           m_Unknown80;                 // 0x080
+#ifdef NOLFSRC_64
+	uint8 m_pad_0084[0x8];
+#else
 	uint8            m_pad_0084[0x88 - 0x84];
+#endif
+#ifdef NOLFSRC_64
+	size_t           m_Unknown88;                 // 0x088  (really a pointer)
+#else
 	uint32           m_Unknown88;                 // 0x088
+#endif
 	void*            m_pUnknown8c;                // 0x08c  (clientmgr2.cpp)
 };
 
@@ -877,18 +973,30 @@ public:
 	CWorld1a4();                                               // 0x004222f0
 	~CWorld1a4() {}
 
+#ifdef NOLFSRC_64
+	size_t     m_Unknown00;                                    // 0x1a4  (really a pointer)
+#else
 	uint32     m_Unknown00;                                    // 0x1a4
+#endif
 	CArray1a8  m_Array1a8;                                     // 0x1a8
 	CArray1bc  m_Array1bc;                                     // 0x1bc
 	CArray1d0  m_Array1d0;                                     // 0x1d0
 	CArray1e4  m_Array1e4;                                     // 0x1e4
 	CArray1f8  m_Array1f8;                                     // 0x1f8
+#ifdef NOLFSRC_64
+	uint8 m_pad_20c[0x28];
+#else
 	uint8      m_pad_20c[0x21c - 0x20c];
+#endif
 	CSub21c    m_Sub21c;                                       // 0x21c
 	CSub2a0    m_Sub2a0;                                       // 0x2a0
 	CArray32c  m_Array32c;                                     // 0x32c
 	CArray340  m_Array340;                                     // 0x340
+#ifdef NOLFSRC_64
+	uint8 m_pad_354[0x78];
+#else
 	uint8      m_pad_354[0x390 - 0x354];
+#endif
 };
 
 // 0x390: one object with its own out-of-line constructor (0x0045a470, which
@@ -900,7 +1008,11 @@ public:
 	CSub390();                                                 // 0x0045a470
 	virtual void _p00();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x98];
+#else
 	uint8     m_pad_04[0x3f8 - 0x394];
+#endif
 	CObjBankView<CObjElem3f8> m_Sub3f8;                                        // 0x3f8
 	CObjBankView<CObjElem41c> m_Sub41c;                                        // 0x41c
 	CObjBankView<CObjElem440> m_Sub440;                                        // 0x440
@@ -967,9 +1079,17 @@ class CFileMgrView
 public:
 	CFileMgrView();                                            // 0x00413980
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x2c];
+#else
 	uint8    m_pad_00[0x18];
+#endif
 	CBankA44 m_Bank18;                                         // 0x18
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0xac];
+#else
 	uint8    m_pad_3c[0x98 - 0x3c];
+#endif
 };
 
 // 0x668: servermgr.h's GlobalForceControl.  The constructor is written
@@ -1009,7 +1129,11 @@ public:
 
 	CGravityView m_Gravity;                                    // 0x00
 	float        m_Unknown30;                                  // 0x30
+#ifdef NOLFSRC_64
+	uint8 m_pad_34[0x48];
+#else
 	uint8        m_pad_34[0x78 - 0x34];
+#endif
 };
 
 // The two bases.  Neither has a destructor: the shipped `??_G` restores
@@ -1062,13 +1186,21 @@ public:
 	LTBOOL Update(LTBOOL bPaused, uint32 nUnknown);            // 0x004742a0
 
 	uint32            m_ClientServerType;                      // 0x008
+#ifdef NOLFSRC_64
+	uint8 m_pad_00c[0x54];
+#else
 	uint8             m_pad_00c[0x44 - 0x0c];
+#endif
 	LTList            m_List44;                                // 0x044
 	LTList            m_List54;                                // 0x054
 	uint8             m_pad_064[0x1a4 - 0x64];
 	CWorld1a4         m_World;                                 // 0x1a4
 	CSub390           m_Sub390;                                // 0x390
+#ifdef NOLFSRC_64
+	uint8 m_pad_584[0x1c8];
+#else
 	uint8             m_pad_584[0x668 - 0x584];
+#endif
 	CForceControlView m_ForceControl;                          // 0x668
 	CNetMgrView       m_NetMgr;                                // 0x6e0
 	LTList            m_ClientList;                            // 0x7e4
@@ -1076,7 +1208,11 @@ public:
 	uint32            m_Unknown7f8;                            // 0x7f8
 	uint32            m_Unknown7fc;                            // 0x7fc
 	uint32            m_Unknown800;                            // 0x800
+#ifdef NOLFSRC_64
+	uint8 m_pad_804[0x10];
+#else
 	uint8             m_pad_804[0x80c - 0x804];
+#endif
 	CClassMgrView     m_ClassMgr;                              // 0x80c
 	CListCall         m_List8dc;                               // 0x8dc
 	CListCall         m_List8ec;                               // 0x8ec

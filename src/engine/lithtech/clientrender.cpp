@@ -226,7 +226,11 @@ class SharedTexture;
 class TextureData
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 	uint32 m_Flags;                                             // 0x18
 	uint8  m_pad_1c[0x2c - 0x1c];
 	// The DTX header's command string, which 0x00461e30 parses for
@@ -237,9 +241,17 @@ public:
 	// total, the owning texture and the pixel buffer.
 	LTLink         m_Link;                                      // 0xac
 	uint32         m_AllocSize;                                 // 0xb8
+#ifdef NOLFSRC_64
+	uint8 m_pad_bc[0xc];
+#else
 	uint8          m_pad_bc[0xc0 - 0xbc];
+#endif
 	SharedTexture* m_pSharedTexture;                            // 0xc0
+#ifdef NOLFSRC_64
+	uint8 m_pad_c4[0x8];
+#else
 	uint8          m_pad_c4[0xc8 - 0xc4];
+#endif
 	void*          m_pDataBuffer;                               // 0xc8
 };
 
@@ -250,12 +262,20 @@ class CRenderFileIdent;
 class SharedTexture
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8             m_pad_00[0x08];
+#endif
 	TextureData*      m_pEngineData;                            // 0x08
 	// What 0x00461e30 reads and writes: the file the texture comes from,
 	// and the second texture its command string links to plus how
 	// (0 detail texture, 1 environment map, 2 environment map in alpha).
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x28];
+#else
 	uint8             m_pad_0c[0x24 - 0x0c];
+#endif
 	CRenderFileIdent* m_pFile;                                  // 0x24
 	SharedTexture*    m_pLinkedTexture;                         // 0x28
 	uint32            m_nLinkType;                              // 0x2c
@@ -321,13 +341,25 @@ public:
 	void     (*Term)();                                         // 0x070
 	void     (*BindTexture)(SharedTexture* pTexture, LTBOOL bChanged);// 0x074
 	void     (*UnbindTexture)(SharedTexture* pTexture);         // 0x078
+#ifdef NOLFSRC_64
+	uint8 m_pad_07c[0x90];
+#else
 	uint8    m_pad_07c[0xc4 - 0x7c];                            // 0x07c
+#endif
 	// Handed the screen PFormat to fill in; 0x0040eeb0 is its one caller.
 	void     (*GetScreenFormat)(void* pFormat);                 // 0x0c4
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c8[0x6c];
+#else
 	uint8    m_pad_0c8[0x100 - 0xc8];                           // 0x0c8
+#endif
 
 	// ---- part 4: engine data ------------------------------------------ //
+#ifdef NOLFSRC_64
+	uint8 m_pad_100[0x3c];
+#else
 	uint8    m_pad_100[0x130 - 0x100];                          // 0x100
+#endif
 	LTVector m_GlobalLightDir;                                  // 0x130
 	LTVector m_GlobalLightColor;                                // 0x13c
 	uint32   m_Unknown148;                                      // 0x148
@@ -377,12 +409,20 @@ public:
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x820];
+#else
 	uint8         m_pad_000[0x61c];
+#endif
 	IClientShell* m_pClientShell;                               // 0x0061c
 	// The 0x12c-byte error string SetupError formats into (0x0041fc60 adds
 	// 0x620 to the manager and passes 0x12c as the length).
 	char          m_ErrorString[0x12c];                         // 0x00620
+#ifdef NOLFSRC_64
+	uint8 m_pad_74c[0x151c];
+#else
 	uint8         m_pad_74c[0x1610 - 0x74c];
+#endif
 	CSub1610*     m_pSub1610;                                   // 0x01610
 
 	// A varargs member is __cdecl, which is why the shipped call pushes
@@ -482,13 +522,25 @@ public:
 class CRenderCallbackMgr
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x238];
+#else
 	uint8              m_pad_000[0x1ec];
+#endif
 	CRenderCallbackSub m_Sub1ec;                                // 0x1ec
+#ifdef NOLFSRC_64
+	uint8 m_pad_1f0[0x400];
+#else
 	uint8              m_pad_1f0[0x4c0 - 0x1f0];
+#endif
 	// ccline.cpp's m_pClientDE; rs_ProcessAttachment (0x00462091) reads
 	// its +0x08, the ILTCommon.
 	class CRenderClientDEView* m_pClientDE;                     // 0x4c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_4c4[0x16e0];
+#else
 	uint8              m_pad_4c4[0x1534 - 0x4c4];
+#endif
 	// clientmgr.h's m_pFileMgr (0x00461e8e).
 	class CRenderFileMgr* m_pFileMgr;                           // 0x1534
 };
@@ -566,7 +618,11 @@ void sub_461dc0(TextureData* pData)
 class CRenderFileIdent
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	char* m_pName;                                              // 0x1c
 };
 
@@ -744,7 +800,11 @@ void               rs_Free(void* ptr);                          // 0x004623c0
 class CRenderClientDEView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8      m_pad_00[0x08];
+#endif
 	ILTCommon* m_pCommonLT;                                     // 0x08
 };
 
@@ -975,7 +1035,11 @@ class PFormatQ40C : public FMFormat {};
 class CSurfaceQ40C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8  m_pad_00[0x10];
+#endif
 	int    m_nWidth;                                            // 0x010
 	int    m_nHeight;                                           // 0x014
 };

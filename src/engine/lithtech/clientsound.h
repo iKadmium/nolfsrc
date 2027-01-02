@@ -39,9 +39,17 @@ public:
 	virtual LTBOOL GetFilterParam(const char* pParam, float* pValue)=0; // 0x4c
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	class CSoundData* m_pData;               // 0x008
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x40];
+#else
 	uint8  m_pad_0c[0x44 - 0x0c];
+#endif
 	// Null until a filter has been set on the sound; reading a filter
 	// parameter off a sound without one is refused.
 	void*  m_pFilter;                        // 0x044
@@ -51,7 +59,11 @@ public:
 class CSoundData
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x70];
+#else
 	uint8  m_pad_00[0x54];
+#endif
 	// Milliseconds: GetSoundDuration scales it by a thousandth, and converts
 	// it as unsigned - the zero high dword beside it in the fildll pair.
 	uint32 m_nDurationMS;                    // 0x054
@@ -106,13 +118,25 @@ public:
 	LTRESULT Init(InitSoundInfo* pSoundInfo);
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x128];
+#else
 	uint8   m_pad_00[0x124];
+#endif
 	// Null until the sound system is up; the duration and the reverb
 	// properties both answer trivially while it is.
 	void*   m_pSoundSys;                     // 0x124
+#ifdef NOLFSRC_64
+	uint8 m_pad_128[0x20];
+#else
 	uint8   m_pad_128[0x13c - 0x128];
+#endif
 	void*   m_h3DProvider;                   // 0x13c  Miles' 3D provider
+#ifdef NOLFSRC_64
+	uint8 m_pad_140[0xb8c];
+#else
 	uint8   m_pad_140[0x7e8 - 0x140];
+#endif
 	// Either of these being set is what makes reverb available; both reverb
 	// entries refuse when neither is.
 	uint32  m_bReverbA;                      // 0x7e8

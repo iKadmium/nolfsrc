@@ -795,14 +795,22 @@ LTBOOL     dib_LoadQ41C(ILTStream* pStream, CObj4a1ab4View* pDib);  // 0x0043df4
 class CClientTableQ41C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x2c0];
+#else
 	uint8    m_pad_000[0x160];
+#endif
 	LTRESULT (*OptimizeSurface)(HSURFACE hSurface, uint32 hTransparentColor);  // 0x160
 };
 
 class CClientMgrQ41C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x640];
+#else
 	uint8             m_pad_000[0x4c0];
+#endif
 	CClientTableQ41C* m_pClientDE;           // 0x4c0
 };
 
@@ -815,11 +823,19 @@ public:
 	void     SetAlpha(float fAlpha);                   // 0x0041ce70
 	LTRESULT LoadBackground();                         // 0x0041cd50
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x3c0];
+#else
 	uint8        m_pad_000[0x3a4];
+#endif
 	HSURFACE     m_hSurface;                 // 0x3a4
 	float        m_fAlpha;                   // 0x3a8
 	LTRESULT     m_nOptimized;               // 0x3ac
+#ifdef NOLFSRC_64
+	uint8 m_pad_3b0[0x8];
+#else
 	uint8        m_pad_3b0[0x3b4 - 0x3b0];
+#endif
 	HWND         m_hMainWnd;                 // 0x3b4  (clientconsole.cpp's name)
 };
 

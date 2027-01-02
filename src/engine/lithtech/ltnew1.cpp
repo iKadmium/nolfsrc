@@ -100,17 +100,29 @@ class ILTSpriteControl;
 class CClientObjectView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x118];
+#else
 	uint8  m_pad_00[0x98];
+#endif
 	// 0x098 — the head of this object's attachment chain.  Read only by
 	// ProcessAttachments, walked through m_pNext below.
 	class CClientAttachment* m_pAttachments;
 	uint8  m_pad_9c[0xbc - 0x9c];
 	char   m_ObjectType;                     // 0x0bc  OT_*, clientmgr.h's
+#ifdef NOLFSRC_64
+	uint8 m_pad_bd[0x14f];
+#else
 	uint8  m_pad_bd[0x1c0 - 0xbd];
+#endif
 	// 0x1c0 — for an OT_SPRITE object the sprite's own control block starts
 	// here; GetSpriteControl hands its address out as the interface pointer
 	// and does nothing else, so the interface IS the sub-object.
+#ifdef NOLFSRC_64
+	uint8 m_SpriteControl[0x8];
+#else
 	uint8  m_SpriteControl[4];
+#endif
 };
 
 // One attachment record.  Two fields are reached from this file: the next
@@ -119,7 +131,11 @@ public:
 class CClientAttachment
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8              m_pad_00[0x24];
+#endif
 	CClientAttachment* m_pNext;              // 0x024
 };
 
@@ -142,12 +158,20 @@ HSTRING sb_CreateString(char* pString);
 class CLTClientView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x6c0];
+#else
 	uint8 m_pad_00[0x360];
+#endif
 	// 0x360 — the concrete ILTVideoMgr.  StartVideo calls its slot 0 with
 	// three arguments and its slot 4 with one, which is StartOnScreenVideo
 	// and StopVideo in iltvideomgr.h's declaration order exactly.
 	ILTVideoMgr* m_pVideoMgr;
+#ifdef NOLFSRC_64
+	uint8 m_pad_364[0xc0];
+#else
 	uint8 m_pad_364[0x3c4 - 0x364];
+#endif
 	// 0x3c4 — the one video the client has playing.  Its address is taken
 	// (the reference argument) and it is also stored through, which is why
 	// the `lea` is hoisted above the null test in the shipped code.
@@ -316,7 +340,11 @@ HSTRING CLTClientView::CreateString(char* pString)
 class CClientMgrCursorView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1618];
+#else
 	uint8      m_pad_00[0x1614];
+#endif
 	ILTCursor* m_pCursor;                    // 0x1614
 };
 
@@ -395,14 +423,26 @@ LTRESULT CClientCursorProxy::RefreshCursor()
 class BinkVideoInst
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8    m_pad_00[0x18];
+#endif
 	// 0x018 — the open BINK.  Everything in the class is guarded on it.
 	void*    m_pBink;
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c[0x8];
+#else
 	uint8    m_pad_1c[0x20 - 0x1c];
+#endif
 	// 0x020 — the DirectDraw surface the frame is blitted to; released
 	// through its own COM vtable slot 2 by the teardown at 0x00402150.
 	void*    m_pSurface;
+#ifdef NOLFSRC_64
+	uint8 m_pad_24[0x64];
+#else
 	uint8    m_pad_24[0x60 - 0x24];
+#endif
 	// 0x060 — 1 for an on-screen video.  0x00402120 (slot 7) reads it as a
 	// dword and so does this.
 	uint32   m_nMode;
@@ -425,13 +465,25 @@ public:
 class SmackVideoInst
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8    m_pad_00[0x18];
+#endif
 	class SmackLtn1* m_pSmack;               // 0x018
 	class SmackVideoMgrLtn1* m_pMgr;         // 0x01c
 	void*    m_pSurface;                     // 0x020
+#ifdef NOLFSRC_64
+	uint8 m_pad_24[0x50];
+#else
 	uint8    m_pad_24[0x64 - 0x24];
+#endif
 	class TextureDataLtn1* m_pTextureData;   // 0x064
+#ifdef NOLFSRC_64
+	uint8 m_Texture[0x58];
+#else
 	uint8    m_Texture[0x9c - 0x68];         // 0x068 SharedTexture
+#endif
 
 	LTRESULT DrawFrame();                    // 0x0048b440
 	int      IsDone();                       // 0x0048b410
@@ -523,7 +575,11 @@ int SmackVideoInst::IsDone()
 class SmackVideoMgrLtn1
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8  m_pad_00[0x20];
+#endif
 	uint32 (__stdcall *m_pSmackWait)(SmackLtn1* pSmack);            // 0x20
 	void   (__stdcall *m_pSmackToBuffer)(SmackLtn1* pSmack, uint32 left,
 	                                     uint32 top, uint32 pitch,
@@ -536,7 +592,11 @@ public:
 class TextureDataLtn1
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xf8];
+#else
 	uint8  m_pad_00[0xd4];
+#endif
 	void*  m_pData;                          // 0x0d4
 	uint32 m_nPitch;                         // 0x0d8
 };
@@ -642,7 +702,11 @@ class CDMPlayingNodeView
 {
 public:
 	CDMPlayingNodeView* m_pNext;             // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	void*  m_pSegState;                      // 0x008
 };
 
@@ -818,7 +882,11 @@ class CKeyedNodeView
 {
 public:
 	void*           m_pKey;                  // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8           m_pad_04[0x08 - 0x04];
+#endif
 	CKeyedNodeView* m_pNext;                 // 0x008
 };
 
@@ -1063,7 +1131,11 @@ class CDMPlayingNodeLtn1
 {
 public:
 	CDMPlayingNodeLtn1* m_pNext;             // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x10];
+#else
 	uint8  m_pad_04[0x0c - 0x04];
+#endif
 	CDMSegmentLtn1* m_pSegment;              // 0x00c
 };
 
@@ -1187,7 +1259,11 @@ class CDMSegmentQ7
 {
 public:
 	CDMSegmentQ7* m_pNext;                   // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	IDMUnknownQ7* m_pDMSegment;              // 0x008
 	uint8  m_pad_0c[0x4c - 0x0c];
 	char*  m_pName;                          // 0x04c
@@ -1199,7 +1275,11 @@ class CDMPlayingNodeQ7
 {
 public:
 	CDMPlayingNodeQ7* m_pNext;               // 0x000
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8  m_pad_04[0x08 - 0x04];
+#endif
 	IDMUnknownQ7* m_pSegState;               // 0x008
 };
 
@@ -1275,13 +1355,29 @@ public:
 class CLTDirectMusicMgrQ7
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x14];
+#endif
 	IDMPerformanceQ7* m_pPerformance;        // 0x014
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x80];
+#else
 	uint8 m_pad_18[0x68 - 0x18];
+#endif
 	CDMPendingListQ7 m_PendingList;          // 0x068
+#ifdef NOLFSRC_64
+	uint8 m_pad_70[0x44];
+#else
 	uint8 m_pad_70[0xa0 - 0x70];
+#endif
 	int   m_nNumIntensities;                 // 0x0a0
+#ifdef NOLFSRC_64
+	uint8 m_pad_a4[0x20];
+#else
 	uint8 m_pad_a4[0xbc - 0xa4];
+#endif
 	int   m_nNumTransitions;                 // 0x0bc
 	CDMTransitionQ7* m_aTransitions;         // 0x0c0
 

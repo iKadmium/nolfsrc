@@ -137,7 +137,11 @@ void  dfree(void* pMem);                                       // 0x00429080
 class CCmgStructBank
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 };
 
 void sb_Init2(CCmgStructBank* pBank, uint32 nStructSize,
@@ -232,7 +236,11 @@ public:
 class CCmgConsoleState
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x30];
+#else
 	uint8  m_pad_00[0x18];
+#endif
 	LTLink m_CommandHead;                                       // 0x18
 };
 
@@ -307,9 +315,17 @@ public:
 	CCmgRefCounted(void* pAlloc1, void* pAlloc2);               // 0x00446360
 	virtual ~CCmgRefCounted();                                  // slot 0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x2e4];
+#else
 	uint8  m_pad_04[0x208 - 0x04];
+#endif
 	int32  m_nRefCount;                                         // 0x208
+#ifdef NOLFSRC_64
+	uint8 m_pad_20c[0xd8];
+#else
 	uint8  m_pad_20c[0x2c4 - 0x20c];
+#endif
 };
 
 // The 8-byte object the factory news up at +0x4bc: a constructor that takes
@@ -318,7 +334,11 @@ class CCmgSub4BC
 {
 public:
 	CCmgSub4BC(CCmgClientMgr* pClientMgr);                      // 0x00415560
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8 m_pad_00[8];
+#endif
 };
 
 // The 8-byte object at +0x508 -- clientmgr2.cpp's CClientCSBase, the client
@@ -674,7 +694,11 @@ public:
 
 	void Set(CCmgVec3* pVec);                                   // 0x00410e20
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x3c];
+#else
 	uint8       m_pad_00[0x30];                                 // 0x00
+#endif
 	float       m_Unknown30;                                    // 0x30
 	// Slack to 0x508, where the CSBase pointer starts.  CServerMgr's
 	// GlobalForceControl ends at its own +0x40 (servermgr.h: "the record ends
@@ -697,11 +721,19 @@ public:
 	// 0x00456360, __thiscall, three arguments (cchandler.cpp's SendTo).
 	void SendTo(void* pMsg, uint32 nConnID, uint32 nFlags);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x144];
+#else
 	uint8  m_pad_00[0xf0];
+#endif
 	// The application GUID CClientMgr::Init hands the game shell's
 	// OnEngineInitialized (`lea 0x5fc(%ebx)`, 0x0040fbfc).  (name ours)
 	LTGUID m_guidApp;                                           // 0xf0
+#ifdef NOLFSRC_64
+	uint8 m_pad_100[0xc];
+#else
 	uint8  m_pad_100[0x104 - 0x100];
+#endif
 };
 
 // ---- the write messages 0x00415810 builds -------------------------------
@@ -730,7 +762,11 @@ class CCmgMsgWrite
 public:
 	virtual void _v00();
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x40];
+#else
 	uint8 m_pad_04[0x2c - 0x04];
+#endif
 };
 
 class CCmgServerMessage : public CCmgAbstractIO
@@ -760,9 +796,17 @@ public:
 	uint16          m_MaxDataLen;                               // 0x36
 	uint16          m_Pos;                                      // 0x38
 	uint16          m_Unknown3a;                                // 0x3a
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0x8];
+#else
 	uint8           m_pad_3c[0x40 - 0x3c];
+#endif
 	uint32          m_MsgFlags;                                 // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8           m_pad_44[0x50 - 0x44];
+#endif
 	CMoArray<uint8> m_PacketData;                               // 0x50 .. 0x64
 };
 
@@ -816,13 +860,25 @@ public:
 	// 0x0045c230 -- smgrmisc.cpp's ServerMessage::AppendBody.
 	LTBOOL AppendBody(CCmgServerMessage* pMsg);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x50];
+#else
 	uint8           m_pad_04[0x34 - 0x04];
+#endif
 	uint16          m_DataLen;                                  // 0x34
 	uint16          m_MaxDataLen;                               // 0x36
 	uint16          m_Pos;                                      // 0x38
+#ifdef NOLFSRC_64
+	uint8 m_pad_3a[0xa];
+#else
 	uint8           m_pad_3a[0x40 - 0x3a];
+#endif
 	uint32          m_Flags;                                    // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8           m_pad_44[0x50 - 0x44];
+#endif
 	CMoArray<uint8> m_Data;                                     // 0x50 .. 0x63
 
 	// Declared, not defined: CPacket::WriteType<uint8> (0x004159f0) through
@@ -976,15 +1032,27 @@ public:
 	void*             m_hDigDriver;                             // 0x130
 	uint32            m_bHandleReleased;                        // 0x134
 	uint32            m_bReacquireFailed;                       // 0x138
+#ifdef NOLFSRC_64
+	uint8 m_3DProvider[0x120];
+#else
 	uint8             m_3DProvider[0x118];                      // 0x13c
+#endif
 	uint8             m_nNum3DVoices;                           // 0x254
 	uint8             m_nNum3DVoicesWanted;                     // 0x255
+#ifdef NOLFSRC_64
+	uint8 m_pad_256[0x6];
+#else
 	uint8             m_pad_256[0x258 - 0x256];
+#endif
 	void*             m_p3DVoices;                              // 0x258
 	LTList            m_3DVoiceList;                            // 0x25c
 	uint8             m_nNumSWVoices;                           // 0x26c
 	uint8             m_nNumSWVoicesWanted;                     // 0x26d
+#ifdef NOLFSRC_64
+	uint8 m_pad_26e[0x6];
+#else
 	uint8             m_pad_26e[0x270 - 0x26e];
+#endif
 	void*             m_pSWVoices;                              // 0x270
 	LTList            m_SWVoiceList;                            // 0x274
 	CCmgSndBank284    m_Bank284;                                // 0x284
@@ -1008,7 +1076,11 @@ public:
 	uint32            m_Unknown774;                             // 0x774  1
 	float             m_f778;                                   // 0x778  1.0f
 	uint8             m_nSoundsHeard;                           // 0x77c (0xef0)  zero-extended
+#ifdef NOLFSRC_64
+	uint8 m_pad_77d[0x7];
+#else
 	uint8             m_pad_77d[0x780 - 0x77d];
+#endif
 	// 0x00415810 appends its body to the counter report, sends it on its
 	// own (id 8) when it does not fit, and cuts it back to the id byte.
 	CCmgServerMessage m_Packet;                                 // 0x780 (0xef4)
@@ -1085,7 +1157,11 @@ class CCmgThreadMessage
 {
 public:
 	CCmgThreadMessage();                                        // 0x004441a0
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x38];
+#else
 	uint8 m_pad_00[0x20];       // 32 bytes -- the `sub $0x20,%esp` frame
+#endif
 };
 
 class CCmgThreadQueue
@@ -1095,7 +1171,11 @@ public:
 	// came off, which is why the drain runs WHILE the answer is zero.
 	LTRESULT GetMessage(CCmgThreadMessage* pMsg, LTBOOL bWait);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8 m_pad_00[0x28];
+#endif
 };
 
 class CCmgThread
@@ -1111,7 +1191,11 @@ public:
 	void*           m_pVtable;                                  // 0x00
 	CCmgThreadQueue m_IncomingQueue;                            // 0x04
 	CCmgThreadQueue m_OutgoingQueue;                            // 0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_54[0x20];
+#else
 	uint8           m_pad_54[0x160c - 0x15fc];
+#endif
 };
 
 // The object at +0x1610, reached once through slot 2 of its own table.
@@ -1191,9 +1275,17 @@ class CCmgClientShell
 public:
 	LTRESULT Update();                                          // 0x004139a0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8    m_pad_00[0x34];
+#endif
 	uint32   m_nConnID;                                         // 0x34
+#ifdef NOLFSRC_64
+	uint8 m_pad_38[0x74];
+#else
 	uint8    m_pad_38[0x7c - 0x38];
+#endif
 	LTBOOL   m_bWorldLoaded;                                    // 0x7c
 };
 
@@ -1235,7 +1327,11 @@ public:
 	void*         m_pLoader;                                    // 0x010
 	void*         m_pPerformance;                               // 0x014
 	void*         m_pPort;                                      // 0x018
+#ifdef NOLFSRC_64
+	uint8 m_PortParams[0x28];
+#else
 	uint8         m_PortParams[0x40 - 0x1c];                    // 0x01c
+#endif
 	CCmgMusicList m_SecondaryDefs;                              // 0x040
 	CCmgMusicList m_MotifDefs;                                  // 0x048
 	CCmgMusicList m_BandList;                                   // 0x050
@@ -1285,7 +1381,11 @@ class CCmgWorldTree6C
 public:
 	void SetCodeSource(void* pSource);                          // 0x0048cd30
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x18];
+#else
 	uint8 m_pad_00[0x78 - 0x6c];
+#endif
 };
 
 // The world object at +0x00 (clientshell.cpp's CWorld1a4, commonmodel.cpp's
@@ -1329,7 +1429,11 @@ class CCmgSub1EC
 public:
 	CCmgSub1EC();                                               // 0x0045a470
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x6c];
+#else
 	uint8            m_pad_00[0x68];
+#endif
 	CCmgSub254       m_Sub254;                                  // 0x254
 	CCmgBank278      m_Bank278;                                 // 0x278
 	CCmgBank29C      m_Bank29c;                                 // 0x29c
@@ -1387,10 +1491,18 @@ public:
 	// ---- the prefix CServerMgr carries at 0x1a4 (see the head of file) ----
 	CCmgWorld        m_World;                                   // 0x0000
 	CCmgSub1EC       m_Sub1ec;                                  // 0x01ec
+#ifdef NOLFSRC_64
+	uint8 m_pad_3e0[0x30];
+#else
 	uint8            m_pad_3e0[0x40c - 0x3e0];
+#endif
 	// clientmgr2.cpp's eleven sixteen-byte records; the destructor's
 	// `mov $0xb,%edi` / `add $0x10,%esi` loop is what proves both numbers.
+#ifdef NOLFSRC_64
+	uint8 m_Records40c[0x160];
+#else
 	uint8            m_Records40c[0xb0];                        // 0x040c
+#endif
 	CCmgSub4BC*      m_pSub4bc;                                 // 0x04bc
 	CCmgSub4C0*      m_pSub4c0;                                 // 0x04c0
 	CCmgForceControl m_ForceControl;                            // 0x04c4
@@ -1454,7 +1566,11 @@ public:
 	float            m_fCurTime;                                // 0x125c  GetTime's field
 	uint32           m_Unknown1260;                             // 0x1260
 	void*            m_pChain1264;                              // 0x1264  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_1268[0x88];
+#else
 	uint8            m_pad_1268[0x12ac - 0x1268];
+#endif
 	// Two banks of 255 on/off bytes, one per command, indexed first by
 	// m_nCommandBank (0x0041fdff: `shl $8; sub` is the *255 stride).
 	uint8            m_CommandStates[2][255];                   // 0x12ac
@@ -1482,8 +1598,16 @@ public:
 	LTBOOL           m_bConsoleReady;                           // 0x1518  (clientmgr2.cpp)
 	uint32           m_Unknown151c;                             // 0x151c
 	uint32           m_Unknown1520;                             // 0x1520
+#ifdef NOLFSRC_64
+	size_t           m_Unknown1524;                             // 0x1524  (really a pointer)
+#else
 	uint32           m_Unknown1524;                             // 0x1524
+#endif
+#ifdef NOLFSRC_64
+	size_t           m_Unknown1528;                             // 0x1528  (really a pointer)
+#else
 	uint32           m_Unknown1528;                             // 0x1528
+#endif
 	uint32           m_Unknown152c;                             // 0x152c
 	uint32           m_Unknown1530;                             // 0x1530  1 in the ctor, 0 in the dtor
 	CCmgFileMgr*     m_pFileMgr;                                // 0x1534
@@ -3174,9 +3298,17 @@ CCmgSub11F0::CCmgSub11F0()
 class CCmgPolyGridView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x140];
+#else
 	uint8  m_pad_00[0xbc];
+#endif
 	uint8  m_ObjectType;                                        // 0xbc
+#ifdef NOLFSRC_64
+	uint8 m_pad_bd[0x197];
+#else
 	uint8  m_pad_bd[0x1f0 - 0xbd];
+#endif
 	uint32 m_nWidth;                                            // 0x1f0
 	uint32 m_nHeight;                                           // 0x1f4
 };

@@ -79,7 +79,11 @@ public:
 	uint32 GetBPPShift();                    // 0x0045f1d0
 
 public:
+#ifdef NOLFSRC_64
+	size_t m_pVTable;                        // 0x00  -> 0x004a1ab4  (really a pointer)
+#else
 	uint32 m_pVTable;                        // 0x00  -> 0x004a1ab4
+#endif
 	uint32 m_nCode;                          // 0x04  1=8bit 2=565 3=32bit ...
 	uint32 m_Masks[NUM_COLORPLANES];         // 0x08  A, R, G, B
 	uint32 m_nBits[NUM_COLORPLANES];         // 0x18  bits per plane

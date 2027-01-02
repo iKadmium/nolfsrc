@@ -238,9 +238,17 @@ public:
 class CClientMgrQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x1c0];
+#else
 	uint8                 m_pad_000[0x188];
+#endif
 	CWorldRecArrayQ414    m_WorldRecs;                         // 0x188
+#ifdef NOLFSRC_64
+	uint8 m_pad_194[0x320];
+#else
 	uint8                 m_pad_194[0x41c - 0x194];
+#endif
 	// The client's object list, walked by cs_DirtyAllModelsQ414 below.
 	// 0x00414a10 takes the ADDRESS of +0x420 as the walk's end marker and
 	// 0x00414a0a reads +0x424 as its first element: that is the list's
@@ -250,7 +258,11 @@ public:
 	// +0x428 / +0x424, masked away by a mnemonic-only diff.)
 	// clientmgr2.cpp's CClientMgrView pads over this address.  (name ours)
 	LTList                m_ObjectList;                        // 0x41c
+#ifdef NOLFSRC_64
+	uint8 m_pad_42c[0x80];
+#else
 	uint8                 m_pad_42c[0x46c - 0x42c];
+#endif
 	// Two more LTLists in the same run, each walked by one of the per-frame
 	// updates below: 0x00415c15 reads +0x474 as the first element and
 	// 0x00415c1b takes +0x470 as the end marker (the particle systems);
@@ -262,13 +274,21 @@ public:
 	// first element and 0x00415ecd takes +0x490 as the end marker, so it is
 	// an LTList at +0x48c exactly as m_ObjectList above.  (name ours)
 	LTList                m_MoveList;                          // 0x48c
+#ifdef NOLFSRC_64
+	uint8 m_pad_49c[0x220];
+#else
 	uint8                 m_pad_49c[0x618 - 0x49c];
+#endif
 	// A string-resource module record -- a POINTER to a record whose first
 	// dword is the HINSTANCE (cltnew.cpp's 0x610/0x614 pair, one further
 	// on).  The only reader in this file is the message helper's
 	// WriteFormattedString (0x00415602).  (name ours)
 	void*                 m_pStringModule618;                  // 0x618
+#ifdef NOLFSRC_64
+	uint8 m_pad_61c[0x11cc];
+#else
 	uint8                 m_pad_61c[0x1258 - 0x61c];
+#endif
 	// The frame time the per-frame walks scale by 1000.0f (0x00415bf6,
 	// 0x00415e47, 0x00415f1c), and 0x00415ca8 pushes it whole as the float
 	// argument of the particle update 0x0045ca70.  (name ours)
@@ -277,10 +297,18 @@ public:
 	// The sprite-instance chain cs_UpdateSprites walks (0x00415b74), null-
 	// terminated through +0x04.  (name ours)
 	class CSpriteInstQ414* m_pSpriteInsts;                     // 0x1264
+#ifdef NOLFSRC_64
+	uint8 m_pad_1268[0x2f0];
+#else
 	uint8                 m_pad_1268[0x150c - 0x1268];
+#endif
 	// clientmgr.h's m_pConnection, whose +0x1c is m_fFrameTime.
 	class CClientConnectionQ414* m_pConnection;                // 0x150c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8                 m_pad_1510[0x1534 - 0x1510];
+#endif
 	// clientmgr.h's own name and offset; cmodelload.cpp uses the same pair.
 	class CFileMgrQ414*   m_pFileMgr;                          // 0x1534
 };
@@ -295,7 +323,11 @@ extern CClientMgrQ414* g_pClientMgrQ414;                       // 0x004b17e0
 class CClientShellQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xb0];
+#else
 	uint8            m_pad_00[0x78];
+#endif
 	CClientMgrQ414*  m_pClientMgr;                             // 0x078
 
 	CClientMgrQ414*  GetClientMgr();                           // 0x00414b10
@@ -502,7 +534,11 @@ public:
 	void* m_pData;                                             // 0x00
 	// cmodelload.cpp's CFileRecQ474::m_pName, the interned path the loader
 	// thread prints and loads by (0x004156f4, 0x00415705).
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x28];
+#else
 	uint8 m_pad_04[0x1c - 0x04];
+#endif
 	char* m_pName;                                             // 0x1c
 };
 
@@ -634,7 +670,11 @@ void cs_InheritFileFromServerQ414(CInheritOwnerQ414* pOwner)
 class ModelQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x34];
+#else
 	uint8  m_pad_00[0x20];
+#endif
 	uint32 m_Flags20;                                          // 0x20
 };
 
@@ -644,9 +684,17 @@ public:
 class CClientObjectQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x250];
+#else
 	uint8      m_pad_000[0x188];
+#endif
 	uint32     m_Unknown188;                                   // 0x188
+#ifdef NOLFSRC_64
+	uint8 m_pad_18c[0x5c];
+#else
 	uint8      m_pad_18c[0x1dc - 0x18c];
+#endif
 	ModelQ414* m_pModel;                                       // 0x1dc
 };
 
@@ -777,7 +825,11 @@ public:
 	virtual void ThreadRun();                                  // 0x00444760
 	virtual void ProcessMessage(void* pMsg);
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0xa8];
+#else
 	uint8 m_pad_04[0x60 - 0x04];
+#endif
 };
 
 class CLoaderThreadQ415 : public LThreadQ415
@@ -829,7 +881,11 @@ class LThreadQueueQ414
 public:
 	LTRESULT PostMessage(LThreadMessageQ414* pMsg);            // 0x004442c0
 
+#ifdef NOLFSRC_64
+	uint8 m_Opaque[0x48];
+#else
 	uint8 m_Opaque[0x28];
+#endif
 };
 
 // cmodelload.cpp's cm_LoadModelDataQ474 (0x00477440).
@@ -851,7 +907,11 @@ public:
 	void*            m_pVtable;                                // 0x00
 	LThreadQueueQ414 m_IncomingQueue;                          // 0x04
 	LThreadQueueQ414 m_OutgoingQueue;                          // 0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_54[0x10];
+#else
 	uint8            m_pad_54[0x60 - 0x54];
+#endif
 	CClientMgrQ414*  m_pClientMgr;                              // 0x60
 };
 
@@ -891,7 +951,11 @@ void CLoaderThreadQ414::LoadModel(CFileRecQ414* pRec)
 class CClientConnectionQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x24];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	float m_fFrameTime;                                        // 0x1c
 };
 
@@ -899,7 +963,11 @@ public:
 class CSpriteFrameQ414
 {
 public:
+#ifdef NOLFSRC_64
+	size_t m_pTexture;                                         // 0x00
+#else
 	uint32 m_pTexture;                                         // 0x00
+#endif
 };
 
 // What a sprite instance draws with; +0x30 takes the current frame's
@@ -908,7 +976,11 @@ class CSpriteObjQ414
 {
 public:
 	uint8  m_pad_00[0x30];
+#ifdef NOLFSRC_64
+	size_t m_pCurTexture;                                      // 0x30
+#else
 	uint32 m_pCurTexture;                                      // 0x30
+#endif
 };
 
 // One animation of a loaded sprite, at the offsets 0x00483d00 reads:
@@ -952,7 +1024,11 @@ class CSpriteInstQ414
 public:
 	CSpriteObjQ414*    m_pObject;                              // 0x00
 	CSpriteInstQ414*   m_pNext;                                // 0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x8];
+#else
 	uint8              m_pad_08[0x0c - 0x08];
+#endif
 	CSpriteTrackerQ414 m_Tracker;                              // 0x0c
 };
 
@@ -1008,16 +1084,39 @@ void cs_UpdateSpritesQ414(CClientMgrQ414* pMgr)
 class CParticleObjQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x108];
+#else
 	uint8              m_pad_000[0x88];
+#endif
 	uint32             m_Flags;                                // 0x088
+#ifdef NOLFSRC_64
+	uint8 m_pad_08c[0x14c];
+#else
 	uint8              m_pad_08c[0x18c - 0x8c];
+#endif
 	LTVector           m_Pos;                                  // 0x18c
+#ifdef NOLFSRC_64
+	uint8 m_pad_198[0x64];
+#else
 	uint8              m_pad_198[0x1e8 - 0x198];
+#endif
+#ifdef NOLFSRC_64
+	size_t             m_pTexture;                             // 0x1e8  (really a pointer)
+#else
 	uint32             m_pTexture;                             // 0x1e8
+#endif
+#ifdef NOLFSRC_64
+#else
 	uint8              m_pad_1ec[0x1f0 - 0x1ec];
+#endif
 	void*              m_pSprite;                              // 0x1f0
 	CSpriteTrackerQ414 m_SpriteTracker;                        // 0x1f4
+#ifdef NOLFSRC_64
+	uint8 m_pad_208[0x18];
+#else
 	uint8              m_pad_208[0x22c - 0x208];
+#endif
 	int                m_nDirtyCount;                          // 0x22c
 };
 
@@ -1148,9 +1247,17 @@ void cs_UpdateSpriteObjectsQ414(CClientMgrQ414* pMgr)
 class CMoveObjQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x258];
+#else
 	uint8    m_pad_000[0x18c];
+#endif
 	LTVector m_vPendingPos;                                    // 0x18c
+#ifdef NOLFSRC_64
+	uint8 m_pad_198[0x18];
+#else
 	uint8    m_pad_198[0x1ac - 0x198];
+#endif
 	uint32   m_bPendingMove;                                   // 0x1ac
 };
 
@@ -1186,23 +1293,39 @@ void cs_ApplyPendingMovesQ414(CClientMgrQ414* pMgr)
 class CTexRefQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x1c];
+#endif
 	char* m_pName;                                             // 0x1c
 };
 
 class CSpriteDataQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x28];
+#else
 	uint8        m_pad_00[0x24];
+#endif
 	CTexRefQ414* m_pTexRef;                                    // 0x24
 };
 
 class CModelInstQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x298];
+#else
 	uint8              m_pad_000[0x1b8];
+#endif
 	void*              m_pSkins[MAX_MODEL_TEXTURES];           // 0x1b8
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c0[0x70];
+#else
 	uint8              m_pad_1c0[0x208 - 0x1c0];
+#endif
 	void*              m_pSprites[MAX_MODEL_TEXTURES];         // 0x208
 	CSpriteTrackerQ414 m_SpriteRecs[MAX_MODEL_TEXTURES];       // 0x210
 };
@@ -1444,7 +1567,11 @@ class CObjQueueBankQ414
 public:
 	LTLink* Allocate() { return (LTLink*)sb_AllocateQ414(&m_Bank); }
 
+#ifdef NOLFSRC_64
+	uint8 m_vptr[0x8];
+#else
 	uint8          m_vptr[4];                // 0x004b17a8
+#endif
 	StructBankQ414 m_Bank;                   // 0x004b17ac
 };
 
@@ -1454,16 +1581,28 @@ extern CObjQueueBankQ414 g_ObjQueueBankQ414;                   // 0x004b17a8
 class CServerMgrQ46A
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1e4];
+#else
 	uint8  m_pad_00[0x1a0];
+#endif
 	uint32 m_Unknown1a0;                     // 0x1a0  bit 0: sweeping objects
+#ifdef NOLFSRC_64
+	uint8 m_pad_1a4[0xa48];
+#else
 	uint8  m_pad_1a4[0x83c - 0x1a4];
+#endif
 	LTLink m_Link83c;                        // 0x83c  the queued-object list
 };
 
 class LTObjectQ46A
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c8];
+#else
 	uint8  m_pad_00[0x120];
+#endif
 	uint32 m_ChangeFlags;                    // 0x120
 };
 
@@ -1518,7 +1657,11 @@ public:
 class CClientShellObjMapQ414
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xd0];
+#else
 	uint8  m_pad_00[0x8c];
+#endif
 	void*  m_hObjHash;                                       // 0x08c
 
 	void*  GetObjRecord(uint16 nID);                         // 0x00414a50

@@ -157,7 +157,11 @@ public:
 	PFormat* m_pSrcFormat;                   // 0x00 -> &m_SrcFormat
 	void*    m_pSrcData;                     // 0x04
 	int32    m_nSrcPitch;                    // 0x08  (-1)
+#ifdef NOLFSRC_64
+	size_t   m_Unknown0c;                    // 0x0c  (really a pointer)
+#else
 	uint32   m_Unknown0c;                    // 0x0c
+#endif
 	PFormat* m_pDestFormat;                  // 0x10 -> &m_DestFormat
 	void*    m_pDestData;                    // 0x14
 	int32    m_nDestPitch;                   // 0x18  (-1)
@@ -228,7 +232,11 @@ public:
 	uint16 m_nMipmaps;                       // 0x14
 	uint8  m_pad_16[0x18 - 0x16];
 	uint32 m_Flags;                          // 0x18
+#ifdef NOLFSRC_64
+	uint8 m_pad_1c[0xd0];
+#else
 	uint8  m_pad_1c[0xcc - 0x1c];
+#endif
 	uint32 m_nWidth;                         // 0xcc
 	uint32 m_nHeight;                        // 0xd0
 	uint8* m_pData;                          // 0xd4
@@ -259,9 +267,17 @@ public:
 class SharedTexture
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x10];
+#else
 	uint8        m_pad_00[0x08];
+#endif
 	TextureData* m_pEngineData;              // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x3c];
+#else
 	uint8        m_pad_0c[0x30 - 0x0c];
+#endif
 	// Compared against the client manager's copy: equal means the texture
 	// was touched by the last Render.
 	uint16       m_nFrameCode;               // 0x30
@@ -295,7 +311,11 @@ public:
 class CClientMgrTexView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x2a14];
+#else
 	uint8  m_pad_00[0x21ac];
+#endif
 	// Bumped once per Render; a texture's own copy equalling this is what
 	// WasTextureDrawnLastFrame answers LT_YES to.
 	uint16 m_nFrameCode;                     // 0x21ac

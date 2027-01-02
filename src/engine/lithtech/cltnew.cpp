@@ -74,14 +74,22 @@
 class CClientObjectView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x13c];
+#else
 	uint8  m_pad_00[0xb8];
+#endif
 	// 0x0b8 -- clientmgr.h's m_nServerID: the server object this one
 	// mirrors, or 0xffff when the object is the client's own.  A WORD, which
 	// is what RemoveObject's `cmpw $0xffff,0xb8(%eax)` says.
 	uint16 m_nServerID;                      // 0x0b8
 	uint8  m_pad_ba[0xbc - 0xba];
 	char   m_ObjectType;                     // 0x0bc  OT_*
+#ifdef NOLFSRC_64
+	uint8 m_pad_bd[0x18f];
+#else
 	uint8  m_pad_bd[0x1fc - 0xbd];
+#endif
 	// 0x1fc/0x200 -- the model node hook and its user pointer.  Written
 	// only by ModelNodeControl, and only for OT_MODEL.
 	NodeControlFn m_NodeControlFn;           // 0x1fc
@@ -168,7 +176,11 @@ inline void* sb_Allocate(StructBankView* pBank)
 class CClientParticleSystemView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x278];
+#else
 	uint8               m_pad_00[0x1a8];
+#endif
 	// A node embedded in the system, used as the list's end marker: its own
 	// m_pPrev is at 0x1e0 and the bank pointer that follows the node lands
 	// at 0x1e4, which is what proves the node is 0x3c bytes.
@@ -285,7 +297,11 @@ class CClientNetMgrView
 {
 public:
 	LTRESULT SendTo(ServerMessageView* pMsg, uint32 nConnID, uint32 flags);
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x158];
+#else
 	uint8    m_pad_00[0x100];
+#endif
 };
 
 // The manager's main network driver, CNetMgr+0x100 -- which is
@@ -313,18 +329,34 @@ public:
 class CClientConnectionView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x40];
+#else
 	uint8  m_pad_00[0x34];
+#endif
 	uint32 m_nConnID;                        // 0x34
 };
 
 class CClientMgrView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x94];
+#else
 	uint8                  m_pad_00[0x6c];
+#endif
 	// 0x06c -- the world, passed whole to the intersector and to the
 	// physics mover elsewhere; here its vptr answers the point query.
+#ifdef NOLFSRC_64
+	uint8 m_World[0x60c];
+#else
 	uint8                  m_World[0x508 - 0x6c];
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_508[0x8];
+#else
 	uint8                  m_pad_508[0x50c - 0x508];
+#endif
 	CClientNetMgrView      m_NetMgr;         // 0x50c .. 0x60b
 	CBaseDriverQueryView*  m_pMainDriver;    // 0x60c  (CNetMgr's own +0x100)
 	// 0x610/0x614 -- two string-resource module records, tried in that
@@ -334,7 +366,11 @@ public:
 	// which.
 	void*                  m_pStringModule610;   // 0x610
 	void*                  m_pStringModule614;   // 0x614
+#ifdef NOLFSRC_64
+	uint8 m_pad_618[0x14d8];
+#else
 	uint8                  m_pad_618[0x150c - 0x618];
+#endif
 	CClientConnectionView* m_pConnection;    // 0x150c
 };
 
@@ -376,7 +412,11 @@ LTRESULT sub_411bf0(CClientMgrView* pClientMgr, HOBJECT hObj);
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x208];
+#else
 	uint8    m_pad_000[0x130];
+#endif
 	LTVector m_GlobalLightDir;                  // 0x130  0x004b4488
 };
 
@@ -471,11 +511,23 @@ public:
 	LTRESULT    EndQuery();                                                  // 0x00406a60  slot 109
 
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x10];
+#else
 	uint8            m_pad_0000[0x08];
+#endif
 	ILTCommon*       m_pCommonLT;            // 0x008
+#ifdef NOLFSRC_64
+	uint8 m_pad_000c[0x6a8];
+#else
 	uint8            m_pad_000c[0x360 - 0x0c];
+#endif
 	ILTVideoMgr*     m_pVideoMgr;            // 0x360
+#ifdef NOLFSRC_64
+	uint8 m_pad_0364[0xb8];
+#else
 	uint8            m_pad_0364[0x3c0 - 0x364];
+#endif
 	CClientMgrView*  m_pClientMgr;           // 0x3c0
 	HVIDEO           m_hVideo;               // 0x3c4
 };

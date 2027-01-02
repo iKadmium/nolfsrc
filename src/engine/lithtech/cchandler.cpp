@@ -168,7 +168,11 @@ public:
 class CClientShellQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x40];
+#else
 	uint8   m_pad_0000[0x34];
+#endif
 	uint32  m_nConnID;                       // 0x034  (clientmgr2.cpp)
 	// 0xffff at birth (clientshell.cpp); the server stamps the client's own
 	// id into it here, which is what clientmgr.h calls m_nLocalID and what
@@ -176,11 +180,23 @@ public:
 	uint16  m_Unknown38;                     // 0x038
 	uint8   m_pad_003a[0x3c - 0x3a];
 	LTBOOL  m_bLocal;                        // 0x03c  (clientshell.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_0040[0x4c];
+#else
 	uint8   m_pad_0040[0x6c - 0x40];
+#endif
 	uint16  m_Unknown6c;                     // 0x06c  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_006e[0x16];
+#else
 	uint8   m_pad_006e[0x78 - 0x6e];
+#endif
 	CClientMgrQ478* m_pClientMgr;            // 0x078  (clientmgr2.cpp)
+#ifdef NOLFSRC_64
+	uint8 m_pad_007c[0x10];
+#else
 	uint8   m_pad_007c[0x88 - 0x7c];
+#endif
 	// 0x088 -- clientshell.cpp's m_Unknown88: an object whose +0x18c
 	// (LTObject::m_Pos) 0x0047a08d copies out.  (name ours)
 	class CShellObjQ478* m_pClientObject;    // 0x088
@@ -301,16 +317,32 @@ public:
 	virtual void AddRef()=0;                 // slot 1 (0x04)
 	virtual void Release()=0;                // slot 2 (0x08)
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x18];
+#else
 	uint8       m_pad_04[0x10 - 0x04];
+#endif
 	CMsgQ478*   m_pSelf10;                   // 0x10  (0x004783c3)
+#ifdef NOLFSRC_64
+	uint8 m_pad_14[0x30];
+#else
 	uint8       m_pad_14[0x34 - 0x14];
+#endif
 	uint16      m_DataLen;                   // 0x34
 	uint16      m_MaxDataLen;                // 0x36
 	uint16      m_Pos;                       // 0x38
 	uint16      m_Unknown3a;                 // 0x3a  (0x004783b8)
+#ifdef NOLFSRC_64
+	uint8 m_pad_3c[0x8];
+#else
 	uint8       m_pad_3c[0x40 - 0x3c];
+#endif
 	uint32      m_Flags;                     // 0x40
+#ifdef NOLFSRC_64
+	uint8 m_pad_44[0x1c];
+#else
 	uint8       m_pad_44[0x50 - 0x44];
+#endif
 	CMoArray<uint8> m_Data;                  // 0x50
 
 	void Init(uint16 nMaxDataLen, uint16 nGrowSize)
@@ -426,7 +458,11 @@ class CNetMgrQ478
 public:
 	// Padded to four bytes ONLY so that the member below it lands at 0x510;
 	// the real CNetMgr is much larger and nothing here depends on its size.
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 
 	void SendTo(CMsgQ478* pMsg, uint32 nConnID, uint32 nFlags);  // 0x00456360
 };
@@ -439,7 +475,11 @@ public:
 class CWorldTreeQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 	void AddObject(void* pObj, uint32 nListIndex);           // 0x0048cde0
 };
 
@@ -456,26 +496,50 @@ public:
 class CClientMgrQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x94];
+#else
 	uint8       m_pad_0000[0x6c];
+#endif
 	CWorldTreeQ478 m_WorldTree;              // 0x06c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0070[0x12c];
+#else
 	uint8       m_pad_0070[0x18c - 0x70];
+#endif
 	// 0x0047ae29: `mov 0x18c(%ebp),%ecx ; mov (%ecx,%edi,4),%edi` with the
 	// index bounds-checked against 0x190 first.  A pointer array and its
 	// count.  (names ours)
 	CWorldNodeQ478** m_pWorldNodes;          // 0x18c
 	uint32      m_nWorldNodes;               // 0x190
+#ifdef NOLFSRC_64
+	uint8 m_pad_0194[0x46c];
+#else
 	uint8       m_pad_0194[0x4c0 - 0x194];
+#endif
 	// 0x4c0 -- clientmgr.h's m_pClientDE, the client interface (0x0047a984).
 	ILTClient*  m_pClientDE;                 // 0x4c0
+#ifdef NOLFSRC_64
+	uint8 m_pad_04c4[0x58];
+#else
 	uint8       m_pad_04c4[0x508 - 0x4c4];
+#endif
 	// 0x508 -- clientmgr.h's m_pUnknown508, the WMMoveState's second
 	// pointer (0x0042071a).
 	void*       m_pUnknown508;               // 0x508
 	CNetMgrQ478 m_NetMgr;                    // 0x50c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0510[0x170];
+#else
 	uint8       m_pad_0510[0x61c - 0x510];
+#endif
 	// clientmgr2.cpp's m_pClientShell (lt2new1.cpp's 0x0047ac40 too).
 	CClientShellIfQ478* m_pClientShell;      // 0x61c
+#ifdef NOLFSRC_64
+	uint8 m_pad_0620[0x10a8];
+#else
 	uint8       m_pad_0620[0x1160 - 0x620];
+#endif
 	// Thirty sixteen-bit ids.  The count comes from TWO independent places:
 	// `mov $0xf,%ecx ; rep stos` fills sixty bytes, and the packet is
 	// rejected when its count exceeds 0x1e.  Filled with 0xffff, which is
@@ -489,14 +553,30 @@ public:
 	// 0x30 bytes read straight off the packet, before anything else in
 	// OnSkyDef.  Nothing in this run looks inside it.  (name ours)
 	uint8       m_SkyDef[0x30];              // 0x11a0
+#ifdef NOLFSRC_64
+	uint8 m_pad_11d0[0xc0];
+#else
 	uint8       m_pad_11d0[0x1268 - 0x11d0];
+#endif
 	// The client's ConsoleState: 0x0047a7af `add $0x1268,%ecx` is the
 	// first argument of con_SetVar.  (name ours)
+#ifdef NOLFSRC_64
+	uint8 m_ConsoleState[0x8];
+#else
 	uint8       m_ConsoleState[0x04];        // 0x1268
+#endif
+#ifdef NOLFSRC_64
+	uint8 m_pad_126c[0x2e8];
+#else
 	uint8       m_pad_126c[0x150c - 0x126c];
+#endif
 	// clientmgr.h's m_pConnection; 0x004206f8 only tests it for null.
 	void*       m_pConnection;               // 0x150c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8       m_pad_1510[0x1534 - 0x1510];
+#endif
 	// clientmgr3.cpp / clientwin.cpp already reach CClientMgr+0x1534 as the
 	// file manager every 0x00404680 lookup is made on.
 	CFileMgrQ478* m_pFileMgr;                // 0x1534
@@ -740,7 +820,11 @@ void sub_411bf0(CClientMgrQ478* pClientMgr, void* pObject);
 class CSoundInstQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x50];
+#else
 	uint8    m_pad_00[0x40];
+#endif
 	uint32   m_StateFlags;                   // 0x40
 	LTRESULT sub_47d690();                   // 0x0047d690
 };
@@ -1064,7 +1148,11 @@ public:
 class CFileMgrQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8 m_pad_00[0x04];
+#endif
 };
 
 // 0x00404680 — clientwin.cpp reconstructed it as clu_fm_GetFileRec(pMgr,
@@ -1305,7 +1393,11 @@ public:
 class CWorldDataQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x118];
+#else
 	uint8           m_pad_00[0xb0];
+#endif
 	CPortalRecQ478* m_pPortalRecs;           // 0xb0
 	uint32          m_nPortalRecs;           // 0xb4
 };
@@ -1313,7 +1405,11 @@ public:
 class CWorldNodeQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8            m_pad_00[0x04];
+#endif
 	CWorldDataQ478*  m_pData;                // 0x04
 };
 
@@ -1605,7 +1701,11 @@ public:
 struct AnimInfoQ478
 {
 	ModelAnimQ478* m_pAnim;                  // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_04[0x8];
+#else
 	uint8          m_pad_04[0x08 - 0x04];
+#endif
 	LTVector       m_vDims;                  // +0x08  (0x0042073b..0x00420759)
 	uint8          m_pad_14[0x20 - 0x14];
 };
@@ -1623,9 +1723,17 @@ public:
 class CUpdRecQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x8];
+#else
 	uint8        m_pad_00[0x04];
+#endif
 	CUpdRecQ478* m_pNext;                    // 0x04
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x1c];
+#else
 	uint8        m_pad_08[0x18 - 0x08];
+#endif
 	// 0x18..0x28 read by 0x00478a50: LTAnimTracker's m_Flags (a WORD --
 	// `andw $0xfffd,0x18(%esi)`), m_TimeRef.m_pModel and m_Cur.m_iAnim.
 	uint16       m_Flags;                    // 0x18
@@ -1694,7 +1802,11 @@ public:
 class CAttachListQ478
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x98];
+#else
 	uint8           m_pad_00[0x64];
+#endif
 	CAttachRecQ478* m_pFree64;               // 0x64
 };
 
@@ -2816,7 +2928,11 @@ struct WMMoveStateQ478
 	uint32 m_nUnknown0C;                     // +0x0c
 	uint32 m_pPushList;                      // +0x10
 	uint32 m_nPushCount;                     // +0x14
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x5c];
+#else
 	uint8  m_pad_18[0x64 - 0x18];
+#endif
 	uint32 m_nUnknown64;                     // +0x64
 };
 
@@ -2941,7 +3057,11 @@ public:
 	void Enter();                            // 0x00444180
 	void Leave();                            // 0x00444190
 
+#ifdef NOLFSRC_64
+	uint8 m_Opaque[0x28];
+#else
 	uint8 m_Opaque[0x18];
+#endif
 };
 
 class LThreadMessageQ478
@@ -2955,7 +3075,11 @@ public:
 struct LThreadQueueQ478
 {
 	LCritSecQ478        m_CS;                // +0x00
+#ifdef NOLFSRC_64
+	uint8 m_pad_18[0x10];
+#else
 	uint8               m_pad_18[0x20 - 0x18];
+#endif
 	LThreadMessageQ478* m_pTail;             // +0x20  m_MessageList.m_pTail
 	void*               m_hEvent;            // +0x24
 };
@@ -2968,7 +3092,11 @@ public:
 	void*            m_pVTable;              // +0x00
 	LThreadQueueQ478 m_IncomingQueue;        // +0x04
 	LThreadQueueQ478 m_OutgoingQueue;        // +0x2c
+#ifdef NOLFSRC_64
+	uint8 m_pad_54[0x18];
+#else
 	uint8            m_pad_54[0x60 - 0x54];
+#endif
 	void*            m_pServerMgr;           // +0x60
 };
 

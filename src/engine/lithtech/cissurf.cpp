@@ -103,7 +103,11 @@ public:
 class RenderStructQ40C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x160];
+#else
 	uint8   m_pad_00[0xc8];
+#endif
 	void*  (*CreateSurface)(uint32 nWidth, uint32 nHeight);         // 0x0c8
 	void   (*DestroySurface)(void* pRenderData);                    // 0x0cc
 	void   (*GetSurfaceInfo)(void* pRenderData, uint32* pWidth,
@@ -134,7 +138,11 @@ public:
 
 	uint32 m_nBitDepth;                      // 0x04  -> 0x004b175c;
 	                                         //       2 == 16-bit, 3 == 32-bit
+#ifdef NOLFSRC_64
+	uint8 m_pad_08[0x34];
+#else
 	uint8  m_pad_08[0x38 - 0x08];
+#endif
 };
 
 // The blitter's request object, 0x98 bytes.  Read straight off its
@@ -232,7 +240,11 @@ class CDIBQ40C
 public:
 	CDIBQ40C();                              // 0x0043de60
 
+#ifdef NOLFSRC_64
+	uint8 m_PFormat[0x40];
+#else
 	uint8   m_PFormat[0x38];                 // 0x000  vptr 0x004a1ab4
+#endif
 	uint32  m_Palette[256];                  // 0x038  0x0040c43f/0x0040c451
 	uint32  m_nWidth;                        // 0x438  0x0040c266
 	uint32  m_nHeight;                       // 0x43c  0x0040c266
@@ -250,7 +262,11 @@ public:
 	uint32 m_StructSize;                     // 0x00
 	uint32 m_Unknown04;                      // 0x04
 	uint32 m_GrowCount;                      // 0x08
+#ifdef NOLFSRC_64
+	uint8 m_pad_0c[0x14];
+#else
 	uint8  m_pad_0c[0x18 - 0x0c];
+#endif
 	void*  m_pFreeList;                      // 0x18
 };
 
@@ -258,9 +274,17 @@ public:
 class CClientMgrQ40C
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1d28];
+#else
 	uint8            m_pad_00[0x1534];
+#endif
 	class CFileMgrQ40C* m_pFileMgr;          // 0x1534  0x0040cf50
+#ifdef NOLFSRC_64
+	uint8 m_pad_1538[0x154];
+#else
 	uint8            m_pad_1538[0x1618 - 0x1538];
+#endif
 	CBlitterQ40C     m_Blitter;              // 0x1618  0x0040c125
 };
 

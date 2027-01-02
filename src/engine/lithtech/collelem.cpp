@@ -708,7 +708,11 @@ uint32 g_nCntGameClientShellQ428;
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x94];
+#else
 	uint8  m_pad_000[0x58];
+#endif
 	uint32 m_nTagVisibleLeaves;              // 0x058
 	uint32 m_nFlushObjectQueues;             // 0x05c
 	uint32 m_nModels;                        // 0x060

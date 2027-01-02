@@ -146,7 +146,11 @@ public:
 	LTLink             m_Link;               // 0x10  prev / next / data
 	uint32             m_Unknown1c[2];       // 0x1c, 0x20
 	class CFileIdentifierView* m_pFileRef;   // 0x24
+#ifdef NOLFSRC_64
+	size_t             m_Unknown28;          // 0x28  (really a pointer)
+#else
 	uint32             m_Unknown28;          // 0x28
+#endif
 	uint32             m_Unknown2c;          // 0x2c
 	uint16             m_nFrameCode;         // 0x30  (lttexmod.cpp)
 	uint16             m_nRefCount : 15;     // 0x32  (lttexmod.cpp)
@@ -237,32 +241,64 @@ class CClientMgrTexBankView
 public:
 	// The fields below 0x1110 are read only by tm_MarkUsedTextures
 	// (0x004200f0); see there.
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x1c8];
+#else
 	uint8              m_pad_00[0x18c];
+#endif
 	class CWorldBspPairView** m_pWorldBsps;  // 0x18c
 	uint32             m_nWorldBsps;         // 0x190
+#ifdef NOLFSRC_64
+	uint8 m_pad_194[0x324];
+#else
 	uint8              m_pad_194[0x41c - 0x194];
+#endif
 	LTList             m_List41c;            // 0x41c  +0x1b8 of each: two textures
+#ifdef NOLFSRC_64
+	uint8 m_pad_42c[0x80];
+#else
 	uint8              m_pad_42c[0x46c - 0x42c];
+#endif
 	LTList             m_List46c;            // 0x46c  +0x1e8 of each: one texture
+#ifdef NOLFSRC_64
+	uint8 m_pad_47c[0x1258];
+#else
 	uint8              m_pad_47c[0x10f0 - 0x47c];
+#endif
 	LTList             m_List10f0;           // 0x10f0 +0xc0 of each: one texture
 	LTList             m_List1100;           // 0x1100 texture groups
 	// Every live SharedTexture, as an LTList: count at 0x1110, head at
 	// 0x1114 (so m_Head.m_pNext is 0x1118, which is what every walk here
 	// loads first) and each element's link inside the texture at +0x10.
 	LTList             m_TextureList;        // 0x1110
+#ifdef NOLFSRC_64
+	uint8 m_pad_1120[0x30];
+#else
 	uint8              m_pad_1120[0x1140 - 0x1120];
+#endif
 	// The object bank the textures come out of: its StructBank at 0x1140
 	// (the ObjectBank's vptr is 0x113c -- cmgrinit.cpp). 0x0041fe60 grows it
 	// with `0x00490c20(&bank, bank+0x08)` and re-reads the free head at
 	// bank+0x18 = 0x1158 afterwards.
 	CTextureBankView   m_TextureBank;        // 0x1140
+#ifdef NOLFSRC_64
+	uint8 m_pad_115c[0x88];
+#else
 	uint8              m_pad_115c[0x11dc - 0x115c];
+#endif
 	CClientSlot*       m_pSlots;             // 0x11dc
 	uint32             m_nSlots;             // 0x11e0
+#ifdef NOLFSRC_64
+	uint8 m_pad_11e4[0x394];
+#else
 	uint8              m_pad_11e4[0x150c - 0x11e4];
+#endif
 	void*              m_pConnection;        // 0x150c  (clientmgr.h's)
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8              m_pad_1510[0x1534 - 0x1510];
+#endif
 	// The client file manager (clientmgr.h's +0x1534), handed to
 	// 0x00404680 by 0x0041ff50.
 	class CClientFileMgrView* m_pFileMgr;    // 0x1534
@@ -305,7 +341,11 @@ public:
 class CSkinOwnerView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc8];
+#else
 	uint8      m_pad_00[0x78];
+#endif
 	CSkinView* m_pSkins;                     // 0x78
 	uint32     m_nSkins;                     // 0x7c
 };
@@ -645,7 +685,11 @@ void tm_MarkSkinTextures(CSkinOwnerView* pOwner)
 class CWorldBspPairView
 {
 public:
+#ifdef NOLFSRC_64
+	size_t          m_Unknown00;             // 0x00  (really a pointer)
+#else
 	uint32          m_Unknown00;             // 0x00
+#endif
 	CSkinOwnerView* m_pOriginalBsp;          // 0x04
 	CSkinOwnerView* m_pWorldBsp;             // 0x08  may be null
 };
@@ -684,9 +728,17 @@ public:
 class RenderStruct
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x80];
+#else
 	uint8              m_pad_00[0x44];
+#endif
 	int                m_bInited;                        // 0x044  0x004b439c
+#ifdef NOLFSRC_64
+	uint8 m_pad_48[0x14c];
+#else
 	uint8              m_pad_48[0x104 - 0x48];
+#endif
 	SharedTextureView* m_pEnvMapTexture;                 // 0x104  0x004b445c
 	CPanInfoT          m_GlobalPanInfo[2];               // 0x108  0x004b4460
 };
@@ -938,12 +990,20 @@ public:
 	// 0x0045aaa0 -- LTObject::SetPos, the vector BY VALUE (predobj.cpp).
 	void SetPos(LTVector vPos);                              // 0x0045aaa0
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x120];
+#else
 	uint8      m_pad_000[0x9c];
+#endif
 	LTRotation m_Rotation;                                   // 0x09c
 	uint8      m_pad_0ac[0xbc - 0xac];
 	char       m_ObjectType;                                 // 0x0bc
 	uint8      m_BlockingPriority;                           // 0x0bd
+#ifdef NOLFSRC_64
+	uint8 m_pad_0be[0x116];
+#else
 	uint8      m_pad_0be[0x18c - 0xbe];
+#endif
 	LTVector   m_Pos;                                        // 0x18c
 	LTVector   m_Dims;                                       // 0x198
 	float      m_Radius;                                     // 0x1a4
@@ -954,9 +1014,17 @@ public:
 class CClientMgrObjView
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_000[0x95];
+#else
 	uint8             m_pad_000[0x6c];
+#endif
 	CObjWorldTreeView m_WorldTree;                           // 0x06c
+#ifdef NOLFSRC_64
+	uint8 m_pad_070[0x60b];
+#else
 	uint8             m_pad_070[0x508 - 0x70];
+#endif
 	void*             m_pUnknown508;                         // 0x508
 };
 

@@ -64,7 +64,11 @@ void* dhash_GetData(void* hElement);                        // 0x0042d080
 class CClientInput
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x48];
+#else
 	uint8  m_pad_00[0x24];
+#endif
 	LTBOOL (*EnableDevice)(CClientInput* pInput, char* strDeviceName);  // 0x24
 };
 
@@ -75,7 +79,11 @@ class CClientConnectionView
 public:
 	void RunConsoleString(char* pCommand);             // 0x00413c60
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0xc0];
+#else
 	uint8  m_pad_00[0x84];
+#endif
 	int    m_nGameMode;                      // 0x084  GetGameMode
 };
 
@@ -103,10 +111,18 @@ class CClientMgrView
 public:
 	LTRESULT StartGame(StartGameRequest* pRequest);    // 0x0040fd90
 
+#ifdef NOLFSRC_64
+	uint8 m_pad_0000[0x1ce8];
+#else
 	uint8                  m_pad_0000[0x1508];
+#endif
 	CClientInput*          m_pInput;         // 0x1508
 	CClientConnectionView* m_pConnection;    // 0x150c
+#ifdef NOLFSRC_64
+	uint8 m_pad_1510[0x30];
+#else
 	uint8                  m_pad_1510[0x1534 - 0x1510];
+#endif
 	CClientFileMgrView*    m_pFileMgr;       // 0x1534
 };
 
@@ -864,7 +880,11 @@ public:
 	void Leave();                                      // 0x00444190
 	LTBOOL IsValid();                                  // 0x00490730, `mov $1,%eax; ret`
 
+#ifdef NOLFSRC_64
+	uint8 m_CS[0x28];
+#else
 	uint8 m_CS[0x18];
+#endif
 };
 
 // The scrollback ring's list head, vtable 0x004a1e88 (the twelve-slot
@@ -985,7 +1005,11 @@ public:
 	uint32             m_Unknown248;         // 0x248
 	uint32             m_Color24c;           // 0x24c  0x00ffffff
 	CConsoleCritSec    m_CS;                 // 0x250 .. 0x268
+#ifdef NOLFSRC_64
+	size_t             m_Unknown268;         // 0x268  (really a pointer)
+#else
 	uint32             m_Unknown268;         // 0x268
+#endif
 	LTRect             m_rcConsole;          // 0x26c  (ccline.cpp's name)
 	LTRect             m_rc27c;              // 0x27c
 	LTRect             m_rc28c;              // 0x28c
@@ -1951,7 +1975,11 @@ public:
 class CStructBankM12
 {
 public:
+#ifdef NOLFSRC_64
+	uint8 m_pad_00[0x20];
+#else
 	uint8 m_pad_00[0x18];
+#endif
 	void* m_pFreeList;                       // 0x18
 };
 
